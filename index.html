@@ -817,7 +817,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.50</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.51</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -18372,7 +18372,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         "priya": "பிரியா",
         "arun": "அருண்",
         "lakshmi": "லட்சுமி",
-        "karan": "கரன்",
+        "karan": "கரண்",
+        "kannan": "கண்ணன்",
+        "mani": "மணி",
         "madurai": "மதுரை",
         "coimbatore": "கோயம்புத்தூர்",
         "trichy": "திருச்சி",
@@ -18475,16 +18477,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         updateToggleUi();
       }
 
-      function mjTransliterateWordToTamil(word) {
-        if (!word || !/[A-Za-z]/.test(word)) return word;
-        const m = word.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
-        if (!m) return word;
-        const lead = m[1], core = m[2], trail = m[3];
-        const lower = core.toLowerCase();
-        if (QUICK_DICT[lower]) {
-          return lead + QUICK_DICT[lower] + trail;
-        }
-
+      function transliterateCore(core) {
         let out = "";
         let i = 0;
         let atStart = true;
@@ -18497,11 +18490,22 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               break;
             }
           }
+          if (!matchedC) {
+            const lc = core[i].toLowerCase();
+            if (lc !== core[i]) {
+              for (let cIdx = 0; cIdx < CONS.length; cIdx++) {
+                if (CONS[cIdx][0].length === 1 && CONS[cIdx][0] === lc) {
+                  matchedC = CONS[cIdx];
+                  break;
+                }
+              }
+            }
+          }
           if (matchedC) {
             const pat = matchedC[0];
             let ch = matchedC[1];
             if (pat === "n") {
-              const rest = core.slice(i + 1);
+              const rest = core.slice(i + 1).toLowerCase();
               if (atStart || rest.startsWith("th") || rest.startsWith("dh")) {
                 ch = "\u0BA8";
               }
@@ -18549,10 +18553,56 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           i += 1;
           atStart = false;
         }
-        return lead + out + trail;
+        return out;
+      }
+
+      function mjTransliterateWordToTamil(word) {
+        if (!word || !/[A-Za-z]/.test(word)) return word;
+        const m = word.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
+        if (!m) return word;
+        const lead = m[1], core = m[2], trail = m[3];
+        const hasExplicitUpper = /[NLRS]/.test(core.slice(1));
+        const lower = core.toLowerCase();
+        if (!hasExplicitUpper && QUICK_DICT[lower]) {
+          return lead + QUICK_DICT[lower] + trail;
+        }
+        const normalized = core[0].toLowerCase() + core.slice(1);
+        return lead + transliterateCore(normalized) + trail;
+      }
+
+      function replaceLastChar(str, fromChar, toChar) {
+        const idx = str.lastIndexOf(fromChar);
+        if (idx === -1) return null;
+        return str.slice(0, idx) + toChar + str.slice(idx + fromChar.length);
+      }
+
+      function mjGetTamilSuggestions(word) {
+        const primary = mjTransliterateWordToTamil(word);
+        const list = [primary];
+        const add = function (v) {
+          if (v && list.indexOf(v) === -1 && list.length < 3) {
+            list.push(v);
+          }
+        };
+
+        const swaps = [
+          ["\u0BA3", "\u0BA9"],
+          ["\u0BA9", "\u0BA3"],
+          ["\u0BB3", "\u0BB2"],
+          ["\u0BB2", "\u0BB3"],
+          ["\u0BB4", "\u0BB3"],
+          ["\u0BB1", "\u0BB0"],
+          ["\u0BB0", "\u0BB1"]
+        ];
+        for (let s = 0; s < swaps.length && list.length < 3; s++) {
+          const alt = replaceLastChar(primary, swaps[s][0], swaps[s][1]);
+          if (alt) add(alt);
+        }
+        return list;
       }
 
       window.mjTransliterateTanglishToTamil = mjTransliterateWordToTamil;
+      window.mjGetTamilSuggestions = mjGetTamilSuggestions;
 
       function isEligibleInput(el) {
         if (!el || el.tagName !== "INPUT") return false;
@@ -18573,17 +18623,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           "position:fixed",
           "z-index:99999",
           "display:none",
+          "flex-wrap:wrap",
           "align-items:center",
-          "gap:8px",
-          "padding:5px 10px",
-          "border-radius:9999px",
+          "gap:6px",
+          "padding:5px 9px",
+          "border-radius:14px",
           "background:#0f172a",
           "color:#fde68a",
           "border:1px solid #f59e0b",
-          "box-shadow:0 8px 20px rgba(0,0,0,0.35)",
+          "box-shadow:0 8px 20px rgba(0,0,0,0.4)",
           "font-size:12px",
           "font-weight:700",
-          "max-width:90vw"
+          "max-width:92vw"
         ].join(";");
         document.body.appendChild(previewPill);
         return previewPill;
@@ -18600,6 +18651,24 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         return m ? { word: m[1], start: pos - m[1].length, end: pos } : null;
       }
 
+      function applyTamilChoice(el, chosenTamil, appendSpace) {
+        if (!isTanglishEnabled() || !isEligibleInput(el)) return false;
+        const pos = typeof el.selectionStart === "number" ? el.selectionStart : el.value.length;
+        const left = el.value.slice(0, pos);
+        const right = el.value.slice(pos);
+        const m = left.match(/([A-Za-z]+)$/);
+        if (!m) return false;
+        const spacer = appendSpace ? " " : "";
+        const newLeft = left.slice(0, left.length - m[1].length) + chosenTamil + spacer;
+        el.value = newLeft + right;
+        if (typeof el.setSelectionRange === "function") {
+          el.setSelectionRange(newLeft.length, newLeft.length);
+        }
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        hidePreview();
+        return true;
+      }
+
       function showPreviewFor(el) {
         if (!isTanglishEnabled() || !isEligibleInput(el)) {
           hidePreview();
@@ -18610,58 +18679,49 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           hidePreview();
           return;
         }
-        const tamil = mjTransliterateWordToTamil(info.word);
+        const suggestions = mjGetTamilSuggestions(info.word);
         const pill = ensurePreviewPill();
         const rect = el.getBoundingClientRect();
-        const top = Math.max(8, rect.top - 36);
-        const left = Math.min(window.innerWidth - 220, Math.max(8, rect.left));
+        const top = Math.max(8, rect.top - 42);
+        const left = Math.min(window.innerWidth - 260, Math.max(8, rect.left));
         pill.style.top = top + "px";
         pill.style.left = left + "px";
         pill.innerHTML = "";
 
-        const span = document.createElement("button");
-        span.type = "button";
-        span.style.cssText = "background:transparent;border:none;color:#fde68a;font-weight:800;cursor:pointer;padding:0;";
-        span.textContent = "அ " + tamil + " (Space)";
-        span.title = "தமிழில் மாற்ற தட்டவும்";
-        span.onmousedown = function (ev) {
-          ev.preventDefault();
-          convertWordBeforeCaret(el, false);
-        };
+        suggestions.forEach(function (sug, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.style.cssText = idx === 0
+            ? "background:#f59e0b;color:#0f172a;border:none;border-radius:9999px;padding:2px 9px;font-size:12px;font-weight:900;cursor:pointer;"
+            : "background:#1e293b;color:#fde68a;border:1px solid #475569;border-radius:9999px;padding:2px 9px;font-size:12px;font-weight:700;cursor:pointer;";
+          btn.textContent = idx === 0 ? "அ " + sug : sug;
+          btn.title = "தமிழில் மாற்ற தட்டவும்";
+          btn.onpointerdown = function (ev) {
+            ev.preventDefault();
+            applyTamilChoice(el, sug, false);
+          };
+          pill.appendChild(btn);
+        });
 
         const offBtn = document.createElement("button");
         offBtn.type = "button";
-        offBtn.style.cssText = "background:#334155;color:#fff;border:none;border-radius:9999px;padding:1px 7px;font-size:10px;font-weight:800;cursor:pointer;";
+        offBtn.style.cssText = "background:#334155;color:#fff;border:none;border-radius:9999px;padding:2px 7px;font-size:10px;font-weight:800;cursor:pointer;";
         offBtn.textContent = "EN";
         offBtn.title = "English-ல் தட்டச்சு செய்ய";
-        offBtn.onmousedown = function (ev) {
+        offBtn.onpointerdown = function (ev) {
           ev.preventDefault();
           setTanglishEnabled(false);
           hidePreview();
         };
 
-        pill.appendChild(span);
         pill.appendChild(offBtn);
         pill.style.display = "flex";
       }
 
       function convertWordBeforeCaret(el, appendSpace) {
-        if (!isTanglishEnabled() || !isEligibleInput(el)) return false;
-        const pos = typeof el.selectionStart === "number" ? el.selectionStart : el.value.length;
-        const left = el.value.slice(0, pos);
-        const right = el.value.slice(pos);
-        const m = left.match(/([A-Za-z]+)$/);
-        if (!m) return false;
-        const tamil = mjTransliterateWordToTamil(m[1]);
-        const spacer = appendSpace ? " " : "";
-        const newLeft = left.slice(0, left.length - m[1].length) + tamil + spacer;
-        el.value = newLeft + right;
-        if (typeof el.setSelectionRange === "function") {
-          el.setSelectionRange(newLeft.length, newLeft.length);
-        }
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-        hidePreview();
-        return true;
+        const info = getCurrentAsciiWordBeforeCaret(el);
+        if (!info || !info.word) return false;
+        return applyTamilChoice(el, mjTransliterateWordToTamil(info.word), appendSpace);
       }
 
       function convertTrailingWordsOnBlur(el) {
@@ -18715,7 +18775,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           document.addEventListener("input", function (e) {
             if (!isEligibleInput(e.target) || !isTanglishEnabled()) return;
             activeInput = e.target;
-            // Handle mobile keyboards that insert space via input event rather than keydown Space
             const pos = typeof e.target.selectionStart === "number" ? e.target.selectionStart : e.target.value.length;
             const left = e.target.value.slice(0, pos);
             const m = left.match(/([A-Za-z]+)(\s)$/);
@@ -18751,7 +18810,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           document.addEventListener("focusout", function (e) {
             if (isEligibleInput(e.target)) {
               convertTrailingWordsOnBlur(e.target);
-              setTimeout(hidePreview, 120);
+              setTimeout(hidePreview, 150);
             }
           });
         }
