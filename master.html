@@ -2,10 +2,8 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Fixed mobile scrolling bug by removing touchmove JS blocker and using pure CSS overscroll-behavior-y: contain
-- Fixed Kai-Kanakku Friend App 3-service isolation: tapping Jathagam, Porutham, or Vasthu opens that service directly without Jathagam OTP modal blocking Porutham/Vasthu
-- Free (Rs. 0) services in Master App now open results immediately with zero Payment/OTP gate; paid services require their own independent Payment/OTP
-- Clean Back button & 'Back to Services' navigation returns to the 3-Service Hub without exiting the app
+- Restored 100% original native browser scrolling & pull-down behavior (removed all pull-to-refresh CSS/JS overrides)
+- Ensured free Jathagam mode also clears blur/pointer-events lock cleanly
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -683,11 +681,6 @@
       #mjMobileBottomNav, #mjLiveUpdateToast { display: none !important; }
     }
   </style>
-  <style id="mjNoPullToRefreshStyle">
-    html, body {
-      overscroll-behavior-y: contain !important;
-    }
-  </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -749,7 +742,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.56</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.57</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
