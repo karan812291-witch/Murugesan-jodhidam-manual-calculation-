@@ -2,9 +2,8 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Per-Service Lock Page in Kai-Kanakku Friend App: 3 separate service cards (Jathagam, Porutham, Vasthu) with live Master-synced fees
-- Auto-hides the other 2 services once inside, plus 'Unlock More Services' button to unlock remaining services anytime
-- Supports separate Cashfree/Razorpay Payment Form redirects (?service=jathagam|porutham|vasthu) & UPI QR/OTP flow
+- Disabled Pull-to-Refresh gesture across both Kai-Kanakku Friend & Master apps (overscroll-behavior-y: none + touch guard)
+- Keeps smooth scrolling inside forms and modals while preventing accidental page reloads on mobile
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -682,6 +681,12 @@
       #mjMobileBottomNav, #mjLiveUpdateToast { display: none !important; }
     }
   </style>
+  <style id="mjNoPullToRefreshStyle">
+    html, body {
+      overscroll-behavior-y: none !important;
+      overscroll-behavior: none !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -822,7 +827,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.53</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.55</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19176,6 +19181,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         { key: "vasthu",   tab: "vasthu",   icon: "🏠", titleTa: "வாஸ்து சாஸ்திரம்", subTa: "மனை ஆயாதி & வாஸ்து கணக்கீடு" }
       ];
 
+      let currentActiveService = null;
+      let selectedPayService = null;
+
       function getUnlockedServices() {
         try {
           const raw = localStorage.getItem(UNLOCK_STORAGE_KEY);
@@ -19217,7 +19225,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
 
       function checkReturnedPaymentUnlock() {
-        // 1. Check URL query params directly (?payment_id=...&service=...)
         if (typeof window.mjExtractPaymentParams === "function") {
           const ex = window.mjExtractPaymentParams(window.location.search);
           if (ex && ex.paymentId && typeof window.mjIsValidPaymentId === "function" && window.mjIsValidPaymentId(ex.paymentId)) {
@@ -19226,7 +19233,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             return svc;
           }
         }
-        // 2. Check verified record written by unlocked.html
         try {
           const rawV = localStorage.getItem("MJ_VERIFIED_PAYMENT_UNLOCK_V1");
           if (rawV) {
@@ -19241,11 +19247,34 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         return null;
       }
 
-      function applyServiceTabVisibility(preferredService) {
-        const unlocked = getUnlockedServices();
-        const hasJ = unlocked.indexOf("jathagam") !== -1;
-        const hasP = unlocked.indexOf("porutham") !== -1;
-        const hasV = unlocked.indexOf("vasthu") !== -1;
+      function ensureBackToHubBar(serviceKey) {
+        const svcObj = SERVICES.find(function (s) { return s.key === serviceKey; }) || SERVICES[0];
+        let bar = document.getElementById("mjServiceTopBackBar");
+        if (!bar) {
+          const anchor = document.getElementById("btnTabBookView") || document.getElementById("btnTabPoruthamView") || document.getElementById("btnTabVasthuView");
+          if (anchor && anchor.parentElement) {
+            bar = document.createElement("div");
+            bar.id = "mjServiceTopBackBar";
+            bar.className = "w-full flex flex-wrap items-center justify-between gap-2 pb-2 mb-1 border-b border-amber-300/60";
+            anchor.parentElement.insertBefore(bar, anchor.parentElement.firstChild);
+          }
+        }
+        if (bar) {
+          bar.innerHTML = ''
+            + '<button type="button" onclick="window.mjGoBackToServiceHub()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400 font-black text-xs sm:text-sm shadow flex items-center gap-1.5 cursor-pointer transition">'
+            + '  <span>⬅️</span><span>முகப்பு (மற்ற சேவைகள்)</span>'
+            + '</button>'
+            + '<span class="px-3 py-1 rounded-full bg-amber-100 text-slate-900 border border-amber-400 font-black text-xs">'
+            + svcObj.icon + ' ' + svcObj.titleTa
+            + '</span>';
+        }
+      }
+
+      function isolateSingleServiceView(serviceKey) {
+        currentActiveService = serviceKey;
+        const isJ = serviceKey === "jathagam";
+        const isP = serviceKey === "porutham";
+        const isV = serviceKey === "vasthu";
 
         const toggleEl = function (id, show) {
           const el = document.getElementById(id);
@@ -19254,67 +19283,42 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           else el.classList.add("mj-svc-locked-hidden");
         };
 
-        toggleEl("btnTabBookView", hasJ);
-        toggleEl("btnTabDasa100View", hasJ);
-        toggleEl("btnTabCalcStepsView", hasJ);
-        toggleEl("btnTabPoruthamView", hasP);
-        toggleEl("btnTabVasthuView", hasV);
+        // Strictly isolate ONLY the currently selected service so all 3 feel like individual apps inside 1 app
+        toggleEl("btnTabBookView", isJ);
+        toggleEl("btnTabDasa100View", isJ);
+        toggleEl("btnTabCalcStepsView", isJ);
+        toggleEl("btnTabPoruthamView", isP);
+        toggleEl("btnTabVasthuView", isV);
 
-        updateUnlockMoreButton(unlocked);
+        ensureBackToHubBar(serviceKey);
 
-        if (unlocked.length === 0) {
-          openServiceGateModal(false);
-          return;
-        }
-
-        let active = preferredService;
-        if (!active || unlocked.indexOf(active) === -1) {
-          try {
-            const saved = localStorage.getItem(ACTIVE_SVC_KEY);
-            if (saved && unlocked.indexOf(saved) !== -1) active = saved;
-          } catch (e) {}
-        }
-        if (!active || unlocked.indexOf(active) === -1) active = unlocked[0];
-
-        const svcObj = SERVICES.find(function (s) { return s.key === active; }) || SERVICES[0];
+        const svcObj = SERVICES.find(function (s) { return s.key === serviceKey; }) || SERVICES[0];
         if (typeof window.switchMainAppTab === "function") {
           try { window.switchMainAppTab(svcObj.tab); } catch (e) {}
         }
       }
 
-      function updateUnlockMoreButton(unlocked) {
-        let btn = document.getElementById("btnMjUnlockMoreServices");
-        const remaining = 3 - unlocked.length;
-        if (!btn) {
-          const anchor = document.getElementById("btnTabBookView") || document.getElementById("btnTabPoruthamView") || document.getElementById("btnTabVasthuView");
-          if (anchor && anchor.parentElement) {
-            btn = document.createElement("button");
-            btn.id = "btnMjUnlockMoreServices";
-            btn.type = "button";
-            btn.className = "px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:opacity-95 text-slate-950 border-2 border-amber-700 font-black text-xs sm:text-sm shadow-md flex items-center gap-1.5 cursor-pointer transition";
-            btn.onclick = function () { openServiceGateModal(true); };
-            anchor.parentElement.appendChild(btn);
-          }
+      function enterServiceView(serviceKey, pushHistory) {
+        const overlay = document.getElementById("mjServiceLockOverlay");
+        if (overlay) overlay.classList.add("hidden");
+        selectedPayService = null;
+        isolateSingleServiceView(serviceKey);
+        if (pushHistory !== false) {
+          try {
+            if (!window.history.state || window.history.state.mjHubView !== "service") {
+              window.history.pushState({ mjHubView: "service", service: serviceKey }, "", "#service-" + serviceKey);
+            } else {
+              window.history.replaceState({ mjHubView: "service", service: serviceKey }, "", "#service-" + serviceKey);
+            }
+          } catch (e) {}
         }
-        if (btn) {
-          if (remaining > 0) {
-            btn.style.display = "inline-flex";
-            btn.innerHTML = "<span>🔓</span><span>மற்ற சேவைகள் (" + remaining + " பூட்டு)</span>";
-          } else {
-            btn.style.display = "none";
-          }
-        }
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      let selectedPayService = null;
-
-      function renderServiceGateCards(allowClose) {
+      function renderServiceGateCards() {
         const overlay = document.getElementById("mjServiceLockOverlay");
         if (!overlay) return;
         const unlocked = getUnlockedServices();
-        const closeBtn = document.getElementById("btnMjCloseServiceGate");
-        if (closeBtn) closeBtn.style.display = (allowClose && unlocked.length > 0) ? "inline-flex" : "none";
-
         const cardsWrap = document.getElementById("mjServiceGateCards");
         if (!cardsWrap) return;
 
@@ -19324,10 +19328,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           const feeLabel = fee > 0 ? ("₹" + fee) : "இலவசம் / OTP";
           const isSelected = selectedPayService === svc.key;
           const cardBorder = isUnlocked
-            ? "border-emerald-500 bg-emerald-50/90"
+            ? "border-emerald-500 bg-emerald-50/90 hover:bg-emerald-100/80"
             : (isSelected ? "border-amber-500 bg-amber-50 ring-2 ring-amber-400" : "border-slate-300 bg-white hover:border-amber-400");
           const actionBadge = isUnlocked
-            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black">✅ திறக்கப்பட்டது — திற</span>'
+            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black">✅ திற →</span>'
             : '<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">💳 ' + feeLabel + '</span>';
 
           return '<button type="button" onclick="window.mjSelectGateService(\'' + svc.key + '\')" class="w-full text-left p-3.5 rounded-2xl border-2 ' + cardBorder + ' shadow-sm transition cursor-pointer flex items-center justify-between gap-3">'
@@ -19387,35 +19391,35 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         wrap.id = "mjServiceLockOverlay";
         wrap.className = "fixed inset-0 z-[99990] hidden bg-gradient-to-br from-[#061224] via-[#0c2344] to-[#040d1a] overflow-y-auto p-3 sm:p-5 flex items-center justify-center";
         wrap.innerHTML = '<div class="w-full max-w-md bg-[#fffdf9] border-4 double rounded-3xl shadow-2xl p-5 space-y-4 my-auto" style="border-color:#1d4ed8;">'
-          + '<div class="flex items-start justify-between gap-2">'
-          + '<div>'
-          + '<div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-400 text-[11px] font-black mb-1">🔐 நண்பர் ஆப் — சேவை தேர்வு</div>'
+          + '<div class="text-center space-y-1">'
+          + '<div class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-400 text-[11px] font-black">🏠 நண்பர் ஆப் — முதன்மை முகப்பு</div>'
           + '<h2 class="text-lg sm:text-xl font-black" style="color:#1e3a8a;">முருகேசன் ஜோதிடம் — கைக்கணக்கு</h2>'
-          + '<p class="text-xs font-bold text-slate-600">உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுத்துத் தொடரவும்</p>'
-          + '</div>'
-          + '<button id="btnMjCloseServiceGate" type="button" onclick="window.mjCloseServiceGateModal()" class="hidden px-2.5 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black cursor-pointer">✕ மூடு</button>'
+          + '<p class="text-xs font-bold text-slate-600">உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுக்கவும்</p>'
           + '</div>'
           + '<div id="mjServiceGateCards" class="space-y-2.5"></div>'
           + '<div id="mjServiceGatePayPanel" class="hidden"></div>'
           + '<div class="text-[10px] font-bold text-slate-500 text-center pt-1 border-t border-slate-200">'
-          + '💡 ஒரு சேவையைத் திறந்த பிறகு, தேவைப்பட்டால் உள்ளே உள்ள <b>"🔓 மற்ற சேவைகள்"</b> பொத்தான் மூலம் மற்ற சேவைகளையும் திறக்கலாம்.'
+          + '💡 உள்ளே சென்ற பிறகும் <b>Back</b> அல்லது <b>"⬅️ முகப்பு"</b> அழுத்தி மீண்டும் இந்த 3 சேவைகளுக்குத் திரும்பலாம்.'
           + '</div>'
           + '</div>';
         document.body.appendChild(wrap);
       }
 
-      function openServiceGateModal(allowClose) {
+      function openServiceHubModal() {
         ensureServiceGateModal();
         const overlay = document.getElementById("mjServiceLockOverlay");
         if (!overlay) return;
-        renderServiceGateCards(!!allowClose);
+        currentActiveService = null;
+        selectedPayService = null;
+        renderServiceGateCards();
         overlay.classList.remove("hidden");
       }
 
-      window.mjCloseServiceGateModal = function () {
-        const overlay = document.getElementById("mjServiceLockOverlay");
-        if (overlay && getUnlockedServices().length > 0) {
-          overlay.classList.add("hidden");
+      window.mjGoBackToServiceHub = function () {
+        if (window.history.state && window.history.state.mjHubView === "service") {
+          window.history.back();
+        } else {
+          openServiceHubModal();
         }
       };
 
@@ -19427,47 +19431,56 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       window.mjEnterServiceWithOtp = function (serviceKey) {
         unlockService(serviceKey);
-        const overlay = document.getElementById("mjServiceLockOverlay");
-        if (overlay) overlay.classList.add("hidden");
-        applyServiceTabVisibility(serviceKey);
+        enterServiceView(serviceKey, true);
       };
 
       window.mjSelectGateService = function (serviceKey) {
         const unlocked = getUnlockedServices();
         if (unlocked.indexOf(serviceKey) !== -1) {
           try { localStorage.setItem(ACTIVE_SVC_KEY, serviceKey); } catch (e) {}
-          const overlay = document.getElementById("mjServiceLockOverlay");
-          if (overlay) overlay.classList.add("hidden");
-          applyServiceTabVisibility(serviceKey);
+          enterServiceView(serviceKey, true);
           return;
         }
         const fee = getFeeFor(serviceKey);
         const gwUrl = getGatewayUrlFor(serviceKey);
         if (fee <= 0 && !gwUrl) {
-          // Free mode (Master hasn't set fee yet): unlock selected service only, keep other 2 hidden
           unlockService(serviceKey);
-          const overlay = document.getElementById("mjServiceLockOverlay");
-          if (overlay) overlay.classList.add("hidden");
-          applyServiceTabVisibility(serviceKey);
+          enterServiceView(serviceKey, true);
           return;
         }
         selectedPayService = serviceKey;
-        renderServiceGateCards(unlocked.length > 0);
+        renderServiceGateCards();
       };
 
       window.mjRefreshServiceGateFees = function () {
         const overlay = document.getElementById("mjServiceLockOverlay");
         if (overlay && !overlay.classList.contains("hidden")) {
-          renderServiceGateCards(getUnlockedServices().length > 0);
+          renderServiceGateCards();
         }
       };
 
+      window.addEventListener("popstate", function (ev) {
+        const st = ev.state;
+        if (st && st.mjHubView === "service" && st.service) {
+          enterServiceView(st.service, false);
+        } else {
+          openServiceHubModal();
+        }
+      });
+
       function initServiceGate() {
         ensureServiceGateModal();
-        const paidService = checkReturnedPaymentUnlock();
-        applyServiceTabVisibility(paidService);
+        try {
+          window.history.replaceState({ mjHubView: "hub" }, "", window.location.pathname + window.location.search);
+        } catch (e) {}
 
-        // Watch for real-time Master fee updates from Firebase
+        const paidService = checkReturnedPaymentUnlock();
+        if (paidService) {
+          enterServiceView(paidService, true);
+        } else {
+          openServiceHubModal();
+        }
+
         let lastFeesSig = JSON.stringify(window._mjAppPaymentFees || {});
         setInterval(function () {
           const curSig = JSON.stringify(window._mjAppPaymentFees || {});
@@ -19483,6 +19496,157 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       } else {
         setTimeout(initServiceGate, 250);
       }
+    })();
+  </script>
+
+  <script id="mjManualOverrideLockScript">
+    (function () {
+      if (window.__mjManualOverrideLockInit) return;
+      window.__mjManualOverrideLockInit = true;
+
+      const REQUIRED_PASS = "correction";
+      window.__mjManualOverrideUnlocked = false;
+
+      function ensurePassModal() {
+        let modal = document.getElementById("mjManualOverridePassModal");
+        if (modal) return modal;
+        modal = document.createElement("div");
+        modal.id = "mjManualOverridePassModal";
+        modal.className = "fixed inset-0 z-[99998] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4";
+        modal.innerHTML = ''
+          + '<div class="w-full max-w-sm bg-white border-2 border-violet-600 rounded-2xl shadow-2xl p-5 space-y-3 text-slate-900">'
+          + '  <div class="flex items-center justify-between">'
+          + '    <div class="font-black text-sm sm:text-base text-violet-950">🔐 கைக்கணக்கு நேரடி திருத்தம்</div>'
+          + '    <button type="button" id="btnMjOvCancelX" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-black cursor-pointer">✕</button>'
+          + '  </div>'
+          + '  <p class="text-xs font-bold text-slate-600">இந்தப் பகுதியைத் திறக்க கடவுச்சொல் (Password) உள்ளிடவும்:</p>'
+          + '  <input id="inpMjOvPass" type="password" autocomplete="off" placeholder="கடவுச்சொல் உள்ளிடவும்..." class="w-full px-3 py-2.5 rounded-xl border-2 border-violet-300 focus:border-violet-600 focus:outline-none text-sm font-bold" />'
+          + '  <div id="mjOvPassErr" class="hidden text-xs font-extrabold text-rose-600">❌ தவறான கடவுச்சொல்! மீண்டும் முயற்சிக்கவும்.</div>'
+          + '  <div class="flex gap-2 pt-1">'
+          + '    <button type="button" id="btnMjOvCancel" class="flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">ரத்து</button>'
+          + '    <button type="button" id="btnMjOvUnlock" class="flex-1 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-black text-xs shadow cursor-pointer">🔓 திற (Unlock)</button>'
+          + '  </div>'
+          + '</div>';
+        document.body.appendChild(modal);
+
+        const closeModal = function () {
+          modal.classList.add("hidden");
+          const err = document.getElementById("mjOvPassErr");
+          if (err) err.classList.add("hidden");
+        };
+
+        const tryUnlock = function () {
+          const inp = document.getElementById("inpMjOvPass");
+          const err = document.getElementById("mjOvPassErr");
+          const val = (inp ? inp.value : "").trim();
+          if (val === REQUIRED_PASS) {
+            window.__mjManualOverrideUnlocked = true;
+            closeModal();
+            const panel = document.getElementById("mjManualOverridePanel");
+            if (panel) {
+              const badge = document.getElementById("mjManualOverrideLockBadge");
+              if (badge) {
+                badge.textContent = "🔓 திறக்கப்பட்டது";
+                badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold";
+              }
+              panel.open = true;
+            }
+          } else {
+            if (err) err.classList.remove("hidden");
+            if (inp) { inp.focus(); inp.select(); }
+          }
+        };
+
+        document.getElementById("btnMjOvCancel").addEventListener("click", closeModal);
+        document.getElementById("btnMjOvCancelX").addEventListener("click", closeModal);
+        document.getElementById("btnMjOvUnlock").addEventListener("click", tryUnlock);
+        document.getElementById("inpMjOvPass").addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            tryUnlock();
+          } else if (ev.key === "Escape") {
+            closeModal();
+          }
+        });
+        return modal;
+      }
+
+      function openPassModal() {
+        const modal = ensurePassModal();
+        const inp = document.getElementById("inpMjOvPass");
+        const err = document.getElementById("mjOvPassErr");
+        if (err) err.classList.add("hidden");
+        if (inp) inp.value = "";
+        modal.classList.remove("hidden");
+        setTimeout(function () { if (inp) inp.focus(); }, 60);
+      }
+
+      function bindManualOverrideLock() {
+        const panel = document.getElementById("mjManualOverridePanel");
+        if (!panel || panel.__mjLockBound) return;
+        panel.__mjLockBound = true;
+        panel.open = false;
+
+        const summary = panel.querySelector("summary");
+        if (summary) {
+          if (!document.getElementById("mjManualOverrideLockBadge")) {
+            const b = document.createElement("span");
+            b.id = "mjManualOverrideLockBadge";
+            b.className = "text-[11px] px-2 py-0.5 rounded-full bg-rose-700 text-white font-bold";
+            b.textContent = "🔒 பூட்டு (Password)";
+            summary.appendChild(b);
+          }
+          summary.addEventListener("click", function (ev) {
+            if (!window.__mjManualOverrideUnlocked) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              openPassModal();
+            }
+          });
+        }
+
+        panel.addEventListener("toggle", function () {
+          if (panel.open && !window.__mjManualOverrideUnlocked) {
+            panel.open = false;
+            openPassModal();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindManualOverrideLock);
+      } else {
+        bindManualOverrideLock();
+      }
+      setTimeout(bindManualOverrideLock, 500);
+    })();
+  </script>
+
+  <script id="mjNoPullToRefreshScript">
+    (function () {
+      if (window.__mjNoPtrInit) return;
+      window.__mjNoPtrInit = true;
+      let startY = 0;
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      document.addEventListener("touchmove", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) return;
+        // Check if target is inside a scrollable container that is scrolled down
+        let el = e.target;
+        while (el && el !== document.body && el !== document.documentElement) {
+          if (el.scrollTop > 0) return;
+          el = el.parentElement;
+        }
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        if (scrollTop <= 0) {
+          e.preventDefault();
+        }
+      }, { passive: false });
     })();
   </script>
 </body>

@@ -2,9 +2,8 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Per-Service Lock Page in Kai-Kanakku Friend App: 3 separate service cards (Jathagam, Porutham, Vasthu) with live Master-synced fees
-- Auto-hides the other 2 services once inside, plus 'Unlock More Services' button to unlock remaining services anytime
-- Supports separate Cashfree/Razorpay Payment Form redirects (?service=jathagam|porutham|vasthu) & UPI QR/OTP flow
+- Disabled Pull-to-Refresh gesture across both Kai-Kanakku Friend & Master apps (overscroll-behavior-y: none + touch guard)
+- Keeps smooth scrolling inside forms and modals while preventing accidental page reloads on mobile
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -682,6 +681,12 @@
       #mjMobileBottomNav, #mjLiveUpdateToast { display: none !important; }
     }
   </style>
+  <style id="mjNoPullToRefreshStyle">
+    html, body {
+      overscroll-behavior-y: none !important;
+      overscroll-behavior: none !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -743,7 +748,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.53</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.55</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -19600,6 +19605,157 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         installTanglishListeners();
       }
       setTimeout(installTanglishListeners, 600);
+    })();
+  </script>
+
+  <script id="mjManualOverrideLockScript">
+    (function () {
+      if (window.__mjManualOverrideLockInit) return;
+      window.__mjManualOverrideLockInit = true;
+
+      const REQUIRED_PASS = "correction";
+      window.__mjManualOverrideUnlocked = false;
+
+      function ensurePassModal() {
+        let modal = document.getElementById("mjManualOverridePassModal");
+        if (modal) return modal;
+        modal = document.createElement("div");
+        modal.id = "mjManualOverridePassModal";
+        modal.className = "fixed inset-0 z-[99998] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4";
+        modal.innerHTML = ''
+          + '<div class="w-full max-w-sm bg-white border-2 border-violet-600 rounded-2xl shadow-2xl p-5 space-y-3 text-slate-900">'
+          + '  <div class="flex items-center justify-between">'
+          + '    <div class="font-black text-sm sm:text-base text-violet-950">🔐 கைக்கணக்கு நேரடி திருத்தம்</div>'
+          + '    <button type="button" id="btnMjOvCancelX" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-black cursor-pointer">✕</button>'
+          + '  </div>'
+          + '  <p class="text-xs font-bold text-slate-600">இந்தப் பகுதியைத் திறக்க கடவுச்சொல் (Password) உள்ளிடவும்:</p>'
+          + '  <input id="inpMjOvPass" type="password" autocomplete="off" placeholder="கடவுச்சொல் உள்ளிடவும்..." class="w-full px-3 py-2.5 rounded-xl border-2 border-violet-300 focus:border-violet-600 focus:outline-none text-sm font-bold" />'
+          + '  <div id="mjOvPassErr" class="hidden text-xs font-extrabold text-rose-600">❌ தவறான கடவுச்சொல்! மீண்டும் முயற்சிக்கவும்.</div>'
+          + '  <div class="flex gap-2 pt-1">'
+          + '    <button type="button" id="btnMjOvCancel" class="flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">ரத்து</button>'
+          + '    <button type="button" id="btnMjOvUnlock" class="flex-1 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-black text-xs shadow cursor-pointer">🔓 திற (Unlock)</button>'
+          + '  </div>'
+          + '</div>';
+        document.body.appendChild(modal);
+
+        const closeModal = function () {
+          modal.classList.add("hidden");
+          const err = document.getElementById("mjOvPassErr");
+          if (err) err.classList.add("hidden");
+        };
+
+        const tryUnlock = function () {
+          const inp = document.getElementById("inpMjOvPass");
+          const err = document.getElementById("mjOvPassErr");
+          const val = (inp ? inp.value : "").trim();
+          if (val === REQUIRED_PASS) {
+            window.__mjManualOverrideUnlocked = true;
+            closeModal();
+            const panel = document.getElementById("mjManualOverridePanel");
+            if (panel) {
+              const badge = document.getElementById("mjManualOverrideLockBadge");
+              if (badge) {
+                badge.textContent = "🔓 திறக்கப்பட்டது";
+                badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold";
+              }
+              panel.open = true;
+            }
+          } else {
+            if (err) err.classList.remove("hidden");
+            if (inp) { inp.focus(); inp.select(); }
+          }
+        };
+
+        document.getElementById("btnMjOvCancel").addEventListener("click", closeModal);
+        document.getElementById("btnMjOvCancelX").addEventListener("click", closeModal);
+        document.getElementById("btnMjOvUnlock").addEventListener("click", tryUnlock);
+        document.getElementById("inpMjOvPass").addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            tryUnlock();
+          } else if (ev.key === "Escape") {
+            closeModal();
+          }
+        });
+        return modal;
+      }
+
+      function openPassModal() {
+        const modal = ensurePassModal();
+        const inp = document.getElementById("inpMjOvPass");
+        const err = document.getElementById("mjOvPassErr");
+        if (err) err.classList.add("hidden");
+        if (inp) inp.value = "";
+        modal.classList.remove("hidden");
+        setTimeout(function () { if (inp) inp.focus(); }, 60);
+      }
+
+      function bindManualOverrideLock() {
+        const panel = document.getElementById("mjManualOverridePanel");
+        if (!panel || panel.__mjLockBound) return;
+        panel.__mjLockBound = true;
+        panel.open = false;
+
+        const summary = panel.querySelector("summary");
+        if (summary) {
+          if (!document.getElementById("mjManualOverrideLockBadge")) {
+            const b = document.createElement("span");
+            b.id = "mjManualOverrideLockBadge";
+            b.className = "text-[11px] px-2 py-0.5 rounded-full bg-rose-700 text-white font-bold";
+            b.textContent = "🔒 பூட்டு (Password)";
+            summary.appendChild(b);
+          }
+          summary.addEventListener("click", function (ev) {
+            if (!window.__mjManualOverrideUnlocked) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              openPassModal();
+            }
+          });
+        }
+
+        panel.addEventListener("toggle", function () {
+          if (panel.open && !window.__mjManualOverrideUnlocked) {
+            panel.open = false;
+            openPassModal();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindManualOverrideLock);
+      } else {
+        bindManualOverrideLock();
+      }
+      setTimeout(bindManualOverrideLock, 500);
+    })();
+  </script>
+
+  <script id="mjNoPullToRefreshScript">
+    (function () {
+      if (window.__mjNoPtrInit) return;
+      window.__mjNoPtrInit = true;
+      let startY = 0;
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      document.addEventListener("touchmove", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) return;
+        // Check if target is inside a scrollable container that is scrolled down
+        let el = e.target;
+        while (el && el !== document.body && el !== document.documentElement) {
+          if (el.scrollTop > 0) return;
+          el = el.parentElement;
+        }
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        if (scrollTop <= 0) {
+          e.preventDefault();
+        }
+      }, { passive: false });
     })();
   </script>
 </body>
