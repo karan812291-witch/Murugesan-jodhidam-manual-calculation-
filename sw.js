@@ -1,4 +1,4 @@
-const MJ_CACHE_NAME = "murugesan-kaikanakku-v26-57";
+const MJ_CACHE_NAME = "murugesan-kaikanakku-v26-59";
 const MJ_PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -53,24 +53,29 @@ function mjIsHtmlRequest(request) {
   return request.mode === "navigate" || url.endsWith("/") || url.endsWith(".html") || url.includes(".html?");
 }
 
-function mjNetworkFirstHtml(request) {
+function mjFallbackHtmlPath(url) {
+  if (url && url.includes("master.html")) return "./master.html";
+  if (url && url.includes("unlocked.html")) return "./unlocked.html";
+  return "./index.html";
+}
+
+function mjFastStaleWhileRevalidateHtml(request) {
   return caches.open(MJ_CACHE_NAME).then(function(cache) {
-    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(function() { controller.abort(); }, 2800) : null;
-    return fetch(request, { cache: "no-store", signal: controller ? controller.signal : undefined })
-      .then(function(resp) {
-        if (timer) clearTimeout(timer);
-        if (resp && resp.status === 200 && (resp.type === "basic" || resp.type === "cors")) {
-          cache.put(request, resp.clone()).catch(function() {});
-        }
-        return resp;
-      })
-      .catch(function() {
-        if (timer) clearTimeout(timer);
-        return cache.match(request).then(function(cached) {
-          return cached || cache.match("./index.html");
+    const fallbackPath = mjFallbackHtmlPath(request.url || "");
+    return cache.match(request, { ignoreSearch: true }).then(function(cached) {
+      const networkPromise = fetch(request, { cache: "no-store" })
+        .then(function(resp) {
+          if (resp && resp.status === 200 && (resp.type === "basic" || resp.type === "cors")) {
+            cache.put(fallbackPath, resp.clone()).catch(function() {});
+            cache.put(request, resp.clone()).catch(function() {});
+          }
+          return resp;
+        })
+        .catch(function() {
+          return cached || cache.match(fallbackPath);
         });
-      });
+      return cached || networkPromise;
+    });
   });
 }
 
@@ -80,11 +85,10 @@ self.addEventListener("fetch", function(event) {
   if (url.includes("firestore.googleapis.com") || url.includes("generativelanguage.googleapis.com") || url.includes("emailjs.com")) return;
 
   if (mjIsHtmlRequest(event.request)) {
-    event.respondWith(mjNetworkFirstHtml(event.request));
+    event.respondWith(mjFastStaleWhileRevalidateHtml(event.request));
     return;
   }
 
-  // Static assets: Stale-While-Revalidate for instant shell load
   event.respondWith(
     caches.open(MJ_CACHE_NAME).then(function(cache) {
       return cache.match(event.request).then(function(cached) {
@@ -94,7 +98,7 @@ self.addEventListener("fetch", function(event) {
           }
           return resp;
         }).catch(function() {
-          return cached || caches.match("./index.html");
+          return cached || caches.match(mjFallbackHtmlPath(url));
         });
         return cached || networkPromise;
       });

@@ -2,8 +2,10 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Restored 100% original native browser scrolling & pull-down behavior (removed all pull-to-refresh CSS/JS overrides)
-- Ensured free Jathagam mode also clears blur/pointer-events lock cleanly
+- Added Kai-Kanakku Friend App User Login (Name + 10-digit Mobile) synced live to Firebase Firestore (friend_users)
+- Personalized Tamil Welcome Greeting after login: 'வணக்கம் <Name>, முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது! - இப்படிக்கு ஜெ. கரண் BE, DA.'
+- Changed Rs. 0 fee behavior in Friend App: no free bypass; requires Master 6-digit OTP unless Master explicitly grants direct access
+- Added 'Friend Users & Access Control' manager in Kai-Kanakku Master App to view all registered users and toggle Jathagam / Porutham / Vasthu OPEN or LOCKED per account in real time
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -681,6 +683,7 @@
       #mjMobileBottomNav, #mjLiveUpdateToast { display: none !important; }
     }
   </style>
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -742,7 +745,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.57</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.59</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -19722,6 +19725,181 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         bindManualOverrideLock();
       }
       setTimeout(bindManualOverrideLock, 500);
+    })();
+  </script>
+
+  <script id="mjMasterFriendUsersScript">
+    (function () {
+      if (window.__mjMasterFriendUsersInit) return;
+      window.__mjMasterFriendUsersInit = true;
+
+      let _usersList = [];
+      let _searchQuery = "";
+      let _unsub = null;
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function ensureMasterUsersModal() {
+        let modal = document.getElementById("mjMasterFriendUsersModal");
+        if (modal) return modal;
+        modal = document.createElement("div");
+        modal.id = "mjMasterFriendUsersModal";
+        modal.className = "fixed inset-0 z-[99995] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto";
+        modal.innerHTML = ''
+          + '<div class="w-full max-w-2xl bg-[#fffdf9] border-2 border-amber-500 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[90vh] flex flex-col">'
+          + '  <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2.5">'
+          + '    <div>'
+          + '      <h3 class="text-base sm:text-lg font-black text-slate-900">👥 நண்பர் ஆப் பயனர்கள் &amp; தனிப்பட்ட அணுகல்</h3>'
+          + '      <p class="text-[11px] font-bold text-slate-600">குறிப்பிட்ட கணக்கிற்கு ஜாதகம் / பொருத்தம் / வாஸ்து நேரடியாக Open அல்லது Close செய்யவும்</p>'
+          + '    </div>'
+          + '    <button type="button" onclick="window.mjCloseMasterFriendUsers()" class="px-3 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black cursor-pointer">✕ மூடு</button>'
+          + '  </div>'
+          + '  <div class="flex items-center gap-2">'
+          + '    <input id="inpMjMasterUserSearch" type="text" placeholder="🔍 பெயர் அல்லது மொபைல் எண் தேடவும்..." oninput="window.mjFilterMasterUsers(this.value)" class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-xs sm:text-sm font-bold bg-white text-slate-900" />'
+          + '    <span id="mjMasterUsersCountBadge" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 text-xs font-black shrink-0">0 பயனர்கள்</span>'
+          + '  </div>'
+          + '  <div id="mjMasterFriendUsersList" class="overflow-y-auto space-y-2.5 pr-1 flex-1 min-h-[200px]"></div>'
+          + '</div>';
+        document.body.appendChild(modal);
+        return modal;
+      }
+
+      function renderUsersList() {
+        const box = document.getElementById("mjMasterFriendUsersList");
+        const countEl = document.getElementById("mjMasterUsersCountBadge");
+        if (!box) return;
+        const q = (_searchQuery || "").trim().toLowerCase();
+        const filtered = _usersList.filter(function (u) {
+          if (!q) return true;
+          return (u.name || "").toLowerCase().includes(q) || (u.phone || "").includes(q);
+        });
+        if (countEl) countEl.textContent = filtered.length + " பயனர்கள்";
+
+        if (filtered.length === 0) {
+          box.innerHTML = '<div class="p-6 text-center text-xs font-bold text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">நண்பர் ஆப்பில் உள்நுழைந்த பயனர்கள் இன்னும் இல்லை (அல்லது தேடலில் கிடைக்கவில்லை).</div>';
+          return;
+        }
+
+        const svcDefs = [
+          { key: "jathagam", label: "🪐 ஜாதகம்" },
+          { key: "porutham", label: "💍 பொருத்தம்" },
+          { key: "vasthu",   label: "🏠 வாஸ்து" }
+        ];
+
+        box.innerHTML = filtered.map(function (u) {
+          const perms = u.permissions || {};
+          const dt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+          const btns = svcDefs.map(function (sd) {
+            const on = !!perms[sd.key];
+            const cls = on
+              ? "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700"
+              : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300";
+            return '<button type="button" onclick="window.mjToggleUserServiceAccess(\'' + esc(u.phone) + '\',\'' + sd.key + '\',' + (on ? 'false' : 'true') + ')" class="px-2.5 py-1.5 rounded-xl border font-black text-[11px] cursor-pointer transition flex items-center gap-1 ' + cls + '">'
+              + '<span>' + sd.label + ':</span>'
+              + '<span>' + (on ? '🔓 OPEN' : '🔒 LOCK') + '</span>'
+              + '</button>';
+          }).join("");
+
+          return '<div class="p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-2xs space-y-2">'
+            + '  <div class="flex flex-wrap items-center justify-between gap-2">'
+            + '    <div>'
+            + '      <div class="font-black text-sm text-slate-900">👤 ' + esc(u.name) + ' <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span></div>'
+            + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + '</div>'
+            + '    </div>'
+            + '    <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
+            + '  </div>'
+            + '  <div class="flex flex-wrap gap-2 pt-1">' + btns + '</div>'
+            + '</div>';
+        }).join("");
+      }
+
+      function startListener() {
+        if (_unsub || typeof mjDb === "undefined" || !mjDb) return;
+        _unsub = mjDb.collection("friend_users").onSnapshot(function (snap) {
+          const arr = [];
+          snap.forEach(function (doc) {
+            const d = doc.data();
+            if (d && d.phone) arr.push(d);
+          });
+          arr.sort(function (a, b) {
+            return String(b.lastLoginAt || "").localeCompare(String(a.lastLoginAt || ""));
+          });
+          _usersList = arr;
+          const badge = document.getElementById("mjTopFriendUsersCount");
+          if (badge) badge.textContent = String(arr.length);
+          renderUsersList();
+        }, function () {});
+      }
+
+      window.mjOpenMasterFriendUsers = function () {
+        const modal = ensureMasterUsersModal();
+        startListener();
+        renderUsersList();
+        modal.classList.remove("hidden");
+      };
+
+      window.mjCloseMasterFriendUsers = function () {
+        const modal = document.getElementById("mjMasterFriendUsersModal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      window.mjFilterMasterUsers = function (val) {
+        _searchQuery = val || "";
+        renderUsersList();
+      };
+
+      window.mjToggleUserServiceAccess = async function (phone, serviceKey, nextState) {
+        if (typeof mjDb === "undefined" || !mjDb) return;
+        try {
+          await mjDb.collection("friend_users").doc(phone).set({
+            permissions: { [serviceKey]: !!nextState },
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          if (typeof showToast === "function") {
+            showToast((nextState ? "🔓 திறக்கப்பட்டது: " : "🔒 பூட்டப்பட்டது: ") + phone + " (" + serviceKey + ")", "success");
+          }
+        } catch (e) {
+          if (typeof showToast === "function") showToast("❌ அணுகல் மாற்ற முடியவில்லை", "error");
+        }
+      };
+
+      window.mjDeleteFriendUserRecord = function (phone, name) {
+        const doDel = async function () {
+          if (typeof mjDb === "undefined" || !mjDb) return;
+          try {
+            await mjDb.collection("friend_users").doc(phone).delete();
+            if (typeof showToast === "function") showToast("🗑️ பயனர் நீக்கப்பட்டார்: " + name, "success");
+          } catch (e) {}
+        };
+        if (typeof window.mjConfirmAction === "function") {
+          window.mjConfirmAction("பயனர் கணக்கை நீக்கவா?", name + " (" + phone + ") கணக்கை நீக்க விரும்புகிறீர்களா?", doDel);
+        } else {
+          doDel();
+        }
+      };
+
+      function injectMasterUsersButton() {
+        if (document.getElementById("btnTabMasterFriendUsers")) return;
+        const anchor = document.getElementById("btnTabMasterOtpView") || document.getElementById("btnTabVasthuView");
+        if (!anchor || !anchor.parentElement) return;
+        const btn = document.createElement("button");
+        btn.id = "btnTabMasterFriendUsers";
+        btn.type = "button";
+        btn.onclick = function () { window.mjOpenMasterFriendUsers(); };
+        btn.className = "px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-2 border-indigo-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition";
+        btn.innerHTML = '<span>👥</span><span>நண்பர் பயனர்கள்</span><span id="mjTopFriendUsersCount" class="px-1.5 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-black">0</span>';
+        anchor.parentElement.appendChild(btn);
+        startListener();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(injectMasterUsersButton, 400); });
+      } else {
+        setTimeout(injectMasterUsersButton, 400);
+      }
+      setTimeout(injectMasterUsersButton, 1200);
     })();
   </script>
 </body>

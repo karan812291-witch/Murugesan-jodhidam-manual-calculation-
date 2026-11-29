@@ -2,8 +2,10 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Restored 100% original native browser scrolling & pull-down behavior (removed all pull-to-refresh CSS/JS overrides)
-- Ensured free Jathagam mode also clears blur/pointer-events lock cleanly
+- Added Kai-Kanakku Friend App User Login (Name + 10-digit Mobile) synced live to Firebase Firestore (friend_users)
+- Personalized Tamil Welcome Greeting after login: 'வணக்கம் <Name>, முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது! - இப்படிக்கு ஜெ. கரண் BE, DA.'
+- Changed Rs. 0 fee behavior in Friend App: no free bypass; requires Master 6-digit OTP unless Master explicitly grants direct access
+- Added 'Friend Users & Access Control' manager in Kai-Kanakku Master App to view all registered users and toggle Jathagam / Porutham / Vasthu OPEN or LOCKED per account in real time
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -681,6 +683,7 @@
       #mjMobileBottomNav, #mjLiveUpdateToast { display: none !important; }
     }
   </style>
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -821,7 +824,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.57</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.59</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -16673,8 +16676,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
         const key = [st.brideNak, st.brideRasi, st.groomNak, st.groomRasi, st.brideDob, st.groomDob].join("_");
         st._pendingKey = key;
-        const _porFee = Number((window._mjAppPaymentFees && window._mjAppPaymentFees.porutham) || 0) || 0;
-        if (_mjIsFriend() && _porFee <= 0) {
+        const _porDirectOpen = !!(window._mjUserDirectPerms && window._mjUserDirectPerms.porutham);
+        if (_mjIsFriend() && _porDirectOpen) {
           st.unlockedKey = key;
           st.reqCode = "";
         } else if (_mjIsFriend() && st.unlockedKey !== key) {
@@ -16871,8 +16874,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
         const key = [st.widthFt, st.lengthFt, st.facing].join("_");
         st._pendingKey = key;
-        const _vasFee = Number((window._mjAppPaymentFees && window._mjAppPaymentFees.vasthu) || 0) || 0;
-        if (_mjIsFriend() && _vasFee <= 0) {
+        const _vasDirectOpen = !!(window._mjUserDirectPerms && window._mjUserDirectPerms.vasthu);
+        if (_mjIsFriend() && _vasDirectOpen) {
           st.unlockedKey = key;
           st.reqCode = "";
         } else if (_mjIsFriend() && st.unlockedKey !== key) {
@@ -19175,18 +19178,93 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       if (window.__mjServiceGateInit) return;
       window.__mjServiceGateInit = true;
 
+      const USER_STORAGE_KEY = "MJ_FRIEND_USER_PROFILE_V1";
+      const APP_CODE = "kaikanakku";
       const SERVICES = [
         { key: "jathagam", tab: "book",     icon: "🪐", titleTa: "ஜாதகம் கணிக்க",     subTa: "26 பக்கங்கள் முழு ஜாதகம் & தசா புக்தி" },
         { key: "porutham", tab: "porutham", icon: "💍", titleTa: "திருமணப் பொருத்தம்", subTa: "10 பொருத்தம் & தோஷ ஆய்வு" },
         { key: "vasthu",   tab: "vasthu",   icon: "🏠", titleTa: "வாஸ்து சாஸ்திரம்",   subTa: "மனை ஆயாதி & வாஸ்து கணக்கீடு" }
       ];
 
+      window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
       let currentActiveService = null;
+      let userUnsubscribe = null;
+
+      function getSavedUser() {
+        try {
+          const raw = localStorage.getItem(USER_STORAGE_KEY);
+          if (raw) {
+            const u = JSON.parse(raw);
+            if (u && u.name && u.phone && /^[0-9]{10}$/.test(u.phone)) return u;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveLocalUser(user) {
+        try { localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user)); } catch (e) {}
+      }
+
+      function clearLocalUser() {
+        try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
+        window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
+        if (typeof userUnsubscribe === "function") {
+          try { userUnsubscribe(); } catch (e) {}
+          userUnsubscribe = null;
+        }
+      }
 
       function getFeeFor(serviceKey) {
         const fees = window._mjAppPaymentFees || {};
         const v = Number(fees[serviceKey] || 0);
         return isNaN(v) || v < 0 ? 0 : v;
+      }
+
+      function hasMasterDirectAccess(serviceKey) {
+        const p = window._mjUserDirectPerms || {};
+        return !!p[serviceKey];
+      }
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function syncUserToFirestore(user) {
+        if (!user || !user.phone) return;
+        const attempt = function (tries) {
+          if (typeof mjDb === "undefined" || !mjDb) {
+            if (tries > 0) setTimeout(function () { attempt(tries - 1); }, 700);
+            return;
+          }
+          const docRef = mjDb.collection("friend_users").doc(user.phone);
+          docRef.set({
+            name: user.name,
+            phone: user.phone,
+            lastLoginAt: new Date().toISOString(),
+            lastApp: APP_CODE,
+            apps: { [APP_CODE]: true }
+          }, { merge: true }).catch(function () {});
+
+          if (typeof userUnsubscribe === "function") {
+            try { userUnsubscribe(); } catch (e) {}
+          }
+          userUnsubscribe = docRef.onSnapshot(function (doc) {
+            if (doc && doc.exists && doc.data()) {
+              const d = doc.data();
+              const perms = d.permissions || {};
+              window._mjUserDirectPerms = {
+                jathagam: !!perms.jathagam,
+                porutham: !!perms.porutham,
+                vasthu: !!perms.vasthu
+              };
+              window.mjRefreshServiceGateFees();
+              if (currentActiveService) {
+                applyCurrentServiceLockState(currentActiveService);
+              }
+            }
+          }, function () {});
+        };
+        attempt(8);
       }
 
       function setFriendJathagamModalVisible(show) {
@@ -19225,16 +19303,38 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           }
         }
         if (bar) {
+          const directOpen = hasMasterDirectAccess(serviceKey);
           const fee = getFeeFor(serviceKey);
-          const feeBadge = fee > 0 ? ("₹" + fee) : "இலவசம்";
+          const statusBadge = directOpen
+            ? "✅ Master Open"
+            : (fee > 0 ? ("₹" + fee + " / OTP") : "🔐 OTP தேவை");
           bar.innerHTML = ''
             + '<button type="button" onclick="window.mjGoBackToServiceHub()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400 font-black text-xs sm:text-sm shadow flex items-center gap-1.5 cursor-pointer transition">'
             + '  <span>⬅️</span><span>முகப்பு (மற்ற சேவைகள்)</span>'
             + '</button>'
             + '<span class="px-3 py-1 rounded-full bg-amber-100 text-slate-900 border border-amber-400 font-black text-xs">'
-            + svcObj.icon + ' ' + svcObj.titleTa + ' (' + feeBadge + ')'
+            + svcObj.icon + ' ' + svcObj.titleTa + ' (' + statusBadge + ')'
             + '</span>';
         }
+      }
+
+      function applyCurrentServiceLockState(serviceKey) {
+        if (serviceKey === "jathagam") {
+          if (hasMasterDirectAccess("jathagam")) {
+            try {
+              if (typeof isFriendOtpUnlockedCurrent !== "undefined") isFriendOtpUnlockedCurrent = true;
+              if (typeof setBookContainerLockedState === "function") setBookContainerLockedState(false);
+            } catch (e) {}
+            setFriendJathagamModalVisible(false);
+          } else {
+            // Even when fee === 0, OTP is required unless Master opened this account or OTP was verified
+            const alreadyUnlocked = (typeof isFriendOtpUnlockedCurrent !== "undefined" && isFriendOtpUnlockedCurrent);
+            setFriendJathagamModalVisible(!alreadyUnlocked);
+          }
+        } else {
+          setFriendJathagamModalVisible(false);
+        }
+        ensureBackToHubBar(serviceKey);
       }
 
       function isolateSingleServiceView(serviceKey) {
@@ -19250,39 +19350,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           else el.classList.add("mj-svc-locked-hidden");
         };
 
-        // Strictly show ONLY the selected service — all 3 are 100% independent
         toggleEl("btnTabBookView", isJ);
         toggleEl("btnTabDasa100View", isJ);
         toggleEl("btnTabCalcStepsView", isJ);
         toggleEl("btnTabPoruthamView", isP);
         toggleEl("btnTabVasthuView", isV);
 
-        ensureBackToHubBar(serviceKey);
-
-        if (isP || isV) {
-          // CRITICAL: Hide Jathagam's OTP lock modal so Porutham / Vasthu opens cleanly!
-          setFriendJathagamModalVisible(false);
-        } else if (isJ) {
-          const jFee = getFeeFor("jathagam");
-          if (jFee <= 0) {
-            // Jathagam is set to Free (₹0) in Master App -> unlock directly!
-            try {
-              if (typeof isFriendOtpUnlockedCurrent !== "undefined") isFriendOtpUnlockedCurrent = true;
-              if (typeof setBookContainerLockedState === "function") setBookContainerLockedState(false);
-            } catch (e) {}
-            setFriendJathagamModalVisible(false);
-          } else {
-            // Paid Jathagam: show Jathagam's own modal only if not already unlocked
-            const alreadyUnlocked = (typeof isFriendOtpUnlockedCurrent !== "undefined" && isFriendOtpUnlockedCurrent);
-            setFriendJathagamModalVisible(!alreadyUnlocked);
-          }
-        }
+        applyCurrentServiceLockState(serviceKey);
 
         const svcObj = SERVICES.find(function (s) { return s.key === serviceKey; }) || SERVICES[0];
         if (typeof window.switchMainAppTab === "function") {
           try { window.switchMainAppTab(svcObj.tab); } catch (e) {}
         }
-        // Force render + visibility for Porutham / Vasthu in case switchMainAppTab was overridden
         if (isP) {
           const pEl = document.getElementById("poruthamTabContainer");
           if (pEl) pEl.classList.remove("hidden");
@@ -19311,18 +19390,44 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         try { window.scrollTo(0, 0); } catch (e) {}
       }
 
-      function renderServiceGateCards() {
-        const cardsWrap = document.getElementById("mjServiceGateCards");
-        if (!cardsWrap) return;
+      function renderHubContent() {
+        const body = document.getElementById("mjServiceHubBody");
+        if (!body) return;
+        const user = getSavedUser();
 
-        cardsWrap.innerHTML = SERVICES.map(function (svc) {
+        if (!user) {
+          body.innerHTML = ''
+            + '<div class="space-y-3 text-left">'
+            + '  <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-950 text-center">'
+            + '    👤 முதலில் உங்கள் <b>பெயர்</b> மற்றும் <b>மொபைல் எண்ணை</b> உள்ளிட்டு உள்நுழையவும்.'
+            + '  </div>'
+            + '  <div>'
+            + '    <label class="block text-xs font-black text-slate-800 mb-1">பெயர் (Name)</label>'
+            + '    <input id="inpMjFriendLoginName" data-mj-tamil="1" type="text" placeholder="உங்கள் பெயரை உள்ளிடவும் (எ.கா: கரண்)" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+            + '  </div>'
+            + '  <div>'
+            + '    <label class="block text-xs font-black text-slate-800 mb-1">மொபைல் எண் (10-digit Mobile No.)</label>'
+            + '    <input id="inpMjFriendLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="10 இலக்க மொபைல் எண்" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+            + '  </div>'
+            + '  <div id="mjFriendLoginErr" class="hidden text-xs font-extrabold text-rose-600 text-center"></div>'
+            + '  <button type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-md cursor-pointer">✅ உள்நுழை (Login &amp; Continue)</button>'
+            + '</div>';
+          return;
+        }
+
+        const cardsHtml = SERVICES.map(function (svc) {
+          const directOpen = hasMasterDirectAccess(svc.key);
           const fee = getFeeFor(svc.key);
-          const isFree = fee <= 0;
-          const badgeHtml = isFree
-            ? '<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black">✅ இலவசம் — திற →</span>'
-            : '<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">💳 ₹' + fee + ' →</span>';
+          let badgeHtml = "";
+          if (directOpen) {
+            badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black">✅ திறக்கப்பட்டது →</span>';
+          } else if (fee > 0) {
+            badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">💳 ₹' + fee + ' / OTP →</span>';
+          } else {
+            badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-rose-700 text-white text-[11px] font-black">🔐 OTP தேவை →</span>';
+          }
 
-          return '<button type="button" onclick="window.mjSelectGateService(\'' + svc.key + '\')" class="w-full text-left p-4 rounded-2xl border-2 border-slate-300 bg-white hover:border-amber-500 hover:bg-amber-50/50 shadow-sm transition cursor-pointer flex items-center justify-between gap-3">'
+          return '<button type="button" onclick="window.mjSelectGateService(\'' + svc.key + '\')" class="w-full text-left p-4 rounded-2xl border-2 ' + (directOpen ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-300 bg-white hover:border-amber-500 hover:bg-amber-50/50') + ' shadow-sm transition cursor-pointer flex items-center justify-between gap-3">'
             + '<div class="flex items-center gap-3">'
             + '<div class="text-2xl sm:text-3xl">' + svc.icon + '</div>'
             + '<div>'
@@ -19333,6 +19438,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '<div class="shrink-0">' + badgeHtml + '</div>'
             + '</button>';
         }).join("");
+
+        body.innerHTML = ''
+          + '<div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 text-center space-y-1 shadow-xs">'
+          + '  <div class="text-sm sm:text-base font-black text-[#7f1d1d]">🙏 வணக்கம் ' + escapeHtml(user.name) + ',</div>'
+          + '  <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது!</div>'
+          + '  <div class="text-[11px] font-black text-rose-900 pt-0.5">— இப்படிக்கு ஜெ. கரண் BE, DA.</div>'
+          + '  <div class="flex items-center justify-center gap-2 pt-1 text-[10px] font-bold text-slate-600">'
+          + '    <span>📱 ' + escapeHtml(user.phone) + '</span>'
+          + '    <button type="button" onclick="window.mjFriendLogout()" class="px-2 py-0.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-black cursor-pointer">🔄 கணக்கு மாற்று</button>'
+          + '  </div>'
+          + '</div>'
+          + '<div class="space-y-2.5">' + cardsHtml + '</div>';
       }
 
       function ensureServiceGateModal() {
@@ -19350,9 +19467,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + '<div class="text-center space-y-1">'
           + '<div class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-400 text-[11px] font-black">🏠 நண்பர் ஆப் — முதன்மை முகப்பு</div>'
           + '<h2 class="text-lg sm:text-xl font-black" style="color:#1e3a8a;">முருகேசன் ஜோதிடம் — கைக்கணக்கு</h2>'
-          + '<p class="text-xs font-bold text-slate-600">உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுக்கவும்</p>'
           + '</div>'
-          + '<div id="mjServiceGateCards" class="space-y-3"></div>'
+          + '<div id="mjServiceHubBody" class="space-y-3"></div>'
           + '<div class="text-[10px] font-bold text-slate-500 text-center pt-1 border-t border-slate-200">'
           + '💡 மூன்று சேவைகளும் தனித்தனியாக இயங்கும். உள்ளே சென்று <b>Back</b> அழுத்தினால் மீண்டும் இங்கே திரும்பலாம்.'
           + '</div>'
@@ -19362,14 +19478,38 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       function openServiceHubModal() {
         ensureServiceGateModal();
-        // Always hide Jathagam modal while on the 3-Service Hub
         setFriendJathagamModalVisible(false);
         const overlay = document.getElementById("mjServiceLockOverlay");
         if (!overlay) return;
         currentActiveService = null;
-        renderServiceGateCards();
+        renderHubContent();
         overlay.classList.remove("hidden");
       }
+
+      window.mjSubmitFriendLogin = function () {
+        const nameEl = document.getElementById("inpMjFriendLoginName");
+        const phoneEl = document.getElementById("inpMjFriendLoginPhone");
+        const errEl = document.getElementById("mjFriendLoginErr");
+        const name = (nameEl ? nameEl.value : "").trim();
+        const phone = (phoneEl ? phoneEl.value : "").replace(/\D/g, "").slice(-10);
+        if (!name || name.length < 2) {
+          if (errEl) { errEl.textContent = "⚠️ தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்."; errEl.classList.remove("hidden"); }
+          return;
+        }
+        if (!/^[0-9]{10}$/.test(phone)) {
+          if (errEl) { errEl.textContent = "⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்."; errEl.classList.remove("hidden"); }
+          return;
+        }
+        const user = { name: name, phone: phone, loggedInAt: new Date().toISOString() };
+        saveLocalUser(user);
+        syncUserToFirestore(user);
+        renderHubContent();
+      };
+
+      window.mjFriendLogout = function () {
+        clearLocalUser();
+        openServiceHubModal();
+      };
 
       window.mjGoBackToServiceHub = function () {
         if (window.history.state && window.history.state.mjHubView === "service") {
@@ -19380,14 +19520,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       };
 
       window.mjSelectGateService = function (serviceKey) {
-        // Directly open the chosen service's own page (no cross-connection between the 3 services!)
+        if (!getSavedUser()) {
+          renderHubContent();
+          return;
+        }
         enterServiceView(serviceKey, true);
       };
 
       window.mjRefreshServiceGateFees = function () {
         const overlay = document.getElementById("mjServiceLockOverlay");
         if (overlay && !overlay.classList.contains("hidden")) {
-          renderServiceGateCards();
+          renderHubContent();
         }
         if (currentActiveService) {
           ensureBackToHubBar(currentActiveService);
@@ -19396,7 +19539,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       window.addEventListener("popstate", function (ev) {
         const st = ev.state;
-        if (st && st.mjHubView === "service" && st.service) {
+        if (st && st.mjHubView === "service" && st.service && getSavedUser()) {
           enterServiceView(st.service, false);
         } else {
           openServiceHubModal();
@@ -19426,14 +19569,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           window.history.replaceState({ mjHubView: "hub" }, "", window.location.pathname + window.location.search);
         } catch (e) {}
 
+        const user = getSavedUser();
+        if (user) syncUserToFirestore(user);
+
         const paidService = checkReturnedPaymentService();
-        if (paidService) {
+        if (paidService && user) {
           enterServiceView(paidService, true);
         } else {
           openServiceHubModal();
         }
 
-        // Real-time Master fee updates from Firebase
         let lastFeesSig = JSON.stringify(window._mjAppPaymentFees || {});
         setInterval(function () {
           const curSig = JSON.stringify(window._mjAppPaymentFees || {});
