@@ -2,9 +2,10 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Added Method B Verification Badge (Verified / Unverified) + 1-tap WhatsApp Verify button on Kai-Kanakku Friend App welcome card
-- Added 1-click Verify/Unverify toggle button per user inside Kai-Kanakku Master App's Friend Users manager
-- Real-time Firestore sync updates user verification badge immediately without page reload
+- Fixed Master App Friend Users cloud sync by storing user records in proven panchangam_years collection (friend_user_<phone>) with automatic Firebase retry listener
+- Enforced Internet-required first-time login in Kai-Kanakku Friend App with real Cloud save confirmation and 'Login Successful' feedback
+- Added WhatsApp-only mobile number prompt & confirmation checkbox plus 1-tap WhatsApp Verify button
+- Real-time Master App OPEN/LOCK toggles for Jathagam, Porutham, and Vasthu per user (bypasses both OTP & Payment when OPEN)
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -744,7 +745,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.60</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.61</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -19751,9 +19752,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + '  <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-2.5">'
           + '    <div>'
           + '      <h3 class="text-base sm:text-lg font-black text-slate-900">👥 நண்பர் ஆப் பயனர்கள் &amp; தனிப்பட்ட அணுகல்</h3>'
-          + '      <p class="text-[11px] font-bold text-slate-600">குறிப்பிட்ட கணக்கிற்கு ஜாதகம் / பொருத்தம் / வாஸ்து நேரடியாக Open அல்லது Close செய்யவும்</p>'
+          + '      <p class="text-[11px] font-bold text-slate-600">குறிப்பிட்ட கணக்கிற்கு OTP &amp; Payment இல்லாமல் நேரடியாக Open அல்லது Close செய்யவும்</p>'
           + '    </div>'
-          + '    <button type="button" onclick="window.mjCloseMasterFriendUsers()" class="px-3 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black cursor-pointer">✕ மூடு</button>'
+          + '    <div class="flex items-center gap-1.5">'
+          + '      <button type="button" onclick="window.mjRefreshMasterFriendUsers()" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-xs font-black cursor-pointer">🔄 Refresh</button>'
+          + '      <button type="button" onclick="window.mjCloseMasterFriendUsers()" class="px-3 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black cursor-pointer">✕ மூடு</button>'
+          + '    </div>'
           + '  </div>'
           + '  <div class="flex items-center gap-2">'
           + '    <input id="inpMjMasterUserSearch" type="text" placeholder="🔍 பெயர் அல்லது மொபைல் எண் தேடவும்..." oninput="window.mjFilterMasterUsers(this.value)" class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-xs sm:text-sm font-bold bg-white text-slate-900" />'
@@ -19821,23 +19825,43 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         }).join("");
       }
 
-      function startListener() {
-        if (_unsub || typeof mjDb === "undefined" || !mjDb) return;
-        _unsub = mjDb.collection("friend_users").onSnapshot(function (snap) {
-          const arr = [];
-          snap.forEach(function (doc) {
-            const d = doc.data();
-            if (d && d.phone) arr.push(d);
-          });
-          arr.sort(function (a, b) {
-            return String(b.lastLoginAt || "").localeCompare(String(a.lastLoginAt || ""));
-          });
-          _usersList = arr;
-          const badge = document.getElementById("mjTopFriendUsersCount");
-          if (badge) badge.textContent = String(arr.length);
-          renderUsersList();
-        }, function () {});
+      function applySnap(snap) {
+        const arr = [];
+        snap.forEach(function (doc) {
+          const d = doc.data();
+          if (d && d.phone) arr.push(d);
+        });
+        arr.sort(function (a, b) {
+          return String(b.lastLoginAt || "").localeCompare(String(a.lastLoginAt || ""));
+        });
+        _usersList = arr;
+        const badge = document.getElementById("mjTopFriendUsersCount");
+        if (badge) badge.textContent = String(arr.length);
+        renderUsersList();
       }
+
+      function startListener() {
+        if (_unsub) return;
+        if (typeof mjDb === "undefined" || !mjDb) {
+          setTimeout(startListener, 1000);
+          return;
+        }
+        _unsub = mjDb.collection("panchangam_years")
+          .where("isFriendUserProfile", "==", true)
+          .onSnapshot(applySnap, function () {});
+      }
+
+      window.mjRefreshMasterFriendUsers = async function () {
+        if (typeof mjDb === "undefined" || !mjDb) {
+          if (typeof showToast === "function") showToast("📶 Cloud இணைப்பு இல்லை!", "error");
+          return;
+        }
+        try {
+          const snap = await mjDb.collection("panchangam_years").where("isFriendUserProfile", "==", true).get();
+          applySnap(snap);
+          if (typeof showToast === "function") showToast("✅ பயனர் பட்டியல் புதுப்பிக்கப்பட்டது!", "success");
+        } catch (e) {}
+      };
 
       window.mjOpenMasterFriendUsers = function () {
         const modal = ensureMasterUsersModal();
@@ -19859,7 +19883,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       window.mjToggleUserVerified = async function (phone, nextState) {
         if (typeof mjDb === "undefined" || !mjDb) return;
         try {
-          await mjDb.collection("friend_users").doc(phone).set({
+          await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+            isFriendUserProfile: true,
             verified: !!nextState,
             verifiedAt: nextState ? new Date().toISOString() : ""
           }, { merge: true });
@@ -19874,7 +19899,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       window.mjToggleUserServiceAccess = async function (phone, serviceKey, nextState) {
         if (typeof mjDb === "undefined" || !mjDb) return;
         try {
-          await mjDb.collection("friend_users").doc(phone).set({
+          await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+            isFriendUserProfile: true,
             permissions: { [serviceKey]: !!nextState },
             updatedAt: new Date().toISOString()
           }, { merge: true });
@@ -19890,7 +19916,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const doDel = async function () {
           if (typeof mjDb === "undefined" || !mjDb) return;
           try {
-            await mjDb.collection("friend_users").doc(phone).delete();
+            await mjDb.collection("panchangam_years").doc("friend_user_" + phone).delete();
             if (typeof showToast === "function") showToast("🗑️ பயனர் நீக்கப்பட்டார்: " + name, "success");
           } catch (e) {}
         };
@@ -19902,6 +19928,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       };
 
       function injectMasterUsersButton() {
+        startListener();
         if (document.getElementById("btnTabMasterFriendUsers")) return;
         const anchor = document.getElementById("btnTabMasterOtpView") || document.getElementById("btnTabVasthuView");
         if (!anchor || !anchor.parentElement) return;
@@ -19912,7 +19939,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         btn.className = "px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-2 border-indigo-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition";
         btn.innerHTML = '<span>👥</span><span>நண்பர் பயனர்கள்</span><span id="mjTopFriendUsersCount" class="px-1.5 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-black">0</span>';
         anchor.parentElement.appendChild(btn);
-        startListener();
       }
 
       if (document.readyState === "loading") {
