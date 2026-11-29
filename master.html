@@ -2,10 +2,9 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Added Kai-Kanakku Friend App User Login (Name + 10-digit Mobile) synced live to Firebase Firestore (friend_users)
-- Personalized Tamil Welcome Greeting after login: 'வணக்கம் <Name>, முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது! - இப்படிக்கு ஜெ. கரண் BE, DA.'
-- Changed Rs. 0 fee behavior in Friend App: no free bypass; requires Master 6-digit OTP unless Master explicitly grants direct access
-- Added 'Friend Users & Access Control' manager in Kai-Kanakku Master App to view all registered users and toggle Jathagam / Porutham / Vasthu OPEN or LOCKED per account in real time
+- Added Method B Verification Badge (Verified / Unverified) + 1-tap WhatsApp Verify button on Kai-Kanakku Friend App welcome card
+- Added 1-click Verify/Unverify toggle button per user inside Kai-Kanakku Master App's Friend Users manager
+- Real-time Firestore sync updates user verification badge immediately without page reload
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -745,7 +744,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.59</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.60</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -19805,10 +19804,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           return '<div class="p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-2xs space-y-2">'
             + '  <div class="flex flex-wrap items-center justify-between gap-2">'
             + '    <div>'
-            + '      <div class="font-black text-sm text-slate-900">👤 ' + esc(u.name) + ' <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span></div>'
+            + '      <div class="font-black text-sm text-slate-900 flex flex-wrap items-center gap-1.5"><span>👤 ' + esc(u.name) + '</span> <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span> '
+            + (u.verified
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">✅ Verified</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">⏳ Unverified</span>')
+            + '</div>'
             + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + '</div>'
             + '    </div>'
-            + '    <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
+            + '    <div class="flex items-center gap-1.5">'
+            + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ')" class="px-2.5 py-1 rounded-lg ' + (u.verified ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-400' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700') + ' border text-[11px] font-black cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify') + '</button>'
+            + '      <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
+            + '    </div>'
             + '  </div>'
             + '  <div class="flex flex-wrap gap-2 pt-1">' + btns + '</div>'
             + '</div>';
@@ -19848,6 +19854,21 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       window.mjFilterMasterUsers = function (val) {
         _searchQuery = val || "";
         renderUsersList();
+      };
+
+      window.mjToggleUserVerified = async function (phone, nextState) {
+        if (typeof mjDb === "undefined" || !mjDb) return;
+        try {
+          await mjDb.collection("friend_users").doc(phone).set({
+            verified: !!nextState,
+            verifiedAt: nextState ? new Date().toISOString() : ""
+          }, { merge: true });
+          if (typeof showToast === "function") {
+            showToast((nextState ? "✅ Verified: " : "⏳ Unverified: ") + phone, "success");
+          }
+        } catch (e) {
+          if (typeof showToast === "function") showToast("❌ நிலை மாற்ற முடியவில்லை", "error");
+        }
       };
 
       window.mjToggleUserServiceAccess = async function (phone, serviceKey, nextState) {

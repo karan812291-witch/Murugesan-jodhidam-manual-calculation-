@@ -2,10 +2,9 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Added Kai-Kanakku Friend App User Login (Name + 10-digit Mobile) synced live to Firebase Firestore (friend_users)
-- Personalized Tamil Welcome Greeting after login: 'வணக்கம் <Name>, முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது! - இப்படிக்கு ஜெ. கரண் BE, DA.'
-- Changed Rs. 0 fee behavior in Friend App: no free bypass; requires Master 6-digit OTP unless Master explicitly grants direct access
-- Added 'Friend Users & Access Control' manager in Kai-Kanakku Master App to view all registered users and toggle Jathagam / Porutham / Vasthu OPEN or LOCKED per account in real time
+- Added Method B Verification Badge (Verified / Unverified) + 1-tap WhatsApp Verify button on Kai-Kanakku Friend App welcome card
+- Added 1-click Verify/Unverify toggle button per user inside Kai-Kanakku Master App's Friend Users manager
+- Real-time Firestore sync updates user verification badge immediately without page reload
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -824,7 +823,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.59</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.60</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19187,6 +19186,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       ];
 
       window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
+      window._mjUserVerified = false;
       let currentActiveService = null;
       let userUnsubscribe = null;
 
@@ -19207,6 +19207,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       function clearLocalUser() {
         try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
+        window._mjUserVerified = false;
         window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
         if (typeof userUnsubscribe === "function") {
           try { userUnsubscribe(); } catch (e) {}
@@ -19252,6 +19253,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             if (doc && doc.exists && doc.data()) {
               const d = doc.data();
               const perms = d.permissions || {};
+              window._mjUserVerified = !!d.verified;
               window._mjUserDirectPerms = {
                 jathagam: !!perms.jathagam,
                 porutham: !!perms.porutham,
@@ -19444,8 +19446,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + '  <div class="text-sm sm:text-base font-black text-[#7f1d1d]">🙏 வணக்கம் ' + escapeHtml(user.name) + ',</div>'
           + '  <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது!</div>'
           + '  <div class="text-[11px] font-black text-rose-900 pt-0.5">— இப்படிக்கு ஜெ. கரண் BE, DA.</div>'
-          + '  <div class="flex items-center justify-center gap-2 pt-1 text-[10px] font-bold text-slate-600">'
+          + '  <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[10px] font-bold text-slate-600">'
           + '    <span>📱 ' + escapeHtml(user.phone) + '</span>'
+          + (window._mjUserVerified
+              ? '    <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-black">✅ Verified</span>'
+              : '    <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-400 font-black">⏳ Unverified</span>'
+                + '    <a href="https://wa.me/917418609681?text=' + encodeURIComponent("வணக்கம் ஜெ. கரண் ஐயா, முருகேசன் ஜோதிடம் நண்பர் ஆப் கணக்கு சரிபார்ப்பு — பெயர்: " + user.name + ", மொபைல்: " + user.phone) + '" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black">📲 WhatsApp Verify</a>')
           + '    <button type="button" onclick="window.mjFriendLogout()" class="px-2 py-0.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-black cursor-pointer">🔄 கணக்கு மாற்று</button>'
           + '  </div>'
           + '</div>'
