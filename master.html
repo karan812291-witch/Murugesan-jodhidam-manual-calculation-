@@ -2,10 +2,9 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Fixed Master App Friend Users cloud sync by storing user records in proven panchangam_years collection (friend_user_<phone>) with automatic Firebase retry listener
-- Enforced Internet-required first-time login in Kai-Kanakku Friend App with real Cloud save confirmation and 'Login Successful' feedback
-- Added WhatsApp-only mobile number prompt & confirmation checkbox plus 1-tap WhatsApp Verify button
-- Real-time Master App OPEN/LOCK toggles for Jathagam, Porutham, and Vasthu per user (bypasses both OTP & Payment when OPEN)
+- Remote Force-Logout: deleting a user in Kai-Kanakku Master App now immediately logs them out on Friend App and requires fresh login
+- Added Confirmation Popup (mjConfirmAction) on Kai-Kanakku Master App Delete and Unverify actions
+- Added Anti-Fake WhatsApp Security: unique 4-digit verifyCode per login + 1-tap 'WA Check' button in Master App to verify if a number is genuinely on WhatsApp
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -745,7 +744,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.61</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.62</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -19813,10 +19812,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">✅ Verified</span>'
                 : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">⏳ Unverified</span>')
             + '</div>'
-            + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + '</div>'
+            + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + (u.verifyCode ? (' • 🔐 Code: <b>' + esc(u.verifyCode) + '</b>') : '') + '</div>'
             + '    </div>'
-            + '    <div class="flex items-center gap-1.5">'
-            + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ')" class="px-2.5 py-1 rounded-lg ' + (u.verified ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-400' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700') + ' border text-[11px] font-black cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify') + '</button>'
+            + '    <div class="flex flex-wrap items-center gap-1.5">'
+            + '      <a href="https://wa.me/91' + esc(u.phone) + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-900 border border-green-400 text-[11px] font-black">💬 WA Check</a>'
+            + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg ' + (u.verified ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-400' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700') + ' border text-[11px] font-black cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify') + '</button>'
             + '      <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
             + '    </div>'
             + '  </div>'
@@ -19880,19 +19880,26 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         renderUsersList();
       };
 
-      window.mjToggleUserVerified = async function (phone, nextState) {
-        if (typeof mjDb === "undefined" || !mjDb) return;
-        try {
-          await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
-            isFriendUserProfile: true,
-            verified: !!nextState,
-            verifiedAt: nextState ? new Date().toISOString() : ""
-          }, { merge: true });
-          if (typeof showToast === "function") {
-            showToast((nextState ? "✅ Verified: " : "⏳ Unverified: ") + phone, "success");
+      window.mjToggleUserVerified = function (phone, nextState, name) {
+        const doRun = async function () {
+          if (typeof mjDb === "undefined" || !mjDb) return;
+          try {
+            await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+              isFriendUserProfile: true,
+              verified: !!nextState,
+              verifiedAt: nextState ? new Date().toISOString() : ""
+            }, { merge: true });
+            if (typeof showToast === "function") {
+              showToast((nextState ? "✅ Verified: " : "⏳ Unverified: ") + phone, "success");
+            }
+          } catch (e) {
+            if (typeof showToast === "function") showToast("❌ நிலை மாற்ற முடியவில்லை", "error");
           }
-        } catch (e) {
-          if (typeof showToast === "function") showToast("❌ நிலை மாற்ற முடியவில்லை", "error");
+        };
+        if (!nextState && typeof window.mjConfirmAction === "function") {
+          window.mjConfirmAction("Unverify செய்யவா?", (name || phone) + " (" + phone + ") கணக்கின் சரிபார்ப்பை நீக்க விரும்புகிறீர்களா?", doRun);
+        } else {
+          doRun();
         }
       };
 

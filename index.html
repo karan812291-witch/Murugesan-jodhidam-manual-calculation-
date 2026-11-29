@@ -2,10 +2,9 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-- Fixed Master App Friend Users cloud sync by storing user records in proven panchangam_years collection (friend_user_<phone>) with automatic Firebase retry listener
-- Enforced Internet-required first-time login in Kai-Kanakku Friend App with real Cloud save confirmation and 'Login Successful' feedback
-- Added WhatsApp-only mobile number prompt & confirmation checkbox plus 1-tap WhatsApp Verify button
-- Real-time Master App OPEN/LOCK toggles for Jathagam, Porutham, and Vasthu per user (bypasses both OTP & Payment when OPEN)
+- Remote Force-Logout: deleting a user in Kai-Kanakku Master App now immediately logs them out on Friend App and requires fresh login
+- Added Confirmation Popup (mjConfirmAction) on Kai-Kanakku Master App Delete and Unverify actions
+- Added Anti-Fake WhatsApp Security: unique 4-digit verifyCode per login + 1-tap 'WA Check' button in Master App to verify if a number is genuinely on WhatsApp
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -824,7 +823,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.61</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.62</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19191,6 +19190,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       let currentActiveService = null;
       let userUnsubscribe = null;
       let justLoggedIn = false;
+      let forceLogoutNotice = "";
 
       function getSavedUser() {
         try {
@@ -19261,10 +19261,21 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             try { userUnsubscribe(); } catch (e) {}
           }
           userUnsubscribe = docRef.onSnapshot(function (doc) {
+            if (doc && !doc.exists) {
+              // Account was removed by Master App -> immediate remote force-logout!
+              clearLocalUser();
+              forceLogoutNotice = "🔒 உங்கள் கணக்கு நிர்வாகியால் நீக்கப்பட்டது. மீண்டும் புதிதாக உள்நுழையவும்.";
+              openServiceHubModal();
+              if (typeof showToast === "function") {
+                showToast("🔒 உங்கள் கணக்கு நீக்கப்பட்டது — மீண்டும் புதிதாக உள்நுழையவும்.", "error");
+              }
+              return;
+            }
             if (doc && doc.exists && doc.data()) {
               const d = doc.data();
               const perms = d.permissions || {};
               window._mjUserVerified = !!d.verified;
+              window._mjUserVerifyCode = d.verifyCode || "";
               window._mjUserDirectPerms = {
                 jathagam: !!perms.jathagam,
                 porutham: !!perms.porutham,
@@ -19411,6 +19422,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           const isOnline = (typeof navigator === "undefined" || navigator.onLine !== false);
           body.innerHTML = ''
             + '<div class="space-y-3 text-left">'
+            + (forceLogoutNotice ? '<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center">' + escapeHtml(forceLogoutNotice) + '</div>' : '')
             + (!isOnline
                 ? '<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை! முதல் முறை உள்நுழைய Internet ON செய்து மீண்டும் முயற்சிக்கவும்.</div>'
                 : '<div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-950 text-center">📲 முதல் முறை உள்நுழைய <b>Internet ON</b>-இல் இருக்க வேண்டும். உங்கள் இந்த போனில் <b>WhatsApp உள்ள எண்ணை</b> மட்டுமே உள்ளிடவும்.</div>')
@@ -19456,7 +19468,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '</button>';
         }).join("");
 
-        const waVerifyHref = "https://wa.me/917418609681?text=" + encodeURIComponent("வணக்கம் ஜெ. கரண் ஐயா, முருகேசன் ஜோதிடம் நண்பர் ஆப் கணக்கு சரிபார்ப்பு — பெயர்: " + user.name + ", மொபைல்: " + user.phone);
+        const _vCode = window._mjUserVerifyCode || user.verifyCode || "";
+        const waVerifyHref = "https://wa.me/917418609681?text=" + encodeURIComponent("வணக்கம் ஜெ. கரண் ஐயா, முருகேசன் ஜோதிடம் நண்பர் ஆப் சரிபார்ப்பு — பெயர்: " + user.name + ", மொபைல்: " + user.phone + (_vCode ? (", Code: " + _vCode) : ""));
 
         body.innerHTML = ''
           + (justLoggedIn
@@ -19552,17 +19565,21 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ உள்நுழை (Login & Save)"; }
             return;
           }
+          const verifyCode = String(Math.floor(1000 + Math.random() * 9000));
           const docRef = db.collection("panchangam_years").doc("friend_user_" + phone);
           await docRef.set({
             isFriendUserProfile: true,
             name: name,
             phone: phone,
+            verifyCode: verifyCode,
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
             apps: { [APP_CODE]: true }
           }, { merge: true });
 
-          const user = { name: name, phone: phone, loggedInAt: new Date().toISOString() };
+          window._mjUserVerifyCode = verifyCode;
+          forceLogoutNotice = "";
+          const user = { name: name, phone: phone, verifyCode: verifyCode, loggedInAt: new Date().toISOString() };
           saveLocalUser(user);
           justLoggedIn = true;
           attachUserSnapshotListener(phone);
@@ -19648,19 +19665,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
         const user = getSavedUser();
         if (user) {
-          // Re-sync existing saved user to panchangam_years so Master App sees them too
-          waitForMjDb(5000).then(function (db) {
-            if (db) {
-              db.collection("panchangam_years").doc("friend_user_" + user.phone).set({
-                isFriendUserProfile: true,
-                name: user.name,
-                phone: user.phone,
-                lastLoginAt: new Date().toISOString(),
-                lastApp: APP_CODE,
-                apps: { [APP_CODE]: true }
-              }, { merge: true }).catch(function () {});
-            }
-          });
+          // Strictly listen (never resurrect if Master deleted the account!)
           attachUserSnapshotListener(user.phone);
         }
 
