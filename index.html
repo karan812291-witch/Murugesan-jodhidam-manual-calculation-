@@ -823,7 +823,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.64</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.65</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -15415,19 +15415,39 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const files = ev && ev.target && ev.target.files ? Array.from(ev.target.files) : [];
         if (!files.length) return;
         try {
-          const combinedDays = {};
+          const pambuDays = {};
+          const nonPambuDays = {};
+          let nonPambuSource = "";
           for (let i = 0; i < files.length; i++) {
             const txt = await files[i].text();
             const parsed = JSON.parse(txt);
+            const isFbFile = (window._mjIsNonPambuJsonMeta && window._mjIsNonPambuJsonMeta(parsed)) || /not[_\s-]*a[_\s-]*pambu/i.test(files[i].name || "");
             const src = (parsed && (parsed.dailyStars || parsed.days || parsed)) || {};
+            const dst = isFbFile ? nonPambuDays : pambuDays;
+            if (isFbFile && parsed && parsed.source && !nonPambuSource) nonPambuSource = String(parsed.source);
             Object.keys(src).forEach(function(k) {
-              if (/^\d{4}-\d{2}-\d{2}$/.test(k)) combinedDays[k] = src[k];
+              if (/^\d{4}-\d{2}-\d{2}$/.test(k)) dst[k] = src[k];
             });
           }
-          const mergedText = JSON.stringify({ dailyStars: combinedDays }, null, 2);
+          const hasP = Object.keys(pambuDays).length > 0;
+          const hasF = Object.keys(nonPambuDays).length > 0;
           const ta = document.getElementById("inpJsonPasteArea");
-          if (ta) ta.value = mergedText;
-          window.mjSaveDailyStarsJsonText(mergedText);
+          if (hasP) {
+            const pText = JSON.stringify({ panchangam_type: "pambu panjagam", is_pambu_panchangam: true, priority: 1, dailyStars: pambuDays }, null, 2);
+            if (ta) ta.value = pText;
+            window.mjSaveDailyStarsJsonText(pText);
+          }
+          if (hasF) {
+            const fText = JSON.stringify({
+              panchangam_type: "not a pambu panjagam",
+              is_pambu_panchangam: false,
+              priority: 2,
+              source: nonPambuSource || "Asal Maruthuvakkudi Vaakkiya Panchangam",
+              dailyStars: nonPambuDays
+            }, null, 2);
+            if (ta && !hasP) ta.value = fText;
+            window.mjSaveDailyStarsJsonText(fText);
+          }
         } catch (err) {
           if (typeof showToast === "function") showToast("❌ JSON படிப்புப் பிழை: " + (err.message || err), "error");
         }
