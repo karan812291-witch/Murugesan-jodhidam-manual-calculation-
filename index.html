@@ -823,7 +823,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.62</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.64</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -9793,18 +9793,32 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       if (window._customPaambuYearsStore && window._customPaambuYearsStore[yKey] && window._customPaambuYearsStore[yKey].meta) {
         return window._customPaambuYearsStore[yKey].meta;
       }
-      return PAAMBU_PDF_EXACT_YEAR_META[yKey] || null;
+      if (PAAMBU_PDF_EXACT_YEAR_META[yKey]) return PAAMBU_PDF_EXACT_YEAR_META[yKey];
+      const fbKey = "nonpambu_" + yKey;
+      if (window._customPaambuYearsStore && window._customPaambuYearsStore[fbKey] && window._customPaambuYearsStore[fbKey].meta) {
+        return window._customPaambuYearsStore[fbKey].meta;
+      }
+      return null;
     };
 
     window.getMergedPaambuYearPins = function(yearVal) {
       const yNum = Number(yearVal) || 2024;
       const yKey = String(yNum);
+      const fbKey = "nonpambu_" + yKey;
+      const fallbackPins = (window._customPaambuYearsStore && window._customPaambuYearsStore[fbKey] && window._customPaambuYearsStore[fbKey].pins)
+        ? window._customPaambuYearsStore[fbKey].pins
+        : null;
       const pdfPins = PAAMBU_PDF_EXACT_PINS[yKey] || PAAMBU_PDF_EXACT_PINS[yNum] || null;
       const cloudPins = (window._customPaambuYearsStore && window._customPaambuYearsStore[yKey] && window._customPaambuYearsStore[yKey].pins)
         ? window._customPaambuYearsStore[yKey].pins
         : null;
-      if (!pdfPins && !cloudPins) return null;
+      if (!fallbackPins && !pdfPins && !cloudPins) return null;
       const merged = {};
+      if (fallbackPins) {
+        Object.keys(fallbackPins).forEach(function(pk) {
+          if (Array.isArray(fallbackPins[pk]) && fallbackPins[pk].length > 0) merged[pk] = fallbackPins[pk];
+        });
+      }
       if (pdfPins) {
         Object.keys(pdfPins).forEach(function(pk) {
           if (Array.isArray(pdfPins[pk]) && pdfPins[pk].length > 0) merged[pk] = pdfPins[pk];
@@ -15169,16 +15183,39 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   <script id="mjJsonDailyStarsTabScript">
     (function() {
       // 📦 Dedicated JSON Upload Tab + Cloud Sync (daily_stars_<YEAR>) + Auto-Priority Dasa Engine
+      window._mjIsNonPambuJsonMeta = function(obj) {
+        if (!obj || typeof obj !== "object") return false;
+        if (obj.isPambu === false || obj.is_pambu === false || obj.is_pambu_panchangam === false || obj.isPambuPanchangam === false) return true;
+        if (Number(obj.priority) >= 2) return true;
+        const tag = String(obj.panchangam_type || obj.panchangamType || obj.sourceType || obj.source || "").toLowerCase();
+        if (tag.indexOf("not a pambu") >= 0 || tag.indexOf("non-pambu") >= 0 || tag.indexOf("non_pambu") >= 0 || tag.indexOf("fallback") >= 0) return true;
+        return false;
+      };
+
       window._mjCloudDailyStarsByYear = window._mjCloudDailyStarsByYear || (function() {
         try { const s = localStorage.getItem("MJ_CLOUD_DAILY_STARS_V1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; }
+      })();
+      window._mjCloudDailyStarsFallbackByYear = window._mjCloudDailyStarsFallbackByYear || (function() {
+        try { const s = localStorage.getItem("MJ_CLOUD_DAILY_STARS_NONPAMBU_V1"); return s ? JSON.parse(s) : {}; } catch (e) { return {}; }
       })();
 
       function _rebuildFlatDailyMap() {
         const flat = {};
+        // Priority 2 (Fallback): Not a Pambu Panjagam JSON
+        const fbByY = window._mjCloudDailyStarsFallbackByYear || {};
+        Object.keys(fbByY).forEach(function(yk) {
+          const daysObj = (fbByY[yk] && fbByY[yk].days) ? fbByY[yk].days : {};
+          Object.keys(daysObj).forEach(function(dStr) {
+            flat[dStr] = Object.assign({}, daysObj[dStr], { _sourcePriority: 2, _panchangamType: "not a pambu panjagam" });
+          });
+        });
+        // Priority 1 (Primary): Pambu Panchangam JSON always overrides Fallback
         const byY = window._mjCloudDailyStarsByYear || {};
         Object.keys(byY).forEach(function(yk) {
           const daysObj = (byY[yk] && byY[yk].days) ? byY[yk].days : {};
-          Object.keys(daysObj).forEach(function(dStr) { flat[dStr] = daysObj[dStr]; });
+          Object.keys(daysObj).forEach(function(dStr) {
+            flat[dStr] = Object.assign({}, daysObj[dStr], { _sourcePriority: 1, _panchangamType: "pambu panjagam" });
+          });
         });
         window._mjCloudDailyStarsMap = flat;
       }
@@ -15295,7 +15332,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           totalValid++;
         });
         if (totalValid === 0) throw new Error("சரியான தேதி (YYYY-MM-DD) மற்றும் curr (எ.கா: 41.16) தரவு எதுவும் இல்லை!");
-        return { grouped: grouped, totalValid: totalValid };
+        const isNonPambu = window._mjIsNonPambuJsonMeta(parsed);
+        const sourceName = String(parsed.source || parsed.panchangam_source || (isNonPambu ? "Not a Pambu Panjagam (Vaakkiya)" : "Pambu Panchangam")).trim();
+        return { grouped: grouped, totalValid: totalValid, isNonPambu: isNonPambu, sourceName: sourceName };
       }
 
       window.mjSaveDailyStarsJsonText = function(rawText) {
@@ -15316,23 +15355,34 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           try {
             setSt("☁️ " + parsedRes.totalValid + " நாட்கள் Cloud-இல் சேமிக்கப்படுகிறது..."); if (typeof _mjShowFloatingPdfStatus === "function") _mjShowFloatingPdfStatus("☁️ JSON Cloud-இல் சேமிக்கப்படுகிறது...", "info", 55);
             if (typeof mjDb === "undefined" || !mjDb) throw new Error("Firebase Cloud இணைப்பு இல்லை");
+            const isFb = Boolean(parsedRes.isNonPambu);
+            const targetMap = isFb ? (window._mjCloudDailyStarsFallbackByYear = window._mjCloudDailyStarsFallbackByYear || {}) : (window._mjCloudDailyStarsByYear = window._mjCloudDailyStarsByYear || {});
+            const docPrefix = isFb ? "daily_stars_nonpambu_" : "daily_stars_";
             for (let i = 0; i < yearsList.length; i++) {
               const yKey = yearsList[i];
-              const existingDays = (window._mjCloudDailyStarsByYear[yKey] && window._mjCloudDailyStarsByYear[yKey].days) ? window._mjCloudDailyStarsByYear[yKey].days : {};
+              const existingDays = (targetMap[yKey] && targetMap[yKey].days) ? targetMap[yKey].days : {};
               const mergedDays = Object.assign({}, existingDays, parsedRes.grouped[yKey]);
               const docObj = {
                 isDailyStarsJson: true,
+                isPambuPanchangam: !isFb,
+                priority: isFb ? 2 : 1,
+                panchangam_type: isFb ? "not a pambu panjagam" : "pambu panjagam",
+                source: parsedRes.sourceName || (isFb ? "Not a Pambu Panjagam" : "Pambu Panchangam"),
                 year: Number(yKey),
                 dayCount: Object.keys(mergedDays).length,
                 days: mergedDays,
                 updatedAt: new Date().toISOString()
               };
-              await mjDb.collection("panchangam_years").doc("daily_stars_" + yKey).set(docObj, { merge: true });
-              window._mjCloudDailyStarsByYear[yKey] = docObj;
+              await mjDb.collection("panchangam_years").doc(docPrefix + yKey).set(docObj, { merge: true });
+              targetMap[yKey] = docObj;
             }
             _rebuildFlatDailyMap();
-            try { localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", JSON.stringify(window._mjCloudDailyStarsByYear)); } catch (e) {}
-            const okTxt = "✅ " + yearsList.join(", ") + " (" + parsedRes.totalValid + " நாட்கள்) Cloud-இல் சேமிக்கப்பட்டது! இனி அந்தத் தேதிகளுக்குத் தானாக JSON தசா இருப்பு வரும்.";
+            try {
+              localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", JSON.stringify(window._mjCloudDailyStarsByYear || {}));
+              localStorage.setItem("MJ_CLOUD_DAILY_STARS_NONPAMBU_V1", JSON.stringify(window._mjCloudDailyStarsFallbackByYear || {}));
+            } catch (e) {}
+            const prioLabel = isFb ? "📘 Not a Pambu Panjagam (முன்னுரிமை 2 / Fallback)" : "🐍 பாம்பு பஞ்சாங்கம் (முன்னுரிமை 1)";
+            const okTxt = "✅ " + yearsList.join(", ") + " (" + parsedRes.totalValid + " நாட்கள் — " + prioLabel + ") Cloud-இல் சேமிக்கப்பட்டது!";
             setSt(okTxt);
             if (typeof _mjShowFloatingPdfStatus === "function") _mjShowFloatingPdfStatus("✅ வெற்றிகரமாக JSON Cloud-இல் சேமிக்கப்பட்டது! (" + parsedRes.totalValid + " நாட்கள்)", "success", 100);
             if (typeof showToast === "function") showToast(okTxt, "success");
@@ -15383,15 +15433,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         }
       };
 
-      window.mjDeleteDailyStarsJsonYear = function(yKey) {
+      window.mjDeleteDailyStarsJsonYear = function(yKey, isNonPambu) {
+        const isFb = Boolean(isNonPambu);
         const tYear = Number(yKey);
-        const spanLabel = tYear + "-" + (tYear + 1);
+        const spanLabel = tYear + "-" + (tYear + 1) + (isFb ? " (Not a Pambu)" : " (பாம்பு)");
+        const targetMap = isFb ? (window._mjCloudDailyStarsFallbackByYear || {}) : (window._mjCloudDailyStarsByYear || {});
+        const docPrefix = isFb ? "daily_stars_nonpambu_" : "daily_stars_";
         const doDel = async function() {
           try {
             const touched = [String(tYear), String(tYear + 1)];
             for (let i = 0; i < touched.length; i++) {
               const gKey = touched[i];
-              const existing = window._mjCloudDailyStarsByYear && window._mjCloudDailyStarsByYear[gKey];
+              const existing = targetMap && targetMap[gKey];
               if (!existing || !existing.days) continue;
               const remaining = {};
               let changed = false;
@@ -15406,9 +15459,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               const remCount = Object.keys(remaining).length;
               if (remCount === 0) {
                 if (typeof mjDb !== "undefined" && mjDb) {
-                  await mjDb.collection("panchangam_years").doc("daily_stars_" + gKey).delete();
+                  await mjDb.collection("panchangam_years").doc(docPrefix + gKey).delete();
                 }
-                delete window._mjCloudDailyStarsByYear[gKey];
+                delete targetMap[gKey];
               } else {
                 const updatedDoc = Object.assign({}, existing, {
                   days: remaining,
@@ -15416,13 +15469,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                   updatedAt: new Date().toISOString()
                 });
                 if (typeof mjDb !== "undefined" && mjDb) {
-                  await mjDb.collection("panchangam_years").doc("daily_stars_" + gKey).set(updatedDoc);
+                  await mjDb.collection("panchangam_years").doc(docPrefix + gKey).set(updatedDoc);
                 }
-                window._mjCloudDailyStarsByYear[gKey] = updatedDoc;
+                targetMap[gKey] = updatedDoc;
               }
             }
             _rebuildFlatDailyMap();
-            try { localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", JSON.stringify(window._mjCloudDailyStarsByYear)); } catch (e) {}
+            try {
+              localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", JSON.stringify(window._mjCloudDailyStarsByYear || {}));
+              localStorage.setItem("MJ_CLOUD_DAILY_STARS_NONPAMBU_V1", JSON.stringify(window._mjCloudDailyStarsFallbackByYear || {}));
+            } catch (e) {}
             if (typeof calculateAndFillBook === "function") calculateAndFillBook();
             window.mjRenderJsonUploadTab();
             if (typeof showToast === "function") showToast("🗑️ " + spanLabel + " JSON தரவு Cloud-லிருந்து நீக்கப்பட்டது!", "success");
@@ -15853,9 +15909,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             }
           });
           if (Object.keys(cleanPins).length > 0) {
-            const yKey = String(yNum);
-            const meta = Object.assign({ name: item.tamilYear || (item.meta && item.meta.name) || (yNum + "-" + (yNum + 1)) }, item.meta || {});
-            resultByYear[yKey] = { year: yNum, meta: meta, pins: cleanPins };
+            const isFb = window._mjIsNonPambuJsonMeta(item) || window._mjIsNonPambuJsonMeta(parsed);
+            const storeKey = (isFb ? "nonpambu_" : "") + String(yNum);
+            const meta = Object.assign({
+              name: item.tamilYear || (item.meta && item.meta.name) || (yNum + "-" + (yNum + 1)),
+              isPambuPanchangam: !isFb,
+              priority: isFb ? 2 : 1,
+              panchangam_type: isFb ? "not a pambu panjagam" : "pambu panjagam",
+              source: item.source || parsed.source || (isFb ? "Not a Pambu Panjagam (Vaakkiya)" : "Pambu Panchangam")
+            }, item.meta || {});
+            resultByYear[storeKey] = { year: yNum, storeKey: storeKey, isNonPambu: isFb, meta: meta, pins: cleanPins };
           }
         });
         if (Object.keys(resultByYear).length === 0) {
@@ -15884,26 +15947,37 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             if (typeof mjDb === "undefined" || !mjDb) throw new Error("Firebase Cloud இணைப்பு இல்லை");
             if (!window._customPaambuYearsStore) window._customPaambuYearsStore = {};
             for (let i = 0; i < yList.length; i++) {
-              const yKey = yList[i];
-              const incoming = parsedRes.byYear[yKey];
-              const existing = window._customPaambuYearsStore[yKey] || { meta: incoming.meta, pins: {} };
+              const sKey = yList[i];
+              const incoming = parsedRes.byYear[sKey];
+              const yNumVal = Number(incoming.year || String(sKey).replace("nonpambu_", ""));
+              const isFb = Boolean(incoming.isNonPambu || String(sKey).indexOf("nonpambu_") === 0);
+              const existing = window._customPaambuYearsStore[sKey] || { meta: incoming.meta, pins: {} };
               const mergedEntry = {
-                year: Number(yKey),
+                year: yNumVal,
+                isPambuPanchangam: !isFb,
+                priority: isFb ? 2 : 1,
+                panchangam_type: isFb ? "not a pambu panjagam" : "pambu panjagam",
                 meta: Object.assign({}, existing.meta || {}, incoming.meta || {}),
                 pins: Object.assign({}, existing.pins || {}, incoming.pins || {})
               };
               const payloadStr = JSON.stringify(mergedEntry);
-              await mjDb.collection("panchangam_years").doc(yKey).set({
-                year: Number(yKey),
+              await mjDb.collection("panchangam_years").doc(sKey).set({
+                year: yNumVal,
+                isPambuPanchangam: !isFb,
+                priority: isFb ? 2 : 1,
+                panchangam_type: isFb ? "not a pambu panjagam" : "pambu panjagam",
                 payloadJson: payloadStr,
                 updatedAt: new Date().toISOString()
               }, { merge: true });
-              window._customPaambuYearsStore[yKey] = mergedEntry;
+              window._customPaambuYearsStore[sKey] = mergedEntry;
             }
             window._paambuSankrantiCache = {};
             window._paambuYearTableCache = {};
             try { localStorage.setItem("MURUGESAN_CUSTOM_PAAMBU_YEARS_V1", JSON.stringify(window._customPaambuYearsStore)); } catch (e) {}
-            const okTxt = "✅ " + yList.map(function(y){ return y + "-" + (Number(y)+1); }).join(", ") + " பாதசாரம் JSON (" + parsedRes.totalRows + " பதிவுகள்) Cloud-இல் சேமிக்கப்பட்டது! (4 Apps Sync)";
+            const okTxt = "✅ " + yList.map(function(sk){
+              const yv = Number(String(sk).replace("nonpambu_", ""));
+              return yv + "-" + (yv + 1) + (String(sk).indexOf("nonpambu_") === 0 ? " (Not a Pambu / Fallback)" : " (பாம்பு P1)");
+            }).join(", ") + " பாதசாரம் JSON (" + parsedRes.totalRows + " பதிவுகள்) Cloud-இல் சேமிக்கப்பட்டது! (4 Apps Sync)";
             setSt(okTxt);
             if (typeof _mjShowFloatingPdfStatus === "function") _mjShowFloatingPdfStatus(okTxt, "success", 100);
             if (typeof showToast === "function") showToast(okTxt, "success");
@@ -15947,7 +16021,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       window.mjDeletePadasaramJsonYear = function(yKey) {
         const yStr = String(yKey);
-        const spanLabel = yStr + "-" + (Number(yStr) + 1);
+        const isFbKey = yStr.indexOf("nonpambu_") === 0;
+        const yNumClean = Number(yStr.replace("nonpambu_", ""));
+        const spanLabel = yNumClean + "-" + (yNumClean + 1) + (isFbKey ? " (Not a Pambu)" : " (பாம்பு)");
         const doDel = async function() {
           try {
             if (typeof mjDb !== "undefined" && mjDb) {
@@ -15979,27 +16055,40 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const box = document.getElementById("jsonUploadTabContainer");
         if (!box) return;
         const byY = window._mjCloudDailyStarsByYear || {};
+        const fbByY = window._mjCloudDailyStarsFallbackByYear || {};
         const yKeys = Object.keys(byY).sort(function(a, b) { return Number(b) - Number(a); });
+        const fbKeys = Object.keys(fbByY).sort(function(a, b) { return Number(b) - Number(a); });
         const totalDays = Object.keys(window._mjCloudDailyStarsMap || {}).length;
 
-        const listHtml = yKeys.length === 0
+        const pambuCards = yKeys.map(function(yk) {
+          const cnt = (byY[yk] && byY[yk].days) ? Object.keys(byY[yk].days).length : 0;
+          return `<div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm text-emerald-950">🐍 ${yk} — பாம்பு பஞ்சாங்கம் JSON <span class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[10px]">முன்னுரிமை 1</span></div>
+              <div class="text-[11px] font-bold text-emerald-800">✅ ${cnt} நாட்கள் Cloud-இல் இணைக்கப்பட்டுள்ளன (4 Apps Sync)</div>
+            </div>
+            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', false)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
+          </div>`;
+        });
+        const fallbackCards = fbKeys.map(function(yk) {
+          const cnt = (fbByY[yk] && fbByY[yk].days) ? Object.keys(fbByY[yk].days).length : 0;
+          return `<div class="p-3 rounded-xl bg-amber-50/80 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm text-amber-950">📘 ${yk} — Not a Pambu Panjagam JSON <span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px]">முன்னுரிமை 2 (Fallback)</span></div>
+              <div class="text-[11px] font-bold text-amber-800">⚡ ${cnt} நாட்கள் • பாம்பு JSON இல்லாத தேதிகளுக்கு மட்டும் தானாகப் பயன்படும்</div>
+            </div>
+            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', true)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
+          </div>`;
+        });
+        const listHtml = (pambuCards.length + fallbackCards.length) === 0
           ? `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs font-bold text-slate-600">இன்னும் எந்த JSON தரவும் Cloud-இல் சேர்க்கப்படவில்லை. மேலே JSON கோப்பை Upload செய்யவும்.</div>`
-          : yKeys.map(function(yk) {
-              const cnt = (byY[yk] && byY[yk].days) ? Object.keys(byY[yk].days).length : 0;
-              return `<div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="font-black text-sm text-emerald-950">📅 ${yk} ஆண்டு JSON தரவு</div>
-                  <div class="text-[11px] font-bold text-emerald-800">✅ ${cnt} நாட்கள் Cloud-இல் இணைக்கப்பட்டுள்ளன (2 Apps Sync)</div>
-                </div>
-                <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
-              </div>`;
-            }).join("");
+          : pambuCards.concat(fallbackCards).join("");
 
         box.innerHTML = `
           <div class="space-y-4 pb-8">
             <div class="p-4 rounded-2xl bg-gradient-to-r from-[#0f3d3e] via-[#115e59] to-[#0f3d3e] text-white shadow-lg">
               <div class="text-base sm:text-lg font-black">📦 JSON தரவு சேர்க்க — தானியங்கி துல்லிய தசா இருப்பு <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20">v26.19</span></div>
-              <div class="text-xs text-teal-100 font-bold mt-1">JSON-இல் உள்ள தேதிகளுக்குத் தானாக 0-நாள் துல்லிய அச்சுப் பஞ்சாங்க தசா இருப்பு வரும்; JSON இல்லாத தேதிகளுக்கு எப்போதும் போல ஆப் தானாகக் கணக்கிடும்!</div>
+              <div class="text-xs text-teal-100 font-bold mt-1">🐍 முன்னுரிமை 1: பாம்பு பஞ்சாங்கம் JSON → 📘 முன்னுரிமை 2 (Fallback): "not a pambu panjagam" JSON → 🧮 இரண்டும் இல்லையெனில் ஆப் தானாகக் கணக்கிடும்!</div>
             </div>
 
             <div id="mjJsonUploadStatusBox" class="hidden p-3 rounded-xl bg-indigo-50 border-2 border-indigo-400 text-xs font-extrabold text-indigo-950"></div>
@@ -16037,13 +16126,19 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 const allY = [];
                 for (let y = 2026; y >= 1987; y--) allY.push(String(y));
                 Object.keys(cStore).forEach(function(k){ if (!allY.includes(k)) allY.push(k); });
-                allY.sort(function(a, b){ return Number(b) - Number(a); });
+                allY.sort(function(a, b){
+                  const na = Number(String(a).replace("nonpambu_", "")) || 0;
+                  const nb = Number(String(b).replace("nonpambu_", "")) || 0;
+                  if (nb !== na) return nb - na;
+                  return String(a).indexOf("nonpambu_") === 0 ? 1 : -1;
+                });
                 const cloudCnt = allY.filter(function(k){ return Boolean(cStore[k] && cStore[k].pins && Object.keys(cStore[k].pins).length > 0); }).length;
-                const pdfCnt = allY.filter(function(k){ return Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[k] || PAAMBU_PDF_EXACT_PINS[Number(k)])); }).length;
+                const pdfCnt = allY.filter(function(k){ return String(k).indexOf("nonpambu_") !== 0 && Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[k] || PAAMBU_PDF_EXACT_PINS[Number(k)])); }).length;
                 const flt = window._mjPadasaramListFilter || "all";
                 const shown = allY.filter(function(yk){
+                  const isFbKey = String(yk).indexOf("nonpambu_") === 0;
                   const hasC = Boolean(cStore[yk] && cStore[yk].pins && Object.keys(cStore[yk].pins).length > 0);
-                  const hasP = Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[yk] || PAAMBU_PDF_EXACT_PINS[Number(yk)]));
+                  const hasP = !isFbKey && Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[yk] || PAAMBU_PDF_EXACT_PINS[Number(yk)]));
                   if (flt === "cloud") return hasC;
                   if (flt === "pdf") return hasP && !hasC;
                   if (flt === "missing") return !hasC && !hasP;
@@ -16052,17 +16147,27 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 const rowsHtml = !shown.length
                   ? '<div class="p-3 rounded-xl bg-slate-50 text-center text-xs font-bold text-slate-500">இந்தப் பிரிவில் ஆண்டுகள் எதுவும் இல்லை.</div>'
                   : shown.map(function(yk){
-                      const yNum = Number(yk);
+                      const isFbKey = String(yk).indexOf("nonpambu_") === 0;
+                      const yNum = Number(String(yk).replace("nonpambu_", ""));
                       const cEntry = cStore[yk];
                       const hasC = Boolean(cEntry && cEntry.pins && Object.keys(cEntry.pins).length > 0);
-                      const hasP = Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[yk] || PAAMBU_PDF_EXACT_PINS[yNum]));
+                      const hasP = !isFbKey && Boolean(typeof PAAMBU_PDF_EXACT_PINS !== "undefined" && (PAAMBU_PDF_EXACT_PINS[yk] || PAAMBU_PDF_EXACT_PINS[yNum]));
                       const extraBadge = (yNum < 1987 || yNum > 2026) ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">⭐ கூடுதல் ஆண்டு</span>' : '';
                       if (hasC) {
                         const pNames = Object.keys(cEntry.pins);
                         const rTotal = pNames.reduce(function(acc, pn){ return acc + (Array.isArray(cEntry.pins[pn]) ? cEntry.pins[pn].length : 0); }, 0);
+                        if (isFbKey || (window._mjIsNonPambuJsonMeta && window._mjIsNonPambuJsonMeta(cEntry))) {
+                          return `<div class="p-3 rounded-xl bg-amber-50/80 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <div class="font-black text-sm text-amber-950">📘 ${yNum}–${yNum+1} — Not a Pambu Panjagam பாதசாரம் JSON ${extraBadge}</div>
+                              <div class="text-[11px] font-bold text-amber-800">${pNames.length} கிரகங்கள் (${rTotal} பதிவுகள்) • முன்னுரிமை 2 (Fallback — பாம்பு இல்லாதபோது)</div>
+                            </div>
+                            <button type="button" onclick="mjDeletePadasaramJsonYear('${yk}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
+                          </div>`;
+                        }
                         return `<div class="p-3 rounded-xl bg-indigo-50/70 border-2 border-indigo-400 flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <div class="font-black text-sm text-indigo-950">☁️ ${yNum}–${yNum+1} — Cloud பாதசாரம் JSON உள்ளது ${extraBadge}</div>
+                            <div class="font-black text-sm text-indigo-950">🐍 ${yNum}–${yNum+1} — பாம்பு Cloud பாதசாரம் JSON உள்ளது ${extraBadge}</div>
                             <div class="text-[11px] font-bold text-indigo-800">${pNames.length} கிரகங்கள் (${rTotal} பதிவுகள்) • முன்னுரிமை 1 (4 Apps Sync)</div>
                           </div>
                           <button type="button" onclick="mjDeletePadasaramJsonYear('${yk}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
@@ -16164,23 +16269,35 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
             <div class="p-4 rounded-2xl bg-white border-2 border-emerald-500 shadow-md space-y-3">
               ${(function(){
-                const flatMap = window._mjCloudDailyStarsMap || {};
-                const tamilYearCounts = {};
-                Object.keys(flatMap).forEach(function(iso) {
-                  const ty = _mjGetTamilPanchangamYear(iso);
-                  if (ty > 0) tamilYearCounts[String(ty)] = (tamilYearCounts[String(ty)] || 0) + 1;
+                const pambuByY = window._mjCloudDailyStarsByYear || {};
+                const fbByY = window._mjCloudDailyStarsFallbackByYear || {};
+                const pambuCounts = {};
+                const fbCounts = {};
+                Object.keys(pambuByY).forEach(function(gk) {
+                  const daysObj = (pambuByY[gk] && pambuByY[gk].days) ? pambuByY[gk].days : {};
+                  Object.keys(daysObj).forEach(function(iso) {
+                    const ty = _mjGetTamilPanchangamYear(iso);
+                    if (ty > 0) pambuCounts[String(ty)] = (pambuCounts[String(ty)] || 0) + 1;
+                  });
+                });
+                Object.keys(fbByY).forEach(function(gk) {
+                  const daysObj = (fbByY[gk] && fbByY[gk].days) ? fbByY[gk].days : {};
+                  Object.keys(daysObj).forEach(function(iso) {
+                    const ty = _mjGetTamilPanchangamYear(iso);
+                    if (ty > 0) fbCounts[String(ty)] = (fbCounts[String(ty)] || 0) + 1;
+                  });
                 });
                 const allY = [];
                 for (let y = 2026; y >= 1987; y--) allY.push(String(y));
-                Object.keys(tamilYearCounts).forEach(function(k) {
+                Object.keys(pambuCounts).concat(Object.keys(fbCounts)).forEach(function(k) {
                   if (!allY.includes(k)) allY.push(k);
                 });
                 allY.sort(function(a, b) { return Number(b) - Number(a); });
-                const hasKeys = allY.filter(function(k) { return (tamilYearCounts[k] || 0) > 0; });
-                const coreMissing = allY.filter(function(k) { const n = Number(k); return n >= 1987 && n <= 2026 && !(tamilYearCounts[k] > 0); }).length;
+                const hasKeys = allY.filter(function(k) { return (pambuCounts[k] || 0) > 0 || (fbCounts[k] || 0) > 0; });
+                const coreMissing = allY.filter(function(k) { const n = Number(k); return n >= 1987 && n <= 2026 && !(pambuCounts[k] > 0) && !(fbCounts[k] > 0); }).length;
                 const flt = window._mjJsonListFilter || "all";
                 const shown = allY.filter(function(yk) {
-                  const has = (tamilYearCounts[yk] || 0) > 0;
+                  const has = (pambuCounts[yk] || 0) > 0 || (fbCounts[yk] || 0) > 0;
                   if (flt === "has") return has;
                   if (flt === "missing") return !has;
                   return true;
@@ -16189,19 +16306,45 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                   ? '<div class="p-3 rounded-xl bg-slate-50 text-center text-xs font-bold text-slate-500">இந்தப் பிரிவில் ஆண்டுகள் எதுவும் இல்லை.</div>'
                   : shown.map(function(yk) {
                       const yNum = Number(yk);
-                      const cnt = tamilYearCounts[yk] || 0;
-                      const has = cnt > 0;
+                      const pCnt = pambuCounts[yk] || 0;
+                      const fCnt = fbCounts[yk] || 0;
+                      const hasPambu = pCnt > 0;
+                      const hasFb = fCnt > 0;
                       const extraBadge = (yNum < 1987 || yNum > 2026) ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">⭐ கூடுதல் ஆண்டு</span>' : '';
-                      const partialBadge = (has && cnt < 350) ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⚠️ பகுதி</span>' : '';
-                      return has
-                        ? `<div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">
+                      if (hasPambu && hasFb) {
+                        return `<div class="p-3 rounded-xl bg-emerald-50/80 border-2 border-emerald-400 space-y-2">
+                          <div class="font-black text-sm text-emerald-950">✅ ${yNum}–${yNum+1} — 2 JSON உள்ளது (பாம்பு + Not a Pambu) ${extraBadge}</div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-white/80 border border-emerald-300">
+                            <div class="text-[11px] font-extrabold text-emerald-900">🐍 பாம்பு பஞ்சாங்கம்: ${pCnt} நாட்கள் <span class="px-1.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[10px]">முன்னுரிமை 1 (செயலில்)</span></div>
+                            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', false)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] shadow cursor-pointer">🗑️ பாம்பு நீக்கு</button>
+                          </div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-amber-50/80 border border-amber-300">
+                            <div class="text-[11px] font-extrabold text-amber-900">📘 Not a Pambu Panjagam: ${fCnt} நாட்கள் <span class="px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px]">முன்னுரிமை 2 (Fallback)</span></div>
+                            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', true)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] shadow cursor-pointer">🗑️ Not a Pambu நீக்கு</button>
+                          </div>
+                        </div>`;
+                      }
+                      if (hasPambu) {
+                        const partialBadge = pCnt < 350 ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⚠️ பகுதி</span>' : '';
+                        return `<div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <div class="font-black text-sm text-emerald-950">✅ ${yNum}–${yNum+1} — JSON உள்ளது ${extraBadge}${partialBadge}</div>
-                              <div class="text-[11px] font-bold text-emerald-800">${cnt} நாட்கள் Cloud-இல் சேமிக்கப்பட்டுள்ளன (4 Apps Sync)</div>
+                              <div class="font-black text-sm text-emerald-950">✅ ${yNum}–${yNum+1} — 🐍 பாம்பு பஞ்சாங்கம் JSON ${extraBadge}${partialBadge}</div>
+                              <div class="text-[11px] font-bold text-emerald-800">${pCnt} நாட்கள் Cloud-இல் சேமிக்கப்பட்டுள்ளன • முன்னுரிமை 1 (4 Apps Sync)</div>
                             </div>
-                            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
-                          </div>`
-                        : `<div class="p-2.5 rounded-xl bg-amber-50/50 border border-dashed border-amber-300 flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', false)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
+                          </div>`;
+                      }
+                      if (hasFb) {
+                        const partialBadge = fCnt < 350 ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">⚠️ பகுதி</span>' : '';
+                        return `<div class="p-3 rounded-xl bg-amber-50/80 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <div class="font-black text-sm text-amber-950">📘 ${yNum}–${yNum+1} — Not a Pambu Panjagam JSON ${extraBadge}${partialBadge}</div>
+                              <div class="text-[11px] font-bold text-amber-800">${fCnt} நாட்கள் • முன்னுரிமை 2 (Fallback — பாம்பு JSON Upload செய்தால் அதுவே முதலில் பயன்படும்)</div>
+                            </div>
+                            <button type="button" onclick="mjDeleteDailyStarsJsonYear('${yk}', true)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow cursor-pointer">🗑️ நீக்கு</button>
+                          </div>`;
+                      }
+                      return `<div class="p-2.5 rounded-xl bg-amber-50/50 border border-dashed border-amber-300 flex flex-wrap items-center justify-between gap-2">
                             <div class="font-extrabold text-xs sm:text-sm text-amber-950">⏳ ${yNum}–${yNum+1} — JSON இல்லை ${extraBadge}</div>
                             <label class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-[11px] cursor-pointer">
                               📤 JSON சேர்
@@ -16262,16 +16405,25 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         if (typeof mjDb === "undefined" || !mjDb) return;
         mjDb.collection("panchangam_years").where("isDailyStarsJson", "==", true).onSnapshot(function(snap) {
           const nextByY = {};
+          const nextFbByY = {};
           snap.forEach(function(doc) {
             const d = doc.data();
-            if (d && d.year && d.days) nextByY[String(d.year)] = d;
+            if (!d || !d.year || !d.days) return;
+            const isFb = String(doc.id || "").indexOf("daily_stars_nonpambu_") === 0 || window._mjIsNonPambuJsonMeta(d);
+            if (isFb) nextFbByY[String(d.year)] = d;
+            else nextByY[String(d.year)] = d;
           });
-          const prevStr = JSON.stringify(window._mjCloudDailyStarsByYear || {});
+          const prevStr = JSON.stringify(window._mjCloudDailyStarsByYear || {}) + "|" + JSON.stringify(window._mjCloudDailyStarsFallbackByYear || {});
           const nextStr = JSON.stringify(nextByY);
+          const nextFbStr = JSON.stringify(nextFbByY);
           window._mjCloudDailyStarsByYear = nextByY;
+          window._mjCloudDailyStarsFallbackByYear = nextFbByY;
           _rebuildFlatDailyMap();
-          try { localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", nextStr); } catch (e) {}
-          if (prevStr !== nextStr) {
+          try {
+            localStorage.setItem("MJ_CLOUD_DAILY_STARS_V1", nextStr);
+            localStorage.setItem("MJ_CLOUD_DAILY_STARS_NONPAMBU_V1", nextFbStr);
+          } catch (e) {}
+          if (prevStr !== (nextStr + "|" + nextFbStr)) {
             if (typeof calculateAndFillBook === "function") calculateAndFillBook();
             if (typeof currentMainAppTab !== "undefined" && currentMainAppTab === "jsonupload") window.mjRenderJsonUploadTab();
           }
