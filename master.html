@@ -2,6 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
+  - v26.71: Fixed 'dasa is not defined' ReferenceError when generating Note 2 (Thiruvalluvar 16-Page Notebook), wired real calc.dasa / dasaList / degInRasi data into Note 2, and added a Quick Notebook Selector directly above the Calculate button on the main form.
   - v26.70: Finalized Note 2 as Thiruvalluvar Jathaga Note (16-Page) with custom Thiruvalluvar cover, framed 3-deity Page 2 trio, aligned Page 10 Udumaha Dasai, and added 5 watermark-free uploaded deity portraits to the Deity Selector across both apps.
   - v26.69: Added 2nd Notebook Option (Dhanalakshmi 16-Page Jathaga Kurippu Notebook) owned by Murugesan Jodhidam (J. Karan), 4 new Sami Padam deities (Shiva-Parvati, Perumal, Hanuman, Ayyappan) across both notebooks, and Master App per-customer Notebook Access control (Both / Note 1 Only / Note 2 Only).
   - v26.68: Embedded 11-Year (2016–2026) Exact Paambu Panchangam Padasaram for all 8 planets (Sun, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) + fixed Chithirai 1 pre-transition boundary lookup across all years.
@@ -747,7 +748,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.70</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.71</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -992,7 +993,19 @@
       </details>
 
       
-      <div class="mt-3.5 p-3 rounded-2xl bg-gradient-to-r from-[#091224] via-[#13294b] to-[#1e3a5f] border-2 border-sky-400 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <!-- Quick Notebook Selector on Main Form -->
+      <div class="mt-3 p-2.5 rounded-xl bg-gradient-to-r from-emerald-50 via-amber-50 to-emerald-50 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📒</span>
+          <span class="text-xs font-extrabold text-emerald-950">நோட்டு வகை:</span>
+        </div>
+        <select id="inpNotebookTypeQuick" onchange="window.mjOnNotebookTypeChange(this.value)" class="px-3 py-1.5 rounded-xl border-2 border-emerald-500 text-xs font-extrabold text-emerald-950 bg-white shadow-2xs">
+          <option value="note1">📘 நோட்டு 1: பாரம்பரியம் (28 பக்கம்)</option>
+          <option value="note2">📜 நோட்டு 2: திருவள்ளுவர் (16 பக்கம்)</option>
+        </select>
+      </div>
+
+<div class="mt-3.5 p-3 rounded-2xl bg-gradient-to-r from-[#091224] via-[#13294b] to-[#1e3a5f] border-2 border-sky-400 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-2.5">
         <div class="text-xs font-extrabold text-sky-100 text-center sm:text-left">
           ✨ <span class="text-amber-300">பிறந்த தேதி &amp; நேரம்</span> மட்டும் கட்டாயம் — மற்ற விவரங்கள் அனைத்தும் விருப்பத்திற்குரியவை!
         </div>
@@ -6717,7 +6730,9 @@
       const _activeNbType = (typeof window.mjGetActiveNotebookType === "function") ? window.mjGetActiveNotebookType() : "note1";
       const _activePages = (_activeNbType === "note2" && typeof window.mjBuildNote2PagesData === "function")
         ? window.mjBuildNote2PagesData({
-            meta, pe, p, calc, dasa, activeDeity, activeDeityImg,
+            meta, pe, p, calc, dasa: (calc && calc.dasa) || {},
+            remY, remM, remD, birthDasaLord, fullDasaYears,
+            activeDeity, activeDeityImg,
             rasiChartHtml: page18RasiKattamHtml,
             navamsaChartHtml: page19NavamsaKattamHtml,
             BOOK_IMAGES, placeClean, modeNameTa
@@ -20223,39 +20238,46 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
   window.mjOnNotebookTypeChange = function(val) {
     const nextVal = (val === "note2") ? "note2" : "note1";
+    const s1 = document.getElementById("inpNotebookType");
+    const s2 = document.getElementById("inpNotebookTypeQuick");
+    if (s1) s1.value = nextVal;
+    if (s2) s2.value = nextVal;
     try { localStorage.setItem(NB_TYPE_KEY, nextVal); } catch (e) {}
     if (typeof calculateAndFillBook === "function") calculateAndFillBook();
   };
 
   window.mjApplyNotebookAccessUI = function() {
-    const sel = document.getElementById("inpNotebookType");
     const notice = document.getElementById("mjNotebookAccessNotice");
-    if (!sel) return;
     const isFriend = (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE);
     const access = isFriend ? (window._mjUserNotebookAccess || "both") : "both";
-    const opt1 = sel.querySelector('option[value="note1"]');
-    const opt2 = sel.querySelector('option[value="note2"]');
-    if (access === "note1") {
-      if (opt1) { opt1.disabled = false; opt1.hidden = false; }
-      if (opt2) { opt2.disabled = true; opt2.hidden = true; }
-      sel.value = "note1";
-      sel.disabled = true;
-      if (notice) notice.innerHTML = '🔒 <span class="text-rose-800">உரிமையாளர் அனுமதி: நோட்டு 1 (28 பக்கம்) மட்டும்</span>';
-    } else if (access === "note2") {
-      if (opt1) { opt1.disabled = true; opt1.hidden = true; }
-      if (opt2) { opt2.disabled = false; opt2.hidden = false; }
-      sel.value = "note2";
-      sel.disabled = true;
-      if (notice) notice.innerHTML = '🔒 <span class="text-rose-800">உரிமையாளர் அனுமதி: நோட்டு 2 (திருவள்ளுவர் 16 பக்கம்) மட்டும்</span>';
-    } else {
-      if (opt1) { opt1.disabled = false; opt1.hidden = false; }
-      if (opt2) { opt2.disabled = false; opt2.hidden = false; }
-      sel.disabled = false;
-      try {
-        const saved = localStorage.getItem(NB_TYPE_KEY);
-        if (saved === "note1" || saved === "note2") sel.value = saved;
-      } catch (e) {}
-      if (notice) notice.textContent = "28-பக்க பாரம்பரிய நோட்டு அல்லது 16-பக்க திருவள்ளுவர் ஜாதக நோட்டு — தேவையானதைத் தேர்வு செய்யவும்.";
+    const sels = [document.getElementById("inpNotebookType"), document.getElementById("inpNotebookTypeQuick")].filter(Boolean);
+    sels.forEach(function(sel) {
+      const opt1 = sel.querySelector('option[value="note1"]');
+      const opt2 = sel.querySelector('option[value="note2"]');
+      if (access === "note1") {
+        if (opt1) { opt1.disabled = false; opt1.hidden = false; }
+        if (opt2) { opt2.disabled = true; opt2.hidden = true; }
+        sel.value = "note1";
+        sel.disabled = true;
+      } else if (access === "note2") {
+        if (opt1) { opt1.disabled = true; opt1.hidden = true; }
+        if (opt2) { opt2.disabled = false; opt2.hidden = false; }
+        sel.value = "note2";
+        sel.disabled = true;
+      } else {
+        if (opt1) { opt1.disabled = false; opt1.hidden = false; }
+        if (opt2) { opt2.disabled = false; opt2.hidden = false; }
+        sel.disabled = false;
+        try {
+          const saved = localStorage.getItem(NB_TYPE_KEY);
+          if (saved === "note1" || saved === "note2") sel.value = saved;
+        } catch (e) {}
+      }
+    });
+    if (notice) {
+      if (access === "note1") notice.innerHTML = '🔒 <span class="text-rose-800">உரிமையாளர் அனுமதி: நோட்டு 1 (28 பக்கம்) மட்டும்</span>';
+      else if (access === "note2") notice.innerHTML = '🔒 <span class="text-rose-800">உரிமையாளர் அனுமதி: நோட்டு 2 (திருவள்ளுவர் 16 பக்கம்) மட்டும்</span>';
+      else notice.textContent = "28-பக்க பாரம்பரிய நோட்டு அல்லது 16-பக்க திருவள்ளுவர் ஜாதக நோட்டு — தேவையானதைத் தேர்வு செய்யவும்.";
     }
   };
 
@@ -20305,10 +20327,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const birthNaz = safe(pe.udayadiNazDot, "00.00");
     const modeTa = ctx.modeNameTa || "அசல் பாம்பு பஞ்சாங்கப்படி";
 
-    const balY = safe(dasa.balYears !== undefined ? dasa.balYears : (dasa.remY !== undefined ? dasa.remY : "0"), "0");
-    const balM = safe(dasa.balMonths !== undefined ? dasa.balMonths : (dasa.remM !== undefined ? dasa.remM : "0"), "0");
-    const balD = safe(dasa.balDays !== undefined ? dasa.balDays : (dasa.remD !== undefined ? dasa.remD : "0"), "0");
-    const birthLord = safe(dasa.birthLordTa || dasa.lordTa, "—");
+    const balY = safe(ctx.remY !== undefined ? ctx.remY : (dasa.balYears !== undefined ? dasa.balYears : dasa.remY), "0");
+    const balM = safe(ctx.remM !== undefined ? ctx.remM : (dasa.balMonths !== undefined ? dasa.balMonths : dasa.remM), "0");
+    const balD = safe(ctx.remD !== undefined ? ctx.remD : (dasa.balDays !== undefined ? dasa.balDays : dasa.remD), "0");
+    const birthLord = safe((ctx.birthDasaLord && ctx.birthDasaLord.ta) || (dasa.firstLord && dasa.firstLord.ta) || dasa.birthLordTa || dasa.lordTa, "—");
+    const fullYears = safe(ctx.fullDasaYears !== undefined ? ctx.fullDasaYears : ((ctx.birthDasaLord && ctx.birthDasaLord.years) || (dasa.firstLord && dasa.firstLord.years) || dasa.fullYears), "—");
 
     const karakaRows = [
       { no: 1, karaka: "உயிர்", graha: "லக்னம்", obj: p.Lagnam },
@@ -20324,7 +20347,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       { no: 11, karaka: "திரவியம்", graha: "மாந்தி", obj: p.Mandi || null }
     ];
 
-    const dasaList = Array.isArray(dasa.mahadasas) ? dasa.mahadasas.slice(0, 9) : [];
+    const dasaList = Array.isArray(dasa.dasaList) ? dasa.dasaList.slice(0, 9) : (Array.isArray(dasa.mahadasas) ? dasa.mahadasas.slice(0, 9) : []);
     const attrs = calc.nakAttributes || {};
     const ganam = safe(attrs.ganam || pe.ganamTa, "—");
     const mirugam = safe(attrs.mirugam || pe.mirugamTa, "—");
@@ -20566,7 +20589,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                   <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${r.graha}</td>
                   <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.rasi ? safe(r.obj.rasi.ta) : "—"}</td>
                   <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.navamsaRasi ? safe(r.obj.navamsaRasi.ta) : "—"}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.degStr ? safe(r.obj.degStr) : "—"}</td>
+                  <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && (r.obj.degInRasi || r.obj.degStr) ? safe(r.obj.degInRasi || r.obj.degStr) : "—"}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -20588,7 +20611,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <div class="border-b border-dotted border-slate-500 pb-1">ஆதியந்தம் பரம நா.வி : <b>${safe(dasa.totalParamNazDot, "60.00")}</b></div>
             <div class="border-b border-dotted border-slate-500 pb-1">சென்றது (கழிந்தது) நா.வி : <b>${safe(dasa.elapsedNazDot, "—")}</b></div>
             <div class="border-b border-dotted border-slate-500 pb-1">நின்றது (இருப்பு) நா.வி : <b>${safe(dasa.remNazDot, "—")}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">இதற்குண்டான <b>${birthLord}</b> பகவான் திசை வருஷம் : <b>${safe(dasa.fullYears, "—")}</b></div>
+            <div class="border-b border-dotted border-slate-500 pb-1">இதற்குண்டான <b>${birthLord}</b> பகவான் திசை வருஷம் : <b>${fullYears}</b></div>
             <div class="pt-3 text-center text-base font-extrabold text-[#7c1d1d]">செல்நீக்கி இருப்பு</div>
             <div class="p-3 rounded-xl border-2 border-[#162d59] bg-amber-50 text-center text-base font-extrabold text-[#162d59]">
               ${birthLord} மகா திசை இருப்பு: ${balY} வருஷம் ${balM} மாதம் ${balD} நாள்
@@ -20679,9 +20702,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               ${(dasaList.length ? dasaList : Array.from({length:9}).map(() => ({}))).map((m, idx) => `
                 <tr>
                   <td class="border border-slate-900 py-2 px-1 text-center">${idx + 1}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${safe(m.lordTa)}</td>
+                  <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${safe(m.lord && m.lord.ta ? m.lord.ta : m.lordTa)}</td>
                   <td class="border border-slate-900 py-2 px-2 text-center">${safe(m.startStr)} — ${safe(m.endStr)}</td>
-                  <td class="border border-slate-900 py-2 px-1 text-center">${safe(m.years)}</td>
+                  <td class="border border-slate-900 py-2 px-1 text-center">${safe(m.lord && m.lord.years ? m.lord.years : m.years)}</td>
                 </tr>
               `).join("")}
             </tbody>
