@@ -2,6 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
+  - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
   - v26.71: Fixed 'dasa is not defined' ReferenceError when generating Note 2 (Thiruvalluvar 16-Page Notebook), wired real calc.dasa / dasaList / degInRasi data into Note 2, and added a Quick Notebook Selector directly above the Calculate button on the main form.
   - v26.70: Finalized Note 2 as Thiruvalluvar Jathaga Note (16-Page) with custom Thiruvalluvar cover, framed 3-deity Page 2 trio, aligned Page 10 Udumaha Dasai, and added 5 watermark-free uploaded deity portraits to the Deity Selector across both apps.
   - v26.69: Added 2nd Notebook Option (Dhanalakshmi 16-Page Jathaga Kurippu Notebook) owned by Murugesan Jodhidam (J. Karan), 4 new Sami Padam deities (Shiva-Parvati, Perumal, Hanuman, Ayyappan) across both notebooks, and Master App per-customer Notebook Access control (Both / Note 1 Only / Note 2 Only).
@@ -827,7 +828,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.71</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.72</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -6744,8 +6745,14 @@
       const _activeNbType = (typeof window.mjGetActiveNotebookType === "function") ? window.mjGetActiveNotebookType() : "note1";
       const _activePages = (_activeNbType === "note2" && typeof window.mjBuildNote2PagesData === "function")
         ? window.mjBuildNote2PagesData({
-            meta, pe, p, calc, dasa: (calc && calc.dasa) || {},
+            meta, pe, pan, p, calc, dasa: (calc && calc.dasa) || {},
             remY, remM, remD, birthDasaLord, fullDasaYears,
+            sakaYear, kaliYear, tamilYearClean, tamilMonthTa, tamilDateNum, weekdayTa,
+            dobFormatted, tob12Str,
+            astroPlace: _astroPlace,
+            nGunam: (typeof EXCEL_NAKSHATRA_GUNANGAL !== "undefined" && p && p.Moon) ? (EXCEL_NAKSHATRA_GUNANGAL[p.Moon.nakIdx] || {}) : {},
+            lagnaPalan: (typeof LAGNA_PALAN_DB !== "undefined" && p && p.Lagnam) ? (LAGNA_PALAN_DB[p.Lagnam.rasiIdx] || {}) : {},
+            rasiPalan: (typeof RASI_PALAN_DB !== "undefined" && p && p.Moon) ? (RASI_PALAN_DB[p.Moon.rasiIdx] || {}) : {},
             activeDeity, activeDeityImg,
             rasiChartHtml: page18RasiKattamHtml,
             navamsaChartHtml: page19NavamsaKattamHtml,
@@ -20121,9 +20128,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   window.mjBuildNote2PagesData = function(ctx) {
     const meta = ctx.meta || {};
     const pe = ctx.pe || {};
+    const pan = ctx.pan || {};
     const p = ctx.p || {};
     const calc = ctx.calc || {};
     const dasa = ctx.dasa || {};
+    const nGunam = ctx.nGunam || {};
+    const lagnaPalan = ctx.lagnaPalan || {};
+    const rasiPalan = ctx.rasiPalan || {};
     const BOOK_IMAGES = ctx.BOOK_IMAGES || {};
     const activeDeity = ctx.activeDeity || {};
     const activeDeityImg = ctx.activeDeityImg || BOOK_IMAGES.deity_murugan || "";
@@ -20131,34 +20142,49 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const rasiHtml = ctx.rasiChartHtml || "";
     const navamsaHtml = ctx.navamsaChartHtml || "";
 
-    const astroParts = safe(meta.astrologer, "முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. | 7418609681").split("|").map(s => s.trim());
+    // Astrologer (கணித்தவர்) Name, Phone, Town, District
+    const astroRaw = safe(meta.astrologer, "முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. | 7418609681");
+    const astroBaseNoParen = astroRaw.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    const astroParts = astroBaseNoParen.split("|").map(s => s.trim());
     const astroName = astroParts[0] || "முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA.";
     const astroPhone = astroParts[1] || "7418609681";
-    const placeClean = ctx.placeClean || safe(meta.town, "சங்கராபுரம், கள்ளக்குறிச்சி");
+    const astroPlace = safe(ctx.astroPlace || "", "சங்கராபுரம், கள்ளக்குறிச்சி");
 
-    const dobStr = safe(meta.dobFormatted || meta.dob);
-    const tobStr = safe(meta.tob12Str || meta.tob);
-    const tamilYr = safe(pe.tamilYearTa || pe.tamilYear, "—");
-    const tamilMo = safe(pe.tamilMonthTa, "—");
-    const tamilDt = safe(pe.tamilDateNum || pe.tamilDay, "—");
-    const weekdayTa = safe(pe.weekdayTa, "—");
-    const pakshaTa = safe(pe.pakshaTa, "சுக்ல / கிருஷ்ண");
-    const tithiTa = safe(pe.tithiTa || pe.tithi, "—");
+    // Jathagar (ஜாதகர்) Birth Place & District
+    const jathagarPlace = [safe(meta.town, ""), safe(meta.district, "")].filter(x => x && x !== "—").join(", ") || "—";
+
+    const dobStr = safe(ctx.dobFormatted || meta.dobFormatted || meta.dob);
+    const tobStr = safe(ctx.tob12Str || meta.tob12Str || meta.tob);
+    const sakaYear = safe(ctx.sakaYear || pe.salivahanaYear, "—");
+    const kaliYear = safe(ctx.kaliYear || pe.kaliYear, "—");
+    const tamilYr = safe(ctx.tamilYearClean || (pe.tamilYearName || "").split(" ")[0] || pe.tamilYearTa, "—");
+    const tamilMo = safe(ctx.tamilMonthTa || pe.tamilMonthName || pe.tamilMonthTa, "—");
+    const tamilDt = safe(ctx.tamilDateNum || pe.tamilDateNum || pe.tamilDay, "—");
+    const weekdayTa = safe(ctx.weekdayTa || (pe.varaDetails && pe.varaDetails.ta) || pe.weekdayTa, "—");
+
+    const uttarayanaMonths = ["தை", "மாசி", "பங்குனி", "சித்திரை", "வைகாசி", "ஆனி"];
+    const ayanamTa = safe(pe.ayanamName || pe.ayanamTa, uttarayanaMonths.includes(tamilMo) ? "உத்தராயணம்" : "தக்ஷிணாயணம்");
+    const pakshaTa = safe(pan.paksha || pe.pakshaTa, "—");
+    const tithiTa = safe(pan.tithi || pe.tithiTa || pe.tithi, "—");
     const tithiEnd = safe(pe.tithiEndDot || pe.tithiEnd, "00.00");
     const nakTa = safe((p.Moon && p.Moon.nakshatra && p.Moon.nakshatra.ta) || pe.nakTa, "—");
     const nakPada = safe(p.Moon && p.Moon.pada, "1");
     const nakEnd = safe(pe.currNakDot || pe.curr, "00.00");
-    const yogaTa = safe(pe.yogaTa || pe.yoga, "—");
-    const karanaTa = safe(pe.karanaTa || pe.karana, "—");
+    const yogaTa = safe(pan.yoga || pe.yogaTa || pe.yoga, "—");
+    const karanaTa = safe(pan.karana || pe.karanaTa || pe.karana, "—");
     const thyajyam = safe(pe.thyajyamDot, "இல்லை");
     const agazh = safe(pe.agazhDot, "30.00");
-    const amirthathi = safe(pe.amirthathiTa, "சித்த யோகம்");
+    const amirthathi = safe(pe.amirthathiYoga || pe.amirthathiTa, "சித்த யோகம்");
     const sunriseStr = safe(pe.sunriseStr || meta.sunrise, "06:00 AM");
     const lagnamTa = safe(p.Lagnam && p.Lagnam.rasi && p.Lagnam.rasi.ta, "—");
     const rasiTa = safe(p.Moon && p.Moon.rasi && p.Moon.rasi.ta, "—");
     const lagnaRem = safe(pe.lagnaRemDot || pe.sunRemDot, "00.00");
     const birthNaz = safe(pe.udayadiNazDot, "00.00");
     const modeTa = ctx.modeNameTa || "அசல் பாம்பு பஞ்சாங்கப்படி";
+
+    const aathiNaz = safe(pe.aathiStarDot, "60.00");
+    const selNaz = safe(pe.selStarDot, "00.00");
+    const iruppuNaz = safe(pe.iruppuStarDot, "00.00");
 
     const balY = safe(ctx.remY !== undefined ? ctx.remY : (dasa.balYears !== undefined ? dasa.balYears : dasa.remY), "0");
     const balM = safe(ctx.remM !== undefined ? ctx.remM : (dasa.balMonths !== undefined ? dasa.balMonths : dasa.remM), "0");
@@ -20182,18 +20208,21 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     const dasaList = Array.isArray(dasa.dasaList) ? dasa.dasaList.slice(0, 9) : (Array.isArray(dasa.mahadasas) ? dasa.mahadasas.slice(0, 9) : []);
     const attrs = calc.nakAttributes || {};
-    const ganam = safe(attrs.ganam || pe.ganamTa, "—");
-    const mirugam = safe(attrs.mirugam || pe.mirugamTa, "—");
-    const pakshi = safe(attrs.pakshi || pe.pakshiTa, "—");
-    const maram = safe(attrs.maram || pe.maramTa, "—");
-    const rajju = safe(attrs.rajju || pe.rajjuTa, "—");
-    const nadi = safe(attrs.nadi || pe.nadiTa, "—");
-    const luckyDay = safe(attrs.luckyDay || pe.luckyDayTa, weekdayTa);
+    const ganam = safe(nGunam.ganam || attrs.ganam || pe.ganamTa, "—");
+    const mirugam = safe(nGunam.mirugam || attrs.mirugam || pe.mirugamTa, "—");
+    const pakshi = safe(nGunam.patchi || attrs.pakshi || pe.pakshiTa, "—");
+    const maram = safe(nGunam.maram || attrs.maram || pe.maramTa, "—");
+    const rajju = safe(nGunam.rajju || attrs.rajju || pe.rajjuTa, "—");
+    const nadi = safe(nGunam.nadi || attrs.nadi || pe.nadiTa, "—");
+    const luckyDay = safe(attrs.luckyDay || pe.luckyDayTa || weekdayTa, "வியாழன் / வெள்ளி");
     const luckyColor = safe(attrs.luckyColor || pe.luckyColorTa, "மஞ்சள் / பொன்னிறம்");
     const luckyStone = safe(attrs.luckyStone || pe.luckyStoneTa, "முத்து / மாணிக்கம்");
     const deityWorship = safe(attrs.deity || (activeDeity && activeDeity.nameTa), "ஸ்ரீ தனலட்சுமி & ஸ்ரீ விநாயகர்");
 
-    const ribbon = `<div class="mt-auto pt-2 text-center"><span class="inline-block px-5 py-0.5 border border-[#162d59] rounded bg-amber-50 text-[#7c1d1d] font-extrabold text-[11px]">முருகேசன் ஜோதிடம் — ${astroName}</span></div>`;
+    const ribbonLabel = astroName.includes("முருகேசன் ஜோதிடம்") ? astroName : ("முருகேசன் ஜோதிடம் — " + astroName);
+    const ribbon = `<div class="mt-auto pt-3 pb-1 text-center"><span class="inline-flex items-center justify-center px-4 py-1 border border-[#162d59] rounded bg-amber-50 text-[#7c1d1d] font-extrabold text-[10.5px] leading-tight">${ribbonLabel}</span></div>`;
+
+    const wrapPage = (inner) => `<div class="flex flex-col flex-1 justify-between h-full">${inner}</div>`;
 
     return [
       // PAGE 1: Thiruvalluvar Cover
@@ -20208,7 +20237,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               <div class="text-xs font-bold text-amber-100">பாரம்பரிய 16-பக்க ஜெனன ஜாதகப் புத்தகம்</div>
             </div>
             <div class="relative z-10 mx-4 mb-4 px-3 py-2 rounded-lg bg-[#7c1d1d]/95 border border-amber-400 text-center text-xs font-extrabold text-amber-100">
-              உரிமையாளர் & வெளியீடு: ${astroName} • ${placeClean} • ☎ ${astroPhone}
+              உரிமையாளர் & வெளியீடு: ${astroName} • ${astroPlace} • ☎ ${astroPhone}
             </div>
           </div>
         `,
@@ -20217,50 +20246,52 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       // PAGE 2: Owner & Client Details
       {
         num: 2, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-1">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-lg font-extrabold text-[#162d59]">ஓம் ஸ்ரீ விநாயகர் சகாயம்</div>
-            <div class="text-sm font-bold text-[#7c1d1d]">ஸ்ரீ தேவ்யை நம</div>
-            <div class="my-2 grid grid-cols-3 gap-3 items-center max-w-[140mm] mx-auto">
-              <div class="flex flex-col items-center">
-                <img src="${BOOK_IMAGES.clean_lakshmi || activeDeityImg}" alt="ஸ்ரீ தனலட்சுமி" class="h-[34mm] w-[28mm] object-cover rounded-lg border-2 border-amber-500 shadow" />
-                <span class="text-[10px] font-extrabold text-[#7c1d1d] mt-1">ஸ்ரீ தனலட்சுமி</span>
-              </div>
-              <div class="flex flex-col items-center">
-                <img src="${BOOK_IMAGES.clean_ganesha_lotus || activeDeityImg}" alt="ஸ்ரீ விநாயகர்" class="h-[38mm] w-[30mm] object-cover rounded-lg border-2 border-[#7c1d1d] shadow" />
-                <span class="text-[10px] font-extrabold text-[#162d59] mt-1">ஸ்ரீ விநாயகர்</span>
-              </div>
-              <div class="flex flex-col items-center">
-                <img src="${BOOK_IMAGES.clean_saraswati || activeDeityImg}" alt="ஸ்ரீ சரஸ்வதி" class="h-[34mm] w-[28mm] object-cover rounded-lg border-2 border-amber-500 shadow" />
-                <span class="text-[10px] font-extrabold text-[#7c1d1d] mt-1">ஸ்ரீ சரஸ்வதி</span>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-1">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-lg font-extrabold text-[#162d59]">ஓம் ஸ்ரீ விநாயகர் சகாயம்</div>
+              <div class="text-sm font-bold text-[#7c1d1d]">ஸ்ரீ தேவ்யை நம</div>
+              <div class="my-2 grid grid-cols-3 gap-3 items-center max-w-[140mm] mx-auto">
+                <div class="flex flex-col items-center">
+                  <img src="${BOOK_IMAGES.clean_lakshmi || activeDeityImg}" alt="ஸ்ரீ தனலட்சுமி" class="h-[34mm] w-[28mm] object-cover rounded-lg border-2 border-amber-500 shadow" />
+                  <span class="text-[10px] font-extrabold text-[#7c1d1d] mt-1">ஸ்ரீ தனலட்சுமி</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <img src="${BOOK_IMAGES.clean_ganesha_lotus || activeDeityImg}" alt="ஸ்ரீ விநாயகர்" class="h-[38mm] w-[30mm] object-cover rounded-lg border-2 border-[#7c1d1d] shadow" />
+                  <span class="text-[10px] font-extrabold text-[#162d59] mt-1">ஸ்ரீ விநாயகர்</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <img src="${BOOK_IMAGES.clean_saraswati || activeDeityImg}" alt="ஸ்ரீ சரஸ்வதி" class="h-[34mm] w-[28mm] object-cover rounded-lg border-2 border-amber-500 shadow" />
+                  <span class="text-[10px] font-extrabold text-[#7c1d1d] mt-1">ஸ்ரீ சரஸ்வதி</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="space-y-2.5 text-sm font-bold text-slate-900 mt-2">
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>பெயர் :</span><span class="font-extrabold text-[#7c1d1d]">${safe(meta.name)}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தகப்பனார் பெயர் :</span><span class="font-extrabold">${safe(meta.father)}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தாயார் பெயர் :</span><span class="font-extrabold">${safe(meta.mother)}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஊர் :</span><span class="font-extrabold">${placeClean}</span></div>
-          </div>
-          <div class="my-4 p-3 rounded-xl border-2 border-[#7c1d1d] bg-amber-50 text-center space-y-1">
-            <div class="inline-block px-3 py-0.5 rounded bg-[#7c1d1d] text-amber-100 text-[10px] font-extrabold">உரிமையாளர் & வெளியீடு</div>
-            <div class="text-xl font-extrabold text-[#7c1d1d]">முருகேசன் ஜோதிடம்</div>
-            <div class="text-xs font-extrabold text-[#162d59]">உரிமை : ${astroName}</div>
-            <div class="text-xs font-bold text-slate-800">சங்கராபுரம், கள்ளக்குறிச்சி மாவட்டம் • ☎ ${astroPhone}</div>
-          </div>
-          <div class="space-y-2.5 text-sm font-bold text-slate-900">
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஜாதகம் எழுதியவர் :</span><span class="font-extrabold">${astroName}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>முகவரி :</span><span class="font-extrabold">சங்கராபுரம், கள்ளக்குறிச்சி</span></div>
+            <div class="space-y-2.5 text-sm font-bold text-slate-900 mt-2">
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஜாதகர் பெயர் :</span><span class="font-extrabold text-[#7c1d1d]">${safe(meta.name)}</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தகப்பனார் பெயர் :</span><span class="font-extrabold">${safe(meta.father)}</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தாயார் பெயர் :</span><span class="font-extrabold">${safe(meta.mother)}</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஜாதகர் பிறந்த ஊர் &amp; மாவட்டம் :</span><span class="font-extrabold">${jathagarPlace}</span></div>
+            </div>
+            <div class="my-4 p-3 rounded-xl border-2 border-[#7c1d1d] bg-amber-50 text-center space-y-1">
+              <div class="inline-flex items-center justify-center px-3 py-1 rounded bg-[#7c1d1d] text-amber-100 text-[10px] font-extrabold leading-tight">உரிமையாளர் &amp; வெளியீடு</div>
+              <div class="text-xl font-extrabold text-[#7c1d1d]">முருகேசன் ஜோதிடம்</div>
+              <div class="text-xs font-extrabold text-[#162d59]">உரிமை : ${astroName}</div>
+              <div class="text-xs font-bold text-slate-800">${astroPlace} • ☎ ${astroPhone}</div>
+            </div>
+            <div class="space-y-2.5 text-sm font-bold text-slate-900">
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஜாதகம் கணித்தவர் :</span><span class="font-extrabold">${astroName} (☎ ${astroPhone})</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>கணித்தவர் ஊர் &amp; மாவட்டம் :</span><span class="font-extrabold">${astroPlace}</span></div>
+            </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
       // PAGE 3: Vinayagar Kaappu
       {
         num: 3, isData: false, isRed: false,
-        html: `
+        html: wrapPage(`
           <div class="my-auto text-center space-y-4 px-4">
             <div class="text-lg font-extrabold text-[#7c1d1d]">௨</div>
             <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">ஓம் ஸ்ரீ விநாயகர் காப்பு</div>
@@ -20274,323 +20305,363 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <div class="pt-2"><span class="px-5 py-1 rounded-full border-2 border-[#162d59] bg-amber-50 font-extrabold text-sm text-[#162d59]">சுபம்.</span></div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 4: Dinasutthi Padalam
       {
         num: 4, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-1">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் நவக்கிரஹ தேவாய நம</div>
-            <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">தினசுத்திப் படலம்</div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-1">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் நவக்கிரஹ தேவாய நம</div>
+              <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">தினசுத்திப் படலம்</div>
+            </div>
+            <div class="text-sm font-bold leading-relaxed text-slate-900 my-3 space-y-1.5">
+              <p>ஜெனனீ ஜென்ம சௌக்கியானாம் வர்தனி குல ஸம்பதாம்<br/>பதவீம் பூர்வ புண்ணியானாம் லிக்கியதே ஜென்மபத்திரிகா</p>
+              <p class="pt-1">சுபஸ்ரீ நிகழும் விஜாற்புத மார்த்தாண்ட<br/>நாகலோகம் பொருந்திய கலிக்குள் விளங்கா நின்ற</p>
+            </div>
+            <div class="space-y-2.5 text-sm font-bold text-slate-900">
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>வீரசாலிய வாகன சகாப்தம் வருஷம் :</span><span class="font-extrabold text-[#162d59]">${sakaYear}</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>கலியுகாதி வருஷம் :</span><span class="font-extrabold text-[#162d59]">${kaliYear}</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஆங்கில வருஷம் &amp; தேதி :</span><span class="font-extrabold text-[#7c1d1d]">${dobStr} (${tobStr})</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தமிழ் வருஷம் / மாதம் / தேதி :</span><span class="font-extrabold text-[#162d59]">${tamilYr} வருஷம், ${tamilMo} மாதம் ${tamilDt}-ந் தேதி</span></div>
+              <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>பஞ்சாங்க முறை :</span><span class="font-extrabold">${modeTa}</span></div>
+              <div class="pt-1 font-extrabold">சாருதத்தின்படி செல்லா நின்ற</div>
+            </div>
+            <div class="text-center mt-8"><span class="px-5 py-1 rounded-full border-2 border-[#162d59] bg-amber-50 font-extrabold text-sm text-[#162d59]">சுபமஸ்து.</span></div>
           </div>
-          <div class="text-sm font-bold leading-relaxed text-slate-900 my-3 space-y-1.5">
-            <p>ஜெனனீ ஜென்ம சௌக்கியானாம் வர்தனி குல ஸம்பதாம்<br/>பதவீம் பூர்வ புண்ணியானாம் லிக்கியதே ஜென்மபத்திரிகா</p>
-            <p class="pt-1">சுபஸ்ரீ நிகழும் விஜாற்புத மார்த்தாண்ட<br/>நாகலோகம் பொருந்திய கலிக்குள் விளங்கா நின்ற</p>
-          </div>
-          <div class="space-y-2.5 text-sm font-bold text-slate-900">
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>வீரசாலிய வாகன சகாப்தம் வருஷம் :</span><span class="font-extrabold text-[#162d59]">${safe(pe.sakaYear, "—")}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>கலியுகாதி வருஷம் :</span><span class="font-extrabold text-[#162d59]">${safe(pe.kaliYear, "—")}</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>ஆங்கில வருஷம் &amp; தேதி :</span><span class="font-extrabold text-[#7c1d1d]">${dobStr} (${tobStr})</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>தமிழ் வருஷம் / மாதம் / தேதி :</span><span class="font-extrabold text-[#162d59]">${tamilYr} வருஷம், ${tamilMo} மாதம் ${tamilDt}-ந் தேதி</span></div>
-            <div class="flex gap-2 border-b border-dotted border-slate-500 pb-1"><span>பஞ்சாங்க முறை :</span><span class="font-extrabold">${modeTa}</span></div>
-            <div class="pt-1 font-extrabold">சாருதத்தின்படி செல்லா நின்ற</div>
-          </div>
-          <div class="text-center my-auto"><span class="px-5 py-1 rounded-full border-2 border-[#162d59] bg-amber-50 font-extrabold text-sm text-[#162d59]">சுபமஸ்து.</span></div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 5: Navagraha Sahayam (Birth Panchangam)
       {
         num: 5, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59]">நவக்கிரஹ சகாயம்</div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59]">நவக்கிரஹ சகாயம்</div>
+            </div>
+            <div class="space-y-1.5 text-xs font-bold text-slate-900 leading-relaxed">
+              <div class="border-b border-dotted border-slate-400 pb-0.5">நிகழும் <b>${tamilYr}</b> வருஷம் <b>${tamilMo}</b> மாதம் <b>${tamilDt}</b>-ம் தேதி</div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${weekdayTa}</b> அன்று <b>${ayanamTa}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${pakshaTa}</b> பக்ஷம் <b>${tithiTa}</b> திதி (நாழிகை.வினாடி: <b>${tithiEnd}</b>)</div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">ஜெனன நாள் அன்று <b>${nakTa}</b> நட்சத்திரம் (${nakPada}-ம் பாதம்) நா.வி: <b>${nakEnd}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">நாமயோகம்: <b>${yogaTa}</b> &bull; கர்ணம்: <b>${karanaTa}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">தியாஜ்ஜியம் நா.வி: <b>${thyajyam}</b> &bull; அகஸ் நா.வி: <b>${agazh}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${amirthathi}</b> கூடிய சுபயோக சுபதினத்தில்</div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">சூரிய உதயம்: <b>${sunriseStr}</b> &bull; பிறந்த நேரம்: <b>${tobStr}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">உதயாதி நாழிகை: <b>${birthNaz}</b> &bull; லக்னம்: <b>${lagnamTa}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">பிறந்த ஊர்: <b>${jathagarPlace}</b></div>
+              <div class="border-b border-dotted border-slate-400 pb-0.5">உயர்திரு <b>${safe(meta.father)}</b> &amp; <b>${safe(meta.mother)}</b> அவர்களுக்கு <b>${safe(meta.name)}</b> சுப ஜெனனம்</div>
+            </div>
+            <div class="text-center mt-6"><span class="px-5 py-1 rounded-full border-2 border-[#162d59] bg-amber-50 font-extrabold text-xs text-[#162d59]">சுபம்.</span></div>
           </div>
-          <div class="space-y-1.5 text-xs font-bold text-slate-900 leading-relaxed">
-            <div class="border-b border-dotted border-slate-400 pb-0.5">நிகழும் <b>${tamilYr}</b> வருஷம் <b>${tamilMo}</b> மாதம் <b>${tamilDt}</b>-ம் தேதி</div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${weekdayTa}</b> கிழமை அன்று <b>${safe(pe.ayanamTa, "உத்தராயணம் / தக்ஷிணாயணம்")}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${pakshaTa}</b> பக்ஷம் <b>${tithiTa}</b> திதி (நாழிகை.வினாடி: <b>${tithiEnd}</b>)</div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">ஜெனன நாள் அன்று <b>${nakTa}</b> நட்சத்திரம் (${nakPada}-ம் பாதம்) நா.வி: <b>${nakEnd}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">நாமயோகம்: <b>${yogaTa}</b> &bull; கர்ணம்: <b>${karanaTa}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">தியாஜ்ஜியம் நா.வி: <b>${thyajyam}</b> &bull; அகஸ் நா.வி: <b>${agazh}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5"><b>${amirthathi}</b> கூடிய சுபயோக சுபதினத்தில்</div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">சூரிய உதயம்: <b>${sunriseStr}</b> &bull; பிறந்த நேரம்: <b>${tobStr}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">உதயாதி நாழிகை: <b>${birthNaz}</b> &bull; லக்னம்: <b>${lagnamTa}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">ஊர்: <b>${placeClean}</b></div>
-            <div class="border-b border-dotted border-slate-400 pb-0.5">உயர்திரு <b>${safe(meta.father)}</b> &amp; <b>${safe(meta.mother)}</b> அவர்களுக்கு <b>${safe(meta.name)}</b> சுப ஜெனனம்</div>
-          </div>
-          <div class="text-center my-auto pt-2"><span class="px-5 py-1 rounded-full border-2 border-[#162d59] bg-amber-50 font-extrabold text-xs text-[#162d59]">சுபம்.</span></div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 6: Rasi Chart
       {
         num: 6, isData: true, isRed: true,
-        html: `
-          <div class="text-center space-y-0.5">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் ஸ்ரீ நவக்கிரஹ சகாயம்</div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் ஸ்ரீ நவக்கிரஹ சகாயம்</div>
+            </div>
+            <div class="space-y-1.5 text-xs font-bold text-slate-900 my-2">
+              <div class="border-b border-dotted border-slate-500 pb-0.5">ஜாதகர் பெயர் : <b class="text-[#7c1d1d]">${safe(meta.name)}</b> ஜெனன ஜாதகம்</div>
+              <div class="border-b border-dotted border-slate-500 pb-0.5">ஜெனன நட்சத்திரம் : <b>${nakTa} (${nakPada}-ம் பாதம்)</b> &bull; இராசி : <b>${rasiTa}</b></div>
+            </div>
+            <div class="text-center text-lg font-extrabold text-[#162d59] my-1">இராசி</div>
+            <div>${rasiHtml}</div>
           </div>
-          <div class="space-y-1.5 text-xs font-bold text-slate-900 my-2">
-            <div class="border-b border-dotted border-slate-500 pb-0.5">பெயர் : <b class="text-[#7c1d1d]">${safe(meta.name)}</b> ஜெனன ஜாதகம்</div>
-            <div class="border-b border-dotted border-slate-500 pb-0.5">ஜெனன நட்சத்திரம் : <b>${nakTa} (${nakPada}-ம் பாதம்)</b> &bull; இராசி : <b>${rasiTa}</b></div>
-          </div>
-          <div class="text-center text-lg font-extrabold text-[#162d59] my-1">இராசி</div>
-          <div class="my-auto">${rasiHtml}</div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 7: Navamsam Chart
       {
         num: 7, isData: true, isRed: true,
-        html: `
-          <div class="text-center space-y-0.5">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் ஸ்ரீ நவக்கிரஹ சகாயம்</div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xs font-extrabold text-[#7c1d1d]">ஓம் ஸ்ரீ நவக்கிரஹ சகாயம்</div>
+            </div>
+            <div class="space-y-1.5 text-xs font-bold text-slate-900 my-2">
+              <div class="border-b border-dotted border-slate-500 pb-0.5">பிறந்த ஆங்கில தேதி : <b>${dobStr} (${tobStr})</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-0.5">ஜெனன கால <b>${birthLord}</b> திசை நிலுவை: <b>${balY}</b> வருஷம் <b>${balM}</b> மாதம் <b>${balD}</b> நாள்</div>
+            </div>
+            <div class="text-center text-lg font-extrabold text-[#162d59] my-1">அம்சம்</div>
+            <div>${navamsaHtml}</div>
           </div>
-          <div class="space-y-1.5 text-xs font-bold text-slate-900 my-2">
-            <div class="border-b border-dotted border-slate-500 pb-0.5">பிறந்த ஆங்கில தேதி : <b>${dobStr} (${tobStr})</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-0.5">ஜெனன கால <b>${birthLord}</b> திசை நிலுவை: <b>${balY}</b> வருஷம் <b>${balM}</b> மாதம் <b>${balD}</b> நாள்</div>
-          </div>
-          <div class="text-center text-lg font-extrabold text-[#162d59] my-1">அம்சம்</div>
-          <div class="my-auto">${navamsaHtml}</div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 8: Janana Kala Pada Saram
       {
         num: 8, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-lg font-extrabold text-[#162d59]">ஜனன கால பாத சாரம்</div>
-          </div>
-          <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
-            <thead>
-              <tr class="bg-amber-100 text-[#162d59]">
-                <th class="border border-slate-900 py-1.5 px-1">எண்</th>
-                <th class="border border-slate-900 py-1.5 px-2">நட்சத்திரம்</th>
-                <th class="border border-slate-900 py-1.5 px-1">பாதம்</th>
-                <th class="border border-slate-900 py-1.5 px-2">காரகர்</th>
-                <th class="border border-slate-900 py-1.5 px-2">க்ரகம்</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${karakaRows.map(r => `
-                <tr>
-                  <td class="border border-slate-900 py-1.5 px-1 text-center">${r.no}</td>
-                  <td class="border border-slate-900 py-1.5 px-2 text-center">${r.obj && r.obj.nakshatra ? safe(r.obj.nakshatra.ta) : "—"}</td>
-                  <td class="border border-slate-900 py-1.5 px-2 text-center">${r.obj && r.obj.pada ? (r.obj.pada + "-ல்") : "—"}</td>
-                  <td class="border border-slate-900 py-1.5 px-2 text-center">${r.karaka}</td>
-                  <td class="border border-slate-900 py-1.5 px-2 text-center font-extrabold text-[#7c1d1d]">${r.graha}</td>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-lg font-extrabold text-[#162d59]">ஜனன கால பாத சாரம்</div>
+            </div>
+            <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
+              <thead>
+                <tr class="bg-amber-100 text-[#162d59]">
+                  <th class="border border-slate-900 py-1.5 px-1">எண்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">நட்சத்திரம்</th>
+                  <th class="border border-slate-900 py-1.5 px-1">பாதம்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">காரகர்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">க்ரகம்</th>
                 </tr>
-              `).join("")}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                ${karakaRows.map(r => `
+                  <tr>
+                    <td class="border border-slate-900 py-1.5 px-1 text-center">${r.no}</td>
+                    <td class="border border-slate-900 py-1.5 px-2 text-center">${r.obj && r.obj.nakshatra ? safe(r.obj.nakshatra.ta) : "—"}</td>
+                    <td class="border border-slate-900 py-1.5 px-2 text-center">${r.obj && r.obj.pada ? (r.obj.pada + "-ல்") : "—"}</td>
+                    <td class="border border-slate-900 py-1.5 px-2 text-center">${r.karaka}</td>
+                    <td class="border border-slate-900 py-1.5 px-2 text-center font-extrabold text-[#7c1d1d]">${r.graha}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 9: Rasi / Amsam / Graha Nilai Table
       {
         num: 9, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-lg font-extrabold text-[#162d59]">கிரஹ நிலை அட்டவணை</div>
-          </div>
-          <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
-            <thead>
-              <tr class="bg-amber-100 text-[#162d59]">
-                <th class="border border-slate-900 py-1.5 px-2">க்ரகம்</th>
-                <th class="border border-slate-900 py-1.5 px-2">இராசி</th>
-                <th class="border border-slate-900 py-1.5 px-2">அம்ஸம்</th>
-                <th class="border border-slate-900 py-1.5 px-2">பாகை / நிலை</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${karakaRows.slice(0, 10).map(r => `
-                <tr>
-                  <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${r.graha}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.rasi ? safe(r.obj.rasi.ta) : "—"}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.navamsaRasi ? safe(r.obj.navamsaRasi.ta) : "—"}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && (r.obj.degInRasi || r.obj.degStr) ? safe(r.obj.degInRasi || r.obj.degStr) : "—"}</td>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-lg font-extrabold text-[#162d59]">கிரஹ நிலை அட்டவணை</div>
+            </div>
+            <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
+              <thead>
+                <tr class="bg-amber-100 text-[#162d59]">
+                  <th class="border border-slate-900 py-1.5 px-2">க்ரகம்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">இராசி</th>
+                  <th class="border border-slate-900 py-1.5 px-2">அம்ஸம்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">பாகை / நிலை</th>
                 </tr>
-              `).join("")}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                ${karakaRows.slice(0, 10).map(r => `
+                  <tr>
+                    <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${r.graha}</td>
+                    <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.rasi ? safe(r.obj.rasi.ta) : "—"}</td>
+                    <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && r.obj.navamsaRasi ? safe(r.obj.navamsaRasi.ta) : "—"}</td>
+                    <td class="border border-slate-900 py-2 px-2 text-center">${r.obj && (r.obj.degInRasi || r.obj.degStr) ? safe(r.obj.degInRasi || r.obj.degStr) : "—"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
       // PAGE 10: Udumaha Dasai
       {
         num: 10, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-3">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">உடுமகா திசை</div>
-          </div>
-          <div class="space-y-2.5 text-sm font-bold text-slate-900">
-            <div class="border-b border-dotted border-slate-500 pb-1">ஜென்ம நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">ஆதியந்தம் பரம நா.வி : <b>${safe(dasa.totalParamNazDot, "60.00")}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">சென்றது (கழிந்தது) நா.வி : <b>${safe(dasa.elapsedNazDot, "—")}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">நின்றது (இருப்பு) நா.வி : <b>${safe(dasa.remNazDot, "—")}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">இதற்குண்டான <b>${birthLord}</b> பகவான் திசை வருஷம் : <b>${fullYears}</b></div>
-            <div class="pt-3 text-center text-base font-extrabold text-[#7c1d1d]">செல்நீக்கி இருப்பு</div>
-            <div class="p-3 rounded-xl border-2 border-[#162d59] bg-amber-50 text-center text-base font-extrabold text-[#162d59]">
-              ${birthLord} மகா திசை இருப்பு: ${balY} வருஷம் ${balM} மாதம் ${balD} நாள்
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-3">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">உடுமகா திசை</div>
+            </div>
+            <div class="space-y-2.5 text-sm font-bold text-slate-900">
+              <div class="border-b border-dotted border-slate-500 pb-1">ஜென்ம நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">ஆதியந்தம் பரம நா.வி : <b>${aathiNaz}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">சென்றது (கழிந்தது) நா.வி : <b>${selNaz}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">நின்றது (இருப்பு) நா.வி : <b>${iruppuNaz}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">இதற்குண்டான <b>${birthLord}</b> பகவான் திசை வருஷம் : <b>${fullYears}</b></div>
+              <div class="pt-3 text-center text-base font-extrabold text-[#7c1d1d]">செல்நீக்கி இருப்பு</div>
+              <div class="p-3 rounded-xl border-2 border-[#162d59] bg-amber-50 text-center text-base font-extrabold text-[#162d59]">
+                ${birthLord} மகா திசை இருப்பு: ${balY} வருஷம் ${balM} மாதம் ${balD} நாள்
+              </div>
             </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 11: Kurippu
       {
         num: 11, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">குறிப்பு</div>
-          </div>
-          <div class="space-y-1.5 text-xs font-bold text-slate-900">
-            <div class="border-b border-dotted border-slate-500 pb-1">நிகழும் <b>${tamilYr}</b> வருஷம் <b>${tamilMo}</b> மாதம் <b>${tamilDt}</b>-ம் தேதி <b>${weekdayTa}</b> கிழமை</div>
-            <div class="border-b border-dotted border-slate-500 pb-1">சூரிய உதயம்: <b>${sunriseStr}</b> &bull; லக்ன இருப்பு: <b>${lagnaRem}</b> &bull; அகஸ்: <b>${agazh}</b></div>
-            <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
-              <div class="border-b border-dotted border-slate-500 pb-1">லக்னம் : <b>${lagnamTa}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">இராசி : <b>${rasiTa}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">நட்சத்திரம் : <b>${nakTa}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">கணம் : <b>${ganam}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">மிருகம் : <b>${mirugam}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">பக்ஷி : <b>${pakshi}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">மரம் : <b>${maram}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">ரஜ்ஜு : <b>${rajju}</b></div>
-              <div class="border-b border-dotted border-slate-500 pb-1">நாடி : <b>${nadi}</b></div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">குறிப்பு</div>
             </div>
+            <div class="space-y-1.5 text-xs font-bold text-slate-900">
+              <div class="border-b border-dotted border-slate-500 pb-1">நிகழும் <b>${tamilYr}</b> வருஷம் <b>${tamilMo}</b> மாதம் <b>${tamilDt}</b>-ம் தேதி <b>${weekdayTa}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">சூரிய உதயம்: <b>${sunriseStr}</b> &bull; லக்ன இருப்பு: <b>${lagnaRem}</b> &bull; அகஸ்: <b>${agazh}</b></div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+                <div class="border-b border-dotted border-slate-500 pb-1">லக்னம் : <b>${lagnamTa}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">இராசி : <b>${rasiTa}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">நட்சத்திரம் : <b>${nakTa}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">கணம் : <b>${ganam}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">மிருகம் : <b>${mirugam}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">பக்ஷி : <b>${pakshi}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">மரம் : <b>${maram}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">ரஜ்ஜு : <b>${rajju}</b></div>
+                <div class="border-b border-dotted border-slate-500 pb-1">நாடி : <b>${nadi}</b></div>
+              </div>
+            </div>
+            <div class="text-right font-extrabold text-xs text-[#162d59] pt-8">ஜோதிடர் : ${astroName}</div>
           </div>
-          <div class="mt-auto text-right font-extrabold text-xs text-[#162d59] pt-4">ஜோதிடர் : ${astroName}</div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
-      // PAGE 12: Lagna Palan
+      // PAGE 12: Lagna Palan (Auto-populated from LAGNA_PALAN_DB)
       {
         num: 12, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">லக்கண பலன்</div>
-          </div>
-          <div class="text-sm font-bold border-b border-dotted border-slate-500 pb-1 mb-3">ஜாதகர் ஜென்ம லக்கணம் : <b class="text-[#7c1d1d]">${lagnamTa}</b></div>
-          <div class="space-y-4 flex-1">
-            ${Array.from({length: 13}).map(() => `<div class="border-b border-dashed border-slate-300 h-6"></div>`).join("")}
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">லக்கண பலன்</div>
+            </div>
+            <div class="text-sm font-bold border-b border-dotted border-slate-500 pb-1 mb-3">ஜாதகர் ஜென்ம லக்கணம் : <b class="text-[#7c1d1d]">${lagnamTa}</b> (அதிபதி: <b>${safe(lagnaPalan.lordTa)}</b>)</div>
+            <div class="space-y-2.5 text-xs font-semibold leading-relaxed text-slate-900 bg-amber-50/70 p-3 rounded-xl border border-amber-300">
+              <div><b class="text-[#7c1d1d]">குணநலன்:</b> ${safe(lagnaPalan.nature, "—")}</div>
+              <div><b class="text-[#162d59]">தொழில் &amp; உத்தியோகம்:</b> ${safe(lagnaPalan.career, "—")}</div>
+              <div><b class="text-[#7c1d1d]">செல்வம் &amp; பொருளாதாரம்:</b> ${safe(lagnaPalan.wealth, "—")}</div>
+              <div><b class="text-[#162d59]">குடும்பம் &amp; இல்லறம்:</b> ${safe(lagnaPalan.family, "—")}</div>
+            </div>
+            <div class="space-y-3 mt-4">
+              <div class="text-[11px] font-extrabold text-slate-600">ஜோதிடர் சிறப்பு குறிப்பு:</div>
+              ${Array.from({length: 5}).map(() => `<div class="border-b border-dashed border-slate-300 h-5"></div>`).join("")}
+            </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
-      // PAGE 13: Nakshatra Palan
+      // PAGE 13: Nakshatra & Rasi Palan
       {
         num: 13, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">நக்ஷத்திர பலன்</div>
-          </div>
-          <div class="text-sm font-bold border-b border-dotted border-slate-500 pb-1 mb-3">ஜென்ம நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b></div>
-          <div class="space-y-4 flex-1">
-            ${Array.from({length: 13}).map(() => `<div class="border-b border-dashed border-slate-300 h-6"></div>`).join("")}
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59] border-b-2 border-amber-500 inline-block pb-1">நக்ஷத்திர பலன்</div>
+            </div>
+            <div class="text-sm font-bold border-b border-dotted border-slate-500 pb-1 mb-3">ஜென்ம நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b> &bull; இராசி : <b class="text-[#162d59]">${rasiTa}</b></div>
+            <div class="space-y-2 text-xs font-semibold leading-relaxed text-slate-900 bg-amber-50/70 p-3 rounded-xl border border-amber-300">
+              <div><b class="text-[#7c1d1d]">நட்சத்திர குணங்கள்:</b> கணம்: <b>${ganam}</b> &bull; மிருகம்: <b>${mirugam}</b> &bull; பக்ஷி: <b>${pakshi}</b> &bull; மரம்: <b>${maram}</b> &bull; ரஜ்ஜு: <b>${rajju}</b> &bull; நாடி: <b>${nadi}</b>.</div>
+              ${rasiPalan.nature ? `<div><b class="text-[#162d59]">இராசி பொதுப் பலன்:</b> ${rasiPalan.nature}</div>` : ""}
+              ${rasiPalan.career ? `<div><b class="text-[#7c1d1d]">தொழில் &amp; முன்னேற்றம்:</b> ${rasiPalan.career}</div>` : ""}
+              ${rasiPalan.remedy ? `<div><b class="text-[#162d59]">வழிபாடு &amp; பரிகாரம்:</b> ${rasiPalan.remedy}</div>` : ""}
+            </div>
+            <div class="space-y-3 mt-4">
+              <div class="text-[11px] font-extrabold text-slate-600">நட்சத்திர சிறப்பு குறிப்பு:</div>
+              ${Array.from({length: 5}).map(() => `<div class="border-b border-dashed border-slate-300 h-5"></div>`).join("")}
+            </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
       // PAGE 14: Janma Kalam Mudhal Dasabhukthigal
       {
         num: 14, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-lg font-extrabold text-[#162d59]">ஜென்ம காலம் முதல் திசாபுத்திகள் விபரம்</div>
-          </div>
-          <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
-            <thead>
-              <tr class="bg-amber-100 text-[#162d59]">
-                <th class="border border-slate-900 py-1.5 px-1 w-10">எண்</th>
-                <th class="border border-slate-900 py-1.5 px-2">திசைகள்</th>
-                <th class="border border-slate-900 py-1.5 px-2">தொடக்கம் — முடிவு</th>
-                <th class="border border-slate-900 py-1.5 px-1">ஆண்டு</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${(dasaList.length ? dasaList : Array.from({length:9}).map(() => ({}))).map((m, idx) => `
-                <tr>
-                  <td class="border border-slate-900 py-2 px-1 text-center">${idx + 1}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${safe(m.lord && m.lord.ta ? m.lord.ta : m.lordTa)}</td>
-                  <td class="border border-slate-900 py-2 px-2 text-center">${safe(m.startStr)} — ${safe(m.endStr)}</td>
-                  <td class="border border-slate-900 py-2 px-1 text-center">${safe(m.lord && m.lord.years ? m.lord.years : m.years)}</td>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-lg font-extrabold text-[#162d59]">ஜென்ம காலம் முதல் திசாபுத்திகள் விபரம்</div>
+            </div>
+            <table class="w-full border-collapse border-2 border-slate-900 text-xs font-bold">
+              <thead>
+                <tr class="bg-amber-100 text-[#162d59]">
+                  <th class="border border-slate-900 py-1.5 px-1 w-10">எண்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">திசைகள்</th>
+                  <th class="border border-slate-900 py-1.5 px-2">தொடக்கம் — முடிவு</th>
+                  <th class="border border-slate-900 py-1.5 px-1">ஆண்டு</th>
                 </tr>
-              `).join("")}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                ${(dasaList.length ? dasaList : Array.from({length:9}).map(() => ({}))).map((m, idx) => `
+                  <tr>
+                    <td class="border border-slate-900 py-2 px-1 text-center">${idx + 1}</td>
+                    <td class="border border-slate-900 py-2 px-2 text-center font-extrabold text-[#7c1d1d]">${safe(m.lord && m.lord.ta ? m.lord.ta : m.lordTa)}</td>
+                    <td class="border border-slate-900 py-2 px-2 text-center">${safe(m.startStr)} — ${safe(m.endStr)}</td>
+                    <td class="border border-slate-900 py-2 px-1 text-center">${safe(m.lord && m.lord.years ? m.lord.years : m.years)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
           ${ribbon}
-        `,
+        `),
         subam: true
       },
       // PAGE 15: Archanai & Vastu
       {
         num: 15, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-3">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59]">ஜாதகர் அர்ச்சனை செய்ய</div>
-            <div class="text-xs font-extrabold text-[#7c1d1d]">பேப்பரில் பலன் பார்க்க</div>
-          </div>
-          <div class="space-y-2 text-sm font-bold text-slate-900">
-            <div class="border-b border-dotted border-slate-500 pb-1">ராசி : <b class="text-[#7c1d1d]">${rasiTa}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">லக்கனம் : <b class="text-[#7c1d1d]">${lagnamTa}</b></div>
-          </div>
-          <div class="my-4 p-3 rounded-xl bg-amber-50 border border-amber-400 text-xs font-semibold leading-relaxed text-justify text-slate-900">
-            ஜெனனமான சாதகர்க்கு <span class="inline-block min-w-[70px] border-b border-dotted border-slate-700 text-center font-extrabold">${safe(attrs.vastuFacing, "கிழக்கு / வடக்கு")}</span> முகமாக வாசல் அமைத்து வீடு கட்டி வாழ்தல் விசேஷ பலனைத் தரும் என்பதாம். அக்கினி மூலையில் சமையல் அறையும், கன்னி மூலையில் தெய்வபீடமும், வாயு மூலையில் குளியல் அறையும், அதை அடுத்து அயனம், சயனம் அறையும் ஈசான்ய மூலையில் வரவேற்பு அறையும் அமைத்து வீடு கட்டி வாழ்தல் அஷ்டலட்சுமியும் வீடு வந்து வாசம் செய்வாள் என்பது ஐதீகம்.
-          </div>
-          <div class="space-y-2 text-sm font-bold text-slate-900">
-            <div class="border-b border-dotted border-slate-500 pb-1">பிறந்த தேதி : <b>${dobStr}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட நாள் : <b>${luckyDay}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட நிறம் : <b>${luckyColor}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட கல் : <b>${luckyStone}</b></div>
-            <div class="border-b border-dotted border-slate-500 pb-1">வணங்க வேண்டிய தெய்வம் : <b>${deityWorship}</b></div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-3">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59]">ஜாதகர் அர்ச்சனை செய்ய</div>
+              <div class="text-xs font-extrabold text-[#7c1d1d]">பேப்பரில் பலன் பார்க்க</div>
+            </div>
+            <div class="space-y-2 text-sm font-bold text-slate-900">
+              <div class="border-b border-dotted border-slate-500 pb-1">ராசி : <b class="text-[#7c1d1d]">${rasiTa}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">நட்சத்திரம் : <b class="text-[#7c1d1d]">${nakTa} (${nakPada}-ம் பாதம்)</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">லக்கனம் : <b class="text-[#7c1d1d]">${lagnamTa}</b></div>
+            </div>
+            <div class="my-4 p-3 rounded-xl bg-amber-50 border border-amber-400 text-xs font-semibold leading-relaxed text-justify text-slate-900">
+              ஜெனனமான சாதகர்க்கு <span class="inline-block min-w-[70px] border-b border-dotted border-slate-700 text-center font-extrabold">${safe(attrs.vastuFacing, "கிழக்கு / வடக்கு")}</span> முகமாக வாசல் அமைத்து வீடு கட்டி வாழ்தல் விசேஷ பலனைத் தரும் என்பதாம். அக்கினி மூலையில் சமையல் அறையும், கன்னி மூலையில் தெய்வபீடமும், வாயு மூலையில் குளியல் அறையும், அதை அடுத்து அயனம், சயனம் அறையும் ஈசான்ய மூலையில் வரவேற்பு அறையும் அமைத்து வீடு கட்டி வாழ்தல் அஷ்டலட்சுமியும் வீடு வந்து வாசம் செய்வாள் என்பது ஐதீகம்.
+            </div>
+            <div class="space-y-2 text-sm font-bold text-slate-900">
+              <div class="border-b border-dotted border-slate-500 pb-1">பிறந்த தேதி : <b>${dobStr}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட நாள் : <b>${luckyDay}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட நிறம் : <b>${luckyColor}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">அதிர்ஷ்ட கல் : <b>${luckyStone}</b></div>
+              <div class="border-b border-dotted border-slate-500 pb-1">வணங்க வேண்டிய தெய்வம் : <b>${deityWorship}</b></div>
+            </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       },
       // PAGE 16: Pin Kurippu
       {
         num: 16, isData: true, isRed: false,
-        html: `
-          <div class="text-center space-y-0.5 mb-2">
-            <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
-            <div class="text-xl font-extrabold text-[#162d59] text-left">பின் குறிப்பு :</div>
-          </div>
-          <div class="space-y-4 flex-1 mt-2">
-            ${Array.from({length: 12}).map(() => `<div class="border-b border-dashed border-slate-300 h-6"></div>`).join("")}
-          </div>
-          <div class="p-3 rounded-xl border-2 border-[#7c1d1d] bg-amber-50 text-center">
-            <div class="text-sm font-extrabold text-[#7c1d1d]">முருகேசன் ஜோதிடம் — ${astroName}</div>
-            <div class="text-xs font-bold text-[#162d59]">சங்கராபுரம், கள்ளக்குறிச்சி &bull; ☎ ${astroPhone}</div>
+        html: wrapPage(`
+          <div>
+            <div class="text-center space-y-0.5 mb-2">
+              <div class="text-base font-extrabold text-[#7c1d1d]">௨</div>
+              <div class="text-xl font-extrabold text-[#162d59] text-left">பின் குறிப்பு :</div>
+            </div>
+            <div class="space-y-4 mt-2">
+              ${Array.from({length: 11}).map(() => `<div class="border-b border-dashed border-slate-300 h-6"></div>`).join("")}
+            </div>
+            <div class="mt-4 p-3 rounded-xl border-2 border-[#7c1d1d] bg-amber-50 text-center">
+              <div class="text-sm font-extrabold text-[#7c1d1d]">${ribbonLabel}</div>
+              <div class="text-xs font-bold text-[#162d59]">${astroPlace} &bull; ☎ ${astroPhone}</div>
+            </div>
           </div>
           ${ribbon}
-        `,
+        `),
         subam: false
       }
     ];
