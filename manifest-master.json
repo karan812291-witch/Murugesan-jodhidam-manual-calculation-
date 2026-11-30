@@ -154,7 +154,7 @@
       "description": "முருகேசன் ஜோதிடம் முதன்மை ஆப்",
       "tag": "mj-widget",
       "ms_ac_template": "./master.html",
-      "data": "./manifest.json",
+      "data": "./manifest-master.json",
       "type": "application/json",
       "screenshots": [
         {
