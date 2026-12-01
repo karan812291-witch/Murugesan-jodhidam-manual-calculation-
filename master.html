@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.94: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.96: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -753,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.94</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.96</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -20095,6 +20095,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + (u.blocked ? ' <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
             + '      </div>'
             + '      <div class="text-[10px] font-bold text-slate-500 truncate">' + (u.dob ? ('🎂 ' + esc(u.dob) + ' • ') : '') + 'உள்நுழைவு: ' + esc(dt) + '</div>'
+            + '      <div class="flex flex-wrap gap-1 pt-1">'
+            + (u.permissions && u.permissions.jathagam ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-black">🪐 ஜாதகம் OPEN</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">🪐 🔒</span>')
+            + (u.permissions && u.permissions.porutham ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-black">💍 பொருத்தம் OPEN</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">💍 🔒</span>')
+            + (u.permissions && u.permissions.vasthu ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-black">🏠 வாஸ்து OPEN</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-bold">🏠 🔒</span>')
+            + '      </div>'
             + '    </div>'
             + '  </div>'
             + '  <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-black shrink-0">👤 Profile →</span>'
@@ -20129,6 +20134,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           .where("isFriendUserProfile", "==", true)
           .onSnapshot(applySnap, function () {});
       }
+
+      window.mjPatchMasterUserCacheItem = function (phone, patchObj) {
+        const idx = _usersList.findIndex(function (x) { return String(x.phone) === String(phone); });
+        if (idx !== -1) {
+          const cur = _usersList[idx] || {};
+          const mergedKyc = patchObj && patchObj.kyc ? Object.assign({}, cur.kyc || {}, patchObj.kyc) : cur.kyc;
+          _usersList[idx] = Object.assign({}, cur, patchObj || {}, { kyc: mergedKyc });
+        }
+        window._mjMasterFriendUsersCache = _usersList;
+        renderUsersList();
+      };
 
       window.mjRefreshMasterFriendUsers = async function () {
         if (typeof mjDb === "undefined" || !mjDb) {
@@ -23019,7 +23035,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.94 owner settings if present
+      // Migrate legacy v26.96 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23687,9 +23703,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     window._mjRenderMasterUserDetailBody(u);
   };
 
+  function _syncRejectReasonInput() {
+    const d = window._mjMasterDetailDraft;
+    if (!d) return;
+    const rInp = document.getElementById("inpMjMasterKycRejectReason");
+    if (rInp) d.rejectReason = String(rInp.value || "").trim();
+  }
+
   window.mjDraftToggleDetailSvc = function (svcKey) {
     const d = window._mjMasterDetailDraft;
     if (!d) return;
+    _syncRejectReasonInput();
     d.permissions[svcKey] = !d.permissions[svcKey];
     d.dirty = true;
     const arr = window._mjMasterFriendUsersCache || [];
@@ -23700,6 +23724,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   window.mjDraftSetDetailNotebook = function (nbKey) {
     const d = window._mjMasterDetailDraft;
     if (!d) return;
+    _syncRejectReasonInput();
     d.notebookAccess = nbKey || "both";
     d.dirty = true;
     const arr = window._mjMasterFriendUsersCache || [];
@@ -23710,6 +23735,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   window.mjDraftSetDetailVerified = function (nextVer) {
     const d = window._mjMasterDetailDraft;
     if (!d) return;
+    _syncRejectReasonInput();
     d.verified = !!nextVer;
     d.dirty = true;
     const arr = window._mjMasterFriendUsersCache || [];
@@ -23762,17 +23788,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       };
       await mjDb.collection("panchangam_years").doc("friend_user_" + d.phone).set(payload, { merge: true });
       d.dirty = false;
-      if (Array.isArray(window._mjMasterFriendUsersCache)) {
-        const _idx = window._mjMasterFriendUsersCache.findIndex(function(x){ return String(x.phone) === String(d.phone); });
-        if (_idx !== -1) {
-          window._mjMasterFriendUsersCache[_idx] = Object.assign({}, window._mjMasterFriendUsersCache[_idx], {
-            verified: payload.verified, permissions: payload.permissions, notebookAccess: payload.notebookAccess,
-            kyc: Object.assign({}, window._mjMasterFriendUsersCache[_idx].kyc || {}, payload.kyc)
-          });
-        }
+      if (typeof window.mjPatchMasterUserCacheItem === "function") {
+        window.mjPatchMasterUserCacheItem(d.phone, {
+          verified: payload.verified,
+          permissions: payload.permissions,
+          notebookAccess: payload.notebookAccess,
+          kyc: payload.kyc
+        });
       }
+      window.mjCloseMasterUserDetail(true);
       if (typeof window.mjRefreshMasterFriendUsers === "function") window.mjRefreshMasterFriendUsers();
-      window.mjCloseMasterUserDetail();
       if (typeof showToast === "function") {
         showToast("✅ " + (d.name || d.phone) + " அனைத்து அனுமதி மாற்றங்களும் சேமிக்கப்பட்டன!", "success");
       }
@@ -23800,6 +23825,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     modal.style.display = "";
 
     const k = u.kyc || {};
+    window._mjMasterZoomImgs = { id: k.idPhoto || "", selfie: k.selfiePhoto || "" };
     const ac = k.autoCheck || null;
     const avatar = u.profilePhoto || k.selfiePhoto || "";
     const dt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
@@ -23861,12 +23887,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '      </div>'
       + '      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">'
       + '        <div class="p-2 rounded-xl bg-white border border-indigo-200">'
-      + '          <div class="text-[10px] font-black text-indigo-900 mb-1">🪪 Masked ID ஆவணம்</div>'
-      + (k.idPhoto ? '<img src="' + k.idPhoto + '" class="w-full max-h-52 object-contain rounded-lg" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">படம் இல்லை</div>')
+      + '          <div class="flex items-center justify-between text-[10px] font-black text-indigo-900 mb-1"><span>🪪 Masked ID ஆவணம்</span>' + (k.idPhoto ? '<span class="text-indigo-600">🔍 Zoom</span>' : '') + '</div>'
+      + (k.idPhoto ? '<img src="' + k.idPhoto + '" onclick="window.mjZoomMasterKycImg(\'id\')" title="பெரிதாக்கிப் பார்க்க தொடவும்" class="w-full max-h-52 object-contain rounded-lg cursor-zoom-in hover:opacity-90 transition" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">படம் இல்லை</div>')
       + '        </div>'
       + '        <div class="p-2 rounded-xl bg-white border border-emerald-200">'
-      + '          <div class="text-[10px] font-black text-emerald-900 mb-1">🤳 KYC Selfie (மாற்ற முடியாதது)</div>'
-      + (k.selfiePhoto ? '<img src="' + k.selfiePhoto + '" class="w-full max-h-52 object-contain rounded-lg" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">Selfie இல்லை</div>')
+      + '          <div class="flex items-center justify-between text-[10px] font-black text-emerald-900 mb-1"><span>🤳 KYC Selfie (மாற்ற முடியாதது)</span>' + (k.selfiePhoto ? '<span class="text-emerald-600">🔍 Zoom</span>' : '') + '</div>'
+      + (k.selfiePhoto ? '<img src="' + k.selfiePhoto + '" onclick="window.mjZoomMasterKycImg(\'selfie\')" title="பெரிதாக்கிப் பார்க்க தொடவும்" class="w-full max-h-52 object-contain rounded-lg cursor-zoom-in hover:opacity-90 transition" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">Selfie இல்லை</div>')
       + '        </div>'
       + '      </div>'
       + '      <div class="space-y-1.5 pt-1">'
@@ -23892,17 +23918,64 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '    <button id="btnMjMasterDetailSaveAll" type="button" onclick="window.mjSaveMasterUserDetailChanges()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-sm shadow-lg cursor-pointer">💾 மாற்றங்களை சேமி (Save Changes)</button>'
       + '    <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200">'
       + '      <button type="button" onclick="window.mjForceLogoutFriendDevice(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-black text-xs cursor-pointer">🔌 Logout</button>'
-      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(); window.mjToggleBlockFriendPhone(\'' + _esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border font-black text-xs cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
-      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(); window.mjDeleteFriendUserRecord(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">🗑️ நீக்கு</button>'
+      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(true); window.mjToggleBlockFriendPhone(\'' + _esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border font-black text-xs cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
+      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(true); window.mjDeleteFriendUserRecord(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">🗑️ நீக்கு</button>'
       + '    </div>'
       + '  </div>'
       + '</div>';
     modal.classList.remove("hidden");
   };
 
-  window.mjCloseMasterUserDetail = function () {
+  window.mjZoomMasterKycImg = function (kind) {
+    const imgs = window._mjMasterZoomImgs || {};
+    const src = (kind === "selfie") ? imgs.selfie : imgs.id;
+    if (!src) return;
+    const title = (kind === "selfie") ? "🤳 KYC Selfie (முழு அளவு)" : "🪪 Masked ID ஆவணம் (முழு அளவு)";
+    let zm = document.getElementById("mjMasterKycZoomModal");
+    if (!zm) {
+      zm = document.createElement("div");
+      zm.id = "mjMasterKycZoomModal";
+      document.body.appendChild(zm);
+    }
+    zm.className = "fixed inset-0 z-[100160] bg-slate-950/95 backdrop-blur-xs flex flex-col items-center justify-center p-3";
+    zm.style.zIndex = "100160";
+    zm.style.display = "";
+    zm.onclick = function (ev) { if (ev.target === zm) window.mjCloseMasterKycZoom(); };
+    zm.innerHTML = ''
+      + '<div class="w-full max-w-2xl flex items-center justify-between text-white pb-2 px-1">'
+      + '  <div class="text-xs sm:text-sm font-black">' + title + '</div>'
+      + '  <button type="button" onclick="window.mjCloseMasterKycZoom()" class="px-3 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-black cursor-pointer">✕ மூடு</button>'
+      + '</div>'
+      + '<div class="w-full max-w-2xl bg-black/60 rounded-2xl border border-white/20 p-2 flex items-center justify-center overflow-auto max-h-[84vh]">'
+      + '  <img src="' + src + '" class="max-w-full max-h-[80vh] object-contain rounded-xl" />'
+      + '</div>';
+    zm.classList.remove("hidden");
+  };
+
+  window.mjCloseMasterKycZoom = function () {
+    const zm = document.getElementById("mjMasterKycZoomModal");
+    if (zm) { zm.classList.add("hidden"); zm.style.display = "none"; }
+  };
+
+  window.mjCloseMasterUserDetail = function (forceDiscard) {
+    const d = window._mjMasterDetailDraft;
+    if (!forceDiscard && d && d.dirty) {
+      const doDiscard = function () { window.mjCloseMasterUserDetail(true); };
+      if (typeof window.mjConfirmAction === "function") {
+        window.mjConfirmAction(
+          "💾 சேமிக்காத மாற்றங்கள்!",
+          "நீங்கள் செய்த மாற்றங்கள் இன்னும் சேமிக்கப்படவில்லை. மாற்றங்களை நிராகரித்து (Discard) பட்டியலுக்குச் செல்லவா?",
+          doDiscard
+        );
+        return;
+      } else if (typeof confirm === "function" && !confirm("சேமிக்காத மாற்றங்களை நிராகரித்து வெளியேறவா?")) {
+        return;
+      }
+    }
     const m = document.getElementById("mjMasterUserDetailModal");
     if (m) { m.classList.add("hidden"); m.style.display = "none"; }
+    const listM = document.getElementById("mjMasterFriendUsersModal");
+    if (listM) { listM.classList.remove("hidden"); listM.style.display = ""; }
     window._mjMasterDetailDraft = null;
   };
 })();

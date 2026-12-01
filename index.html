@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.94: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.96: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -832,7 +832,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.94</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.96</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19473,7 +19473,15 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
 
       function saveLocalUser(user) {
-        try { localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user)); } catch (e) {}
+        try {
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+        } catch (e) {
+          try {
+            const slim = Object.assign({}, user || {});
+            delete slim.profilePhoto;
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(slim));
+          } catch (e2) {}
+        }
       }
 
       function clearLocalUser() {
@@ -19564,6 +19572,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 }
               }
               const perms = d.permissions || {};
+              const nextSig = JSON.stringify({
+                v: !!d.verified,
+                j: !!perms.jathagam,
+                p: !!perms.porutham,
+                va: !!perms.vasthu,
+                nb: d.notebookAccess || "both",
+                ks: (d.kyc && d.kyc.status) ? d.kyc.status : ""
+              });
+              const prevSig = window._mjLastPermSig;
+              window._mjLastPermSig = nextSig;
+
               window._mjUserDocSnapshot = d;
               window._mjUserVerified = !!d.verified;
               window._mjUserKyc = d.kyc || null;
@@ -19577,6 +19596,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               if (typeof window.mjApplyNotebookAccessUI === "function") window.mjApplyNotebookAccessUI();
               window.mjRefreshServiceGateFees();
               if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
+              const _profM = document.getElementById("mjUserProfileModal");
+              if (_profM && !_profM.classList.contains("hidden") && _profM.style.display !== "none" && typeof window.mjOpenUserProfileModal === "function") {
+                window.mjOpenUserProfileModal();
+              }
+              if (prevSig && prevSig !== nextSig && typeof showToast === "function") {
+                showToast("🔓 நிர்வாகி உங்கள் சேவை அனுமதியை / சரிபார்ப்பைப் புதுப்பித்துள்ளார்!", "success");
+              }
               if (currentActiveService) {
                 applyCurrentServiceLockState(currentActiveService);
               }
@@ -19888,6 +19914,39 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               return;
             }
           } catch (chkErr) {}
+          const _shrinkDataUrl = function (dUrl, maxW, maxBytes) {
+            return new Promise(function (resolve) {
+              if (!dUrl || typeof dUrl !== "string" || dUrl.length <= maxBytes || typeof Image === "undefined") {
+                return resolve(dUrl || "");
+              }
+              try {
+                const img = new Image();
+                img.onload = function () {
+                  try {
+                    const scale = img.width > maxW ? (maxW / img.width) : 1;
+                    const w = Math.max(1, Math.round(img.width * scale));
+                    const h = Math.max(1, Math.round(img.height * scale));
+                    const cv = document.createElement("canvas");
+                    cv.width = w; cv.height = h;
+                    const cx = cv.getContext("2d");
+                    cx.fillStyle = "#ffffff";
+                    cx.fillRect(0, 0, w, h);
+                    cx.drawImage(img, 0, 0, w, h);
+                    let out = cv.toDataURL("image/jpeg", 0.68);
+                    if (out.length > maxBytes) out = cv.toDataURL("image/jpeg", 0.52);
+                    if (out.length > maxBytes) out = cv.toDataURL("image/jpeg", 0.38);
+                    resolve(out);
+                  } catch (ce) { resolve(dUrl); }
+                };
+                img.onerror = function () { resolve(dUrl); };
+                img.src = dUrl;
+              } catch (ie) { resolve(dUrl); }
+            });
+          };
+          if (_kycCheck.kyc) {
+            if (_kycCheck.kyc.idPhoto) _kycCheck.kyc.idPhoto = await _shrinkDataUrl(_kycCheck.kyc.idPhoto, 780, 240000);
+            if (_kycCheck.kyc.selfiePhoto) _kycCheck.kyc.selfiePhoto = await _shrinkDataUrl(_kycCheck.kyc.selfiePhoto, 420, 150000);
+          }
           const _myDevTok = (typeof window.mjGetOrCreateDeviceToken === "function") ? window.mjGetOrCreateDeviceToken() : "";
           const _myDevLbl = (typeof window.mjGetShortDeviceLabel === "function") ? window.mjGetShortDeviceLabel() : "";
           await docRef.set({
@@ -19896,7 +19955,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             displayName: name,
             dob: dobVal,
             phone: phone,
-            profilePhoto: (_kycCheck.kyc && _kycCheck.kyc.selfiePhoto) ? _kycCheck.kyc.selfiePhoto : "",
             verifyCode: verifyCode,
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
@@ -19919,7 +19977,19 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             showToast("✅ உள்நுழைவு வெற்றி! (Login Successful)", "success");
           }
         } catch (e) {
-          showErr("📶 பதிவு செய்ய முடியவில்லை! Internet ON செய்து மீண்டும் முயற்சிக்கவும்.");
+          const eCode = (e && e.code) ? String(e.code) : "";
+          const eMsg = (e && e.message) ? String(e.message) : "";
+          let errTa = "⚠️ பதிவு செய்ய முடியவில்லை: " + (eCode || eMsg || "மீண்டும் முயற்சிக்கவும்.");
+          if (typeof navigator !== "undefined" && navigator.onLine === false) {
+            errTa = "📶 இணைய இணைப்பு (Internet) இல்லை! Internet ON செய்து மீண்டும் முயற்சிக்கவும்.";
+          } else if (eCode === "unavailable") {
+            errTa = "📶 Cloud Server-உடன் இணைக்க முடியவில்லை! சற்று கழித்து மீண்டும் முயற்சிக்கவும்.";
+          } else if (eCode === "permission-denied") {
+            errTa = "🔒 Cloud அனுமதி (Firestore Rules) பிழை! நிர்வாகியைத் தொடர்பு கொள்ளவும். (" + eCode + ")";
+          } else if (eCode === "invalid-argument" || eCode === "resource-exhausted" || /size|bytes|1048576/i.test(eMsg)) {
+            errTa = "🖼️ பதிவேற்றிய படங்களின் அளவு பெரியதாக உள்ளது! சிறிய/தெளிவான படத்தைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.";
+          }
+          showErr(errTa);
           if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ உள்நுழை (Login & Save)"; }
         }
       };
@@ -22608,7 +22678,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.94 owner settings if present
+      // Migrate legacy v26.96 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
