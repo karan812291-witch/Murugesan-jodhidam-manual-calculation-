@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.83: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.85: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -753,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.83</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.85</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -22624,15 +22624,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   const PIN_HASH_KEY = "MJ_OWNER_PIN_HASH_V1";
   const IDLE_MIN_KEY = "MJ_OWNER_IDLE_MIN_V1";
   const OWNER_EMAIL_KEY = "MJ_OWNER_AUTH_EMAIL_V1";
+  const LOCKED_FLAG_KEY = "MJ_OWNER_IS_LOCKED_V1";
   let _lastActivityMs = Date.now();
-  let _idleTimer = null;
   let _isLocked = false;
 
   function _esc(s) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  // Deterministic lightweight hash (works both offline & in Node.js without async SubtleCrypto quirks)
   window.mjHashPin = function (pinStr) {
     const s = "MJ_SALT_2026_" + String(pinStr || "").trim();
     let h = 2166136261;
@@ -22660,14 +22659,23 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   };
 
   window.mjSaveOwnerSecuritySettings = function () {
+    const cfg = window.mjGetOwnerSecurityConfig();
+    const oldPinEl = document.getElementById("inpMjOwnerOldPin");
+    const oldPin = oldPinEl ? String(oldPinEl.value || "").trim() : "";
     const p1 = (document.getElementById("inpMjOwnerNewPin")?.value || "").trim();
     const idleSel = document.getElementById("selMjOwnerIdleMin");
     const emailInp = document.getElementById("inpMjOwnerAuthEmail");
     const idleMin = idleSel ? Number(idleSel.value || 10) : 10;
     const ownerEmail = emailInp ? String(emailInp.value || "").trim().toLowerCase() : "";
 
+    // If a PIN already exists, require current PIN before changing PIN, idle timeout, or Owner Email!
+    if (cfg.hasPin && !window.mjCheckOwnerPin(oldPin)) {
+      if (typeof showToast === "function") showToast("❌ தற்போதைய PIN தவறு! பழைய PIN-ஐ சரியாக உள்ளிடவும்.", "error");
+      return false;
+    }
+
     if (p1 && !/^\d{4,6}$/.test(p1)) {
-      if (typeof showToast === "function") showToast("⚠️ PIN எண் 4 முதல் 6 இலக்க எண்களாக இருக்க வேண்டும்!", "error");
+      if (typeof showToast === "function") showToast("⚠️ புதிய PIN எண் 4 முதல் 6 இலக்க எண்களாக இருக்க வேண்டும்!", "error");
       return false;
     }
     try {
@@ -22677,14 +22685,31 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     } catch (e) {}
     _lastActivityMs = Date.now();
     window.mjRefreshOwnerSecurityBadge();
+    if (oldPinEl) oldPinEl.value = "";
+    const newPinEl = document.getElementById("inpMjOwnerNewPin");
+    if (newPinEl) newPinEl.value = "";
     if (typeof showToast === "function") showToast("🛡️ Owner பாதுகாப்பு அமைப்புகள் சேமிக்கப்பட்டன!", "success");
     return true;
   };
 
   window.mjClearOwnerPin = function () {
-    try { localStorage.removeItem(PIN_HASH_KEY); } catch (e) {}
+    const cfg = window.mjGetOwnerSecurityConfig();
+    const oldPinEl = document.getElementById("inpMjOwnerOldPin");
+    const oldPin = oldPinEl ? String(oldPinEl.value || "").trim() : "";
+    if (cfg.hasPin && !window.mjCheckOwnerPin(oldPin)) {
+      if (typeof showToast === "function") showToast("❌ PIN நீக்க தற்போதைய PIN கட்டாயம் தேவை!", "error");
+      return false;
+    }
+    try {
+      localStorage.removeItem(PIN_HASH_KEY);
+      localStorage.removeItem(LOCKED_FLAG_KEY);
+    } catch (e) {}
+    _isLocked = false;
     window.mjRefreshOwnerSecurityBadge();
+    const m = document.getElementById("mjOwnerSecurityModal");
+    if (m && !m.classList.contains("hidden")) window.mjOpenOwnerSecurityModal();
     if (typeof showToast === "function") showToast("🔓 Auto-Lock PIN நீக்கப்பட்டது.", "success");
+    return true;
   };
 
   window.mjLockMasterNow = function (reasonMsg) {
@@ -22695,6 +22720,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       return;
     }
     _isLocked = true;
+    try { localStorage.setItem(LOCKED_FLAG_KEY, "1"); } catch (e) {}
     let modal = document.getElementById("mjMasterIdleLockModal");
     if (!modal) {
       modal = document.createElement("div");
@@ -22711,6 +22737,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '  <input id="inpMjMasterUnlockPin" type="password" inputmode="numeric" maxlength="6" onkeydown="if(event.key===\'Enter\') window.mjTryUnlockMasterPin()" placeholder="4–6 இலக்க Owner PIN" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 text-center text-lg font-black tracking-widest text-slate-900" />'
       + '  <div id="mjMasterUnlockPinErr" class="hidden text-xs font-black text-rose-700"></div>'
       + '  <button type="button" onclick="window.mjTryUnlockMasterPin()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow cursor-pointer">🔓 திறக்கவும் (Unlock)</button>'
+      + '  <button type="button" onclick="window.mjUnlockMasterWithGoogle()" class="w-full py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-black text-xs cursor-pointer">🔐 PIN மறந்துவிட்டதா? Google-ஆல் திற</button>'
       + '</div>';
     modal.classList.remove("hidden");
   };
@@ -22721,12 +22748,50 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const val = inp ? String(inp.value || "").trim() : "";
     if (!window.mjCheckOwnerPin(val)) {
       if (err) { err.textContent = "❌ தவறான PIN எண்! மீண்டும் முயற்சிக்கவும்."; err.classList.remove("hidden"); }
-      return;
+      return false;
     }
     _isLocked = false;
     _lastActivityMs = Date.now();
+    try { localStorage.removeItem(LOCKED_FLAG_KEY); } catch (e) {}
     const m = document.getElementById("mjMasterIdleLockModal");
     if (m) m.classList.add("hidden");
+    return true;
+  };
+
+  // Forgot PIN Recovery via Owner Google Auth (both from Lock screen & Security Modal)
+  window.mjUnlockMasterWithGoogle = async function (resetPinOnly) {
+    const err = document.getElementById("mjMasterUnlockPinErr");
+    const cfg = window.mjGetOwnerSecurityConfig();
+    if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+      if (err) { err.textContent = "⚠️ Firebase Auth கிடைக்கவில்லை."; err.classList.remove("hidden"); }
+      return false;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const res = await firebase.auth().signInWithPopup(provider);
+      const user = res && res.user;
+      const email = user && user.email ? String(user.email).trim().toLowerCase() : "";
+      if (!email || (cfg.ownerEmail && email !== cfg.ownerEmail)) {
+        if (err) { err.textContent = "❌ இது Owner Google கணக்கு (" + _esc(cfg.ownerEmail || "பதிவு செய்த Gmail") + ") அல்ல!"; err.classList.remove("hidden"); }
+        return false;
+      }
+      _isLocked = false;
+      _lastActivityMs = Date.now();
+      try {
+        localStorage.removeItem(LOCKED_FLAG_KEY);
+        localStorage.removeItem(PIN_HASH_KEY);
+      } catch (e) {}
+      const m = document.getElementById("mjMasterIdleLockModal");
+      if (m) m.classList.add("hidden");
+      window.mjRefreshOwnerSecurityBadge();
+      if (typeof showToast === "function") showToast("✅ Google சரிபார்ப்பு வெற்றி! பழைய PIN நீக்கப்பட்டது — புதிய PIN அமைக்கலாம்.", "success");
+      if (resetPinOnly) window.mjOpenOwnerSecurityModal();
+      return true;
+    } catch (e) {
+      if (err) { err.textContent = "⚠️ Google சரிபார்ப்பு ரத்து செய்யப்பட்டது / பிழை."; err.classList.remove("hidden"); }
+      return false;
+    }
   };
 
   window.mjSignInOwnerGoogle = async function () {
@@ -22756,7 +22821,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       window.mjRefreshOwnerSecurityBadge();
       if (typeof showToast === "function") showToast("🛡️ Owner Google Auth வெற்றி: " + email, "success");
     } catch (e) {
-      if (stEl) stEl.textContent = "⚠️ Google Sign-In பிழை (Firebase Console -> Authentication -> Google Enable செய்யவும்): " + (e.message || "");
+      if (stEl) stEl.textContent = "⚠️ Google Sign-In பிழை: " + (e.message || "");
     }
   };
 
@@ -22781,12 +22846,15 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '  <div class="p-4 space-y-3 text-left">'
       + '    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">'
       + '      <div class="text-xs font-black text-indigo-950">1️⃣ Firebase Owner Google Sign-In</div>'
-      + '      <input id="inpMjOwnerAuthEmail" type="email" value="' + _esc(cfg.ownerEmail) + '" placeholder="Owner Gmail (எ.கா: karan...@gmail.com)" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '      <input id="inpMjOwnerAuthEmail" type="email" value="' + _esc(cfg.ownerEmail) + '"' + (cfg.hasPin ? ' readonly' : '') + ' placeholder="Owner Gmail (எ.கா: karan...@gmail.com)" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
       + '      <div id="mjOwnerGoogleAuthStatus" class="text-[11px] font-bold text-indigo-900">' + (curUser ? ('✅ Google Auth இணைக்கப்பட்டது: ' + _esc(curUser.email)) : 'ℹ️ Google Sign-In இன்னும் இணைக்கப்படவில்லை') + '</div>'
       + '      <button type="button" onclick="window.mjSignInOwnerGoogle()" class="w-full py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">🔐 Google கணக்கில் Owner உள்நுழைவு</button>'
       + '    </div>'
       + '    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">'
-      + '      <div class="text-xs font-black text-amber-950">2️⃣ Auto-Lock Idle PIN (' + (cfg.hasPin ? '✅ அமைக்கப்பட்டது' : '⏳ அமைக்கப்படவில்லை') + ')</div>'
+      + '      <div class="text-xs font-black text-amber-950">2️⃣ Auto-Lock Idle PIN (' + (cfg.hasPin ? '🔒 பாதுகாக்கப்பட்டது' : '⏳ அமைக்கப்படவில்லை') + ')</div>'
+      + (cfg.hasPin
+          ? '  <input id="inpMjOwnerOldPin" type="password" inputmode="numeric" maxlength="6" placeholder="🔑 மாற்ற தற்போதைய PIN உள்ளிடவும் (கட்டாயம்)" class="w-full px-2.5 py-2 rounded-xl border-2 border-rose-300 bg-white text-xs font-bold text-slate-900" />'
+          : '')
       + '      <div class="grid grid-cols-2 gap-2">'
       + '        <input id="inpMjOwnerNewPin" type="password" inputmode="numeric" maxlength="6" placeholder="புதிய 4–6 இலக்க PIN" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900" />'
       + '        <select id="selMjOwnerIdleMin" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900">'
@@ -22799,6 +22867,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '        <button type="button" onclick="window.mjSaveOwnerSecuritySettings()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">💾 சேமி</button>'
       + (cfg.hasPin ? '<button type="button" onclick="window.mjClearOwnerPin()" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">PIN நீக்கு</button>' : '')
       + '      </div>'
+      + (cfg.hasPin ? '<button type="button" onclick="window.mjUnlockMasterWithGoogle(true)" class="w-full py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-300 font-black text-[11px] cursor-pointer">🔐 பழைய PIN மறந்துவிட்டதா? Google-ஆல் Reset செய்</button>' : '')
       + '    </div>'
       + '  </div>'
       + '</div>';
@@ -22820,7 +22889,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + (cfg.hasPin ? '<button type="button" onclick="window.mjLockMasterNow()" class="px-2.5 py-1.5 rounded-full bg-rose-700/90 hover:bg-rose-800 text-white border border-rose-300 text-[10px] font-black shadow-lg cursor-pointer">🔒 Lock</button>' : '');
   };
 
-  // Master Actions: Block/Unblock Number + Force Logout 1-Device Session
   window.mjToggleBlockFriendPhone = function (phone, nextBlocked, name) {
     const doRun = async function () {
       if (typeof mjDb === "undefined" || !mjDb) return;
@@ -22836,10 +22904,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       } catch (e) {}
     };
     if (typeof window.mjConfirmAction === "function") {
-      window.mjConfirmAction(
-        (nextBlocked ? "🚫 எண்ணைத் தடை செய்யவா? (" : "✅ தடையை நீக்கவா? (") + name + " - " + phone + ")",
-        doRun
-      );
+      window.mjConfirmAction((nextBlocked ? "🚫 எண்ணைத் தடை செய்யவா? (" : "✅ தடையை நீக்கவா? (") + name + " - " + phone + ")", doRun);
     } else {
       doRun();
     }
@@ -22859,7 +22924,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     } catch (e) {}
   };
 
-  // Idle timeout watcher (runs every 30s)
   if (typeof document !== "undefined") {
     ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (evName) {
       document.addEventListener(evName, function () { _lastActivityMs = Date.now(); }, { passive: true });
@@ -22872,7 +22936,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         window.mjLockMasterNow(cfg.idleMin + " நிமிடம் பயன்பாடு இல்லாததால் தானாகப் பூட்டப்பட்டது.");
       }
     }, 30000);
-    const _initSec = function () { setTimeout(window.mjRefreshOwnerSecurityBadge, 200); };
+    const _initSec = function () {
+      setTimeout(function () {
+        window.mjRefreshOwnerSecurityBadge();
+        try {
+          if (localStorage.getItem(LOCKED_FLAG_KEY) === "1" && window.mjGetOwnerSecurityConfig().hasPin) {
+            window.mjLockMasterNow("பாதுகாப்பு பூட்டு (Reload பின்னும் பூட்டப்பட்டுள்ளது).");
+          }
+        } catch (e) {}
+      }, 200);
+    };
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", _initSec);
     } else {
@@ -22882,5 +22955,494 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
+<script id="mjUniversalAppLockScript">
+(function () {
+  if (window._mjUniversalAppLockLoaded) return;
+  window._mjUniversalAppLockLoaded = true;
+
+  const IS_FRIEND = (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE);
+  const ROLE_TAG = IS_FRIEND ? "friend" : "owner";
+  const STORE_KEY = "MJ_APPLOCK_STATE_V2_" + ROLE_TAG;
+  const LEGACY_PIN_KEY = "MJ_OWNER_PIN_HASH_V1";
+  const LEGACY_EMAIL_KEY = "MJ_OWNER_AUTH_EMAIL_V1";
+  const LEGACY_LOCK_KEY = "MJ_OWNER_IS_LOCKED_V1";
+
+  let _lastActivityMs = Date.now();
+  let _isCurrentlyLocked = false;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function _bufToB64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function _b64ToBuf(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  window.mjHashAppPin = function (pinStr) {
+    const s = "MJ_APPLOCK_2026_" + ROLE_TAG + "_" + String(pinStr || "").trim();
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "ap_" + (h >>> 0).toString(16);
+  };
+
+  window.mjGetAppLockState = function () {
+    const def = {
+      enabled: false,
+      pinHash: "",
+      idleMin: 10,
+      recoveryEmail: IS_FRIEND ? "" : "karan812291@gmail.com",
+      fpCredId: "",
+      isLocked: false
+    };
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
+      }
+      // Migrate legacy v26.85 owner settings if present
+      if (!IS_FRIEND) {
+        const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
+        const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
+        if (legEmail) def.recoveryEmail = legEmail;
+        if (legLocked) def.isLocked = true;
+      }
+    } catch (e) {}
+    return def;
+  };
+
+  window.mjSaveAppLockState = function (st) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+  };
+
+  window.mjVerifyAppPin = function (rawPin) {
+    const st = window.mjGetAppLockState();
+    if (!st.pinHash) return true;
+    return window.mjHashAppPin(rawPin) === st.pinHash;
+  };
+
+  window.mjIsFingerprintSupported = function () {
+    return typeof window !== "undefined"
+      && typeof window.PublicKeyCredential !== "undefined"
+      && typeof navigator !== "undefined"
+      && navigator.credentials
+      && typeof navigator.credentials.create === "function"
+      && typeof navigator.credentials.get === "function";
+  };
+
+  // Register Mobile Fingerprint / Biometric (WebAuthn Platform Authenticator)
+  window.mjRegisterAppFingerprint = async function () {
+    const st = window.mjGetAppLockState();
+    if (st.pinHash) {
+      const oldPin = (document.getElementById("inpMjAppLockOldPin")?.value || "").trim();
+      if (!window.mjVerifyAppPin(oldPin)) {
+        if (typeof showToast === "function") showToast("❌ Fingerprint சேர்க்க முதலில் தற்போதைய PIN-ஐ உள்ளிடவும்!", "error");
+        return false;
+      }
+    }
+    if (!window.mjIsFingerprintSupported()) {
+      if (typeof showToast === "function") showToast("⚠️ இந்த Browser-இல் Fingerprint ஆதரவு இல்லை (Chrome / PWA-இல் பயன்படுத்தவும்).", "error");
+      return false;
+    }
+    try {
+      const chal = new Uint8Array(32);
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(chal);
+      const userId = new Uint8Array(16);
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(userId);
+
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: chal,
+          rp: { name: "Murugesan Jodhidam" },
+          user: { id: userId, name: ROLE_TAG + "@murugesanjodhidam", displayName: IS_FRIEND ? "User" : "Owner" },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+          timeout: 60000
+        }
+      });
+      if (!cred || !cred.rawId) throw new Error("Credential empty");
+      st.fpCredId = _bufToB64(cred.rawId);
+      st.enabled = true;
+      window.mjSaveAppLockState(st);
+      window.mjRefreshAppLockFloatingBar();
+      window.mjOpenAppLockSettings();
+      if (typeof showToast === "function") showToast("👆 மொபைல் Fingerprint வெற்றிகரமாக இணைக்கப்பட்டது!", "success");
+      return true;
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ Fingerprint பதிவு ரத்து செய்யப்பட்டது / ஆதரவு இல்லை: " + (e.message || ""), "error");
+      return false;
+    }
+  };
+
+  window.mjRemoveAppFingerprint = function () {
+    const st = window.mjGetAppLockState();
+    if (st.pinHash) {
+      const oldPin = (document.getElementById("inpMjAppLockOldPin")?.value || "").trim();
+      if (!window.mjVerifyAppPin(oldPin)) {
+        if (typeof showToast === "function") showToast("❌ Fingerprint நீக்க தற்போதைய PIN கட்டாயம் தேவை!", "error");
+        return false;
+      }
+    }
+    st.fpCredId = "";
+    window.mjSaveAppLockState(st);
+    window.mjOpenAppLockSettings();
+    if (typeof showToast === "function") showToast("🗑️ Fingerprint நீக்கப்பட்டது.", "success");
+    return true;
+  };
+
+  // Save Lock Settings (ON/OFF, PIN, Idle Timeout, Recovery Gmail) — requires current PIN if already set!
+  window.mjSaveAppLockSettings = function () {
+    const st = window.mjGetAppLockState();
+    const oldPin = (document.getElementById("inpMjAppLockOldPin")?.value || "").trim();
+    const newPin = (document.getElementById("inpMjAppLockNewPin")?.value || "").trim();
+    const idleSel = document.getElementById("selMjAppLockIdleMin");
+    const emailInp = document.getElementById("inpMjAppLockRecoveryEmail");
+    const chkEnabled = document.getElementById("chkMjAppLockEnabled");
+
+    if (st.pinHash && !window.mjVerifyAppPin(oldPin)) {
+      if (typeof showToast === "function") showToast("❌ மாற்ற தற்போதைய PIN தவறு! பழைய PIN-ஐ உள்ளிடவும்.", "error");
+      return false;
+    }
+    if (newPin && !/^\d{4,6}$/.test(newPin)) {
+      if (typeof showToast === "function") showToast("⚠️ புதிய PIN 4 முதல் 6 இலக்க எண்களாக இருக்க வேண்டும்!", "error");
+      return false;
+    }
+
+    const nextEnabled = chkEnabled ? !!chkEnabled.checked : st.enabled;
+    const nextPinHash = newPin ? window.mjHashAppPin(newPin) : st.pinHash;
+    if (nextEnabled && !nextPinHash && !st.fpCredId) {
+      if (typeof showToast === "function") showToast("⚠️ Lock ON செய்ய முதலில் 4–6 இலக்க PIN அல்லது Fingerprint அமைக்கவும்!", "error");
+      return false;
+    }
+
+    st.enabled = nextEnabled;
+    st.pinHash = nextPinHash;
+    if (idleSel) st.idleMin = Number(idleSel.value || 10) || 10;
+    if (emailInp) st.recoveryEmail = String(emailInp.value || "").trim().toLowerCase();
+    window.mjSaveAppLockState(st);
+    _lastActivityMs = Date.now();
+    window.mjRefreshAppLockFloatingBar();
+    window.mjOpenAppLockSettings();
+    if (typeof showToast === "function") showToast("🛡️ App Lock அமைப்புகள் சேமிக்கப்பட்டன!", "success");
+    return true;
+  };
+
+  window.mjResetPinViaButton = function () {
+    const st = window.mjGetAppLockState();
+    const oldPin = (document.getElementById("inpMjAppLockOldPin")?.value || "").trim();
+    if (st.pinHash && !window.mjVerifyAppPin(oldPin)) {
+      if (typeof showToast === "function") showToast("❌ PIN நீக்க தற்போதைய PIN தேவை (அல்லது கீழே உள்ள Gmail Reset பயன்படுத்தவும்)!", "error");
+      return false;
+    }
+    st.pinHash = "";
+    if (!st.fpCredId) st.enabled = false;
+    st.isLocked = false;
+    window.mjSaveAppLockState(st);
+    window.mjRefreshAppLockFloatingBar();
+    window.mjOpenAppLockSettings();
+    if (typeof showToast === "function") showToast("🔓 PIN நீக்கப்பட்டது.", "success");
+    return true;
+  };
+
+  // Link Recovery Gmail cleanly via Firebase Google Sign-In
+  window.mjLinkRecoveryGmail = async function () {
+    const st = window.mjGetAppLockState();
+    if (st.pinHash) {
+      const oldPin = (document.getElementById("inpMjAppLockOldPin")?.value || "").trim();
+      if (!window.mjVerifyAppPin(oldPin)) {
+        if (typeof showToast === "function") showToast("❌ Recovery Gmail மாற்ற முதலில் தற்போதைய PIN உள்ளிடவும்!", "error");
+        return false;
+      }
+    }
+    if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+      if (typeof showToast === "function") showToast("⚠️ Google Auth கிடைக்கவில்லை — கைமுறையாக Gmail உள்ளிடவும்.", "error");
+      return false;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const res = await firebase.auth().signInWithPopup(provider);
+      const email = res && res.user && res.user.email ? String(res.user.email).trim().toLowerCase() : "";
+      if (!email) return false;
+      st.recoveryEmail = email;
+      window.mjSaveAppLockState(st);
+      const inp = document.getElementById("inpMjAppLockRecoveryEmail");
+      if (inp) inp.value = email;
+      if (typeof showToast === "function") showToast("✅ Recovery Gmail இணைக்கப்பட்டது: " + email, "success");
+      return true;
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ Google இணைப்பு ரத்து செய்யப்பட்டது.", "error");
+      return false;
+    }
+  };
+
+  // Lock the App Now (persists across refresh!)
+  window.mjLockAppNow = function (reasonMsg) {
+    const st = window.mjGetAppLockState();
+    if (!st.pinHash && !st.fpCredId) {
+      window.mjOpenAppLockSettings();
+      if (typeof showToast === "function") showToast("ℹ️ முதலில் PIN அல்லது Fingerprint அமைக்கவும்.", "error");
+      return;
+    }
+    _isCurrentlyLocked = true;
+    st.isLocked = true;
+    window.mjSaveAppLockState(st);
+
+    let modal = document.getElementById("mjUniversalAppLockModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjUniversalAppLockModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100160] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4";
+    modal.style.zIndex = "100160";
+
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-amber-400 p-5 space-y-3 text-center">'
+      + '  <div class="text-3xl">🔒</div>'
+      + '  <div class="text-base font-black text-slate-900">' + (IS_FRIEND ? 'ஆப் பூட்டப்பட்டுள்ளது (App Locked)' : 'Master App பூட்டப்பட்டுள்ளது') + '</div>'
+      + '  <div class="text-xs font-bold text-slate-600">' + _esc(reasonMsg || "உங்கள் Fingerprint அல்லது PIN பயன்படுத்தித் திறக்கவும்.") + '</div>'
+      + (st.fpCredId
+          ? '<button type="button" onclick="window.mjUnlockWithFingerprint()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-800 hover:opacity-95 text-white font-black text-sm shadow-md cursor-pointer">👆 Fingerprint-ஆல் திற (Unlock)</button>'
+          : '')
+      + (st.pinHash
+          ? '<div class="space-y-2 pt-1">'
+            + '  <input id="inpMjAppUnlockPin" type="password" inputmode="numeric" maxlength="6" onkeydown="if(event.key===\'Enter\') window.mjUnlockWithPin()" placeholder="4–6 இலக்க PIN" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 text-center text-lg font-black tracking-widest text-slate-900" />'
+            + '  <button type="button" onclick="window.mjUnlockWithPin()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow cursor-pointer">🔓 PIN-ஆல் திற</button>'
+            + '</div>'
+          : '')
+      + '  <div id="mjAppUnlockErr" class="hidden text-xs font-black text-rose-700"></div>'
+      + '  <button type="button" onclick="window.mjUnlockAndResetWithGmail()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-indigo-900 border border-indigo-300 font-black text-xs cursor-pointer">🔐 PIN / Fingerprint மறந்ததா? Gmail-ஆல் Reset</button>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjUnlockWithPin = function () {
+    const inp = document.getElementById("inpMjAppUnlockPin");
+    const err = document.getElementById("mjAppUnlockErr");
+    const val = inp ? String(inp.value || "").trim() : "";
+    if (!window.mjVerifyAppPin(val)) {
+      if (err) { err.textContent = "❌ தவறான PIN எண்! மீண்டும் முயற்சிக்கவும்."; err.classList.remove("hidden"); }
+      return false;
+    }
+    const st = window.mjGetAppLockState();
+    st.isLocked = false;
+    window.mjSaveAppLockState(st);
+    _isCurrentlyLocked = false;
+    _lastActivityMs = Date.now();
+    const m = document.getElementById("mjUniversalAppLockModal");
+    if (m) m.classList.add("hidden");
+    return true;
+  };
+
+  window.mjUnlockWithFingerprint = async function () {
+    const err = document.getElementById("mjAppUnlockErr");
+    const st = window.mjGetAppLockState();
+    if (!st.fpCredId || !window.mjIsFingerprintSupported()) {
+      if (err) { err.textContent = "⚠️ Fingerprint ஆதரவு இல்லை — PIN அல்லது Gmail Reset பயன்படுத்தவும்."; err.classList.remove("hidden"); }
+      return false;
+    }
+    try {
+      const chal = new Uint8Array(32);
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(chal);
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: chal,
+          allowCredentials: [{ id: _b64ToBuf(st.fpCredId), type: "public-key" }],
+          userVerification: "required",
+          timeout: 60000
+        }
+      });
+      if (!assertion) throw new Error("Verification failed");
+      st.isLocked = false;
+      window.mjSaveAppLockState(st);
+      _isCurrentlyLocked = false;
+      _lastActivityMs = Date.now();
+      const m = document.getElementById("mjUniversalAppLockModal");
+      if (m) m.classList.add("hidden");
+      if (typeof showToast === "function") showToast("👆 Fingerprint சரிபார்ப்பு வெற்றி!", "success");
+      return true;
+    } catch (e) {
+      if (err) { err.textContent = "❌ Fingerprint பொருந்தவில்லை / ரத்து செய்யப்பட்டது. PIN அல்லது Gmail Reset பயன்படுத்தவும்."; err.classList.remove("hidden"); }
+      return false;
+    }
+  };
+
+  // Forgot PIN / Fingerprint Reset via Recovery Gmail (Firebase Google Sign-In)
+  window.mjUnlockAndResetWithGmail = async function (openSettingsAfter) {
+    const err = document.getElementById("mjAppUnlockErr");
+    const st = window.mjGetAppLockState();
+    if (!st.recoveryEmail) {
+      if (err) { err.textContent = "⚠️ Recovery Gmail இன்னும் பதிவு செய்யப்படவில்லை!"; err.classList.remove("hidden"); }
+      return false;
+    }
+    if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+      if (err) { err.textContent = "⚠️ Google Auth கிடைக்கவில்லை (Internet ON உள்ளதா எனப் பார்க்கவும்)."; err.classList.remove("hidden"); }
+      return false;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const res = await firebase.auth().signInWithPopup(provider);
+      const email = res && res.user && res.user.email ? String(res.user.email).trim().toLowerCase() : "";
+      if (!email || email !== String(st.recoveryEmail).trim().toLowerCase()) {
+        if (err) { err.textContent = "❌ இது பதிவு செய்த Recovery Gmail (" + _esc(st.recoveryEmail) + ") அல்ல!"; err.classList.remove("hidden"); }
+        return false;
+      }
+      st.isLocked = false;
+      st.pinHash = "";
+      st.fpCredId = "";
+      st.enabled = false;
+      window.mjSaveAppLockState(st);
+      _isCurrentlyLocked = false;
+      _lastActivityMs = Date.now();
+      const m = document.getElementById("mjUniversalAppLockModal");
+      if (m) m.classList.add("hidden");
+      window.mjRefreshAppLockFloatingBar();
+      if (typeof showToast === "function") showToast("✅ Gmail சரிபார்ப்பு வெற்றி! பழைய PIN & Fingerprint Reset செய்யப்பட்டது.", "success");
+      if (openSettingsAfter !== false) window.mjOpenAppLockSettings();
+      return true;
+    } catch (e) {
+      if (err) { err.textContent = "⚠️ Gmail சரிபார்ப்பு ரத்து செய்யப்பட்டது / பிழை."; err.classList.remove("hidden"); }
+      return false;
+    }
+  };
+
+  window.mjOpenAppLockSettings = function () {
+    const st = window.mjGetAppLockState();
+    let modal = document.getElementById("mjUniversalLockSettingsModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjUniversalLockSettingsModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100150] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    modal.style.zIndex = "100150";
+
+    const hasOldPin = !!st.pinHash;
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-indigo-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">🛡️ App Lock பாதுகாப்பு (Fingerprint + PIN)</div>'
+      + '    <button type="button" onclick="document.getElementById(\'mjUniversalLockSettingsModal\')?.classList.add(\'hidden\')" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 text-left max-h-[80vh] overflow-y-auto">'
+      + '    <label class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 cursor-pointer">'
+      + '      <div>'
+      + '        <div class="text-xs font-black text-emerald-950">🔐 App Lock இயக்கு (ON / OFF)</div>'
+      + '        <div class="text-[10px] font-bold text-emerald-800">தேவைப்படும்போது ஆப்பைப் பூட்டி பாதுகாக்கவும்</div>'
+      + '      </div>'
+      + '      <input id="chkMjAppLockEnabled" type="checkbox"' + (st.enabled ? ' checked' : '') + ' class="w-5 h-5 accent-emerald-600" />'
+      + '    </label>'
+      + (hasOldPin
+          ? '  <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-300">'
+            + '    <input id="inpMjAppLockOldPin" type="password" inputmode="numeric" maxlength="6" placeholder="🔑 மாற்ற தற்போதைய PIN உள்ளிடவும் (கட்டாயம்)" class="w-full px-3 py-2 rounded-xl border border-rose-300 bg-white text-xs font-bold text-slate-900" />'
+            + '  </div>'
+          : '')
+      + '    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">'
+      + '      <div class="text-xs font-black text-indigo-950">👆 1. மொபைல் Fingerprint Lock (' + (st.fpCredId ? '✅ இணைக்கப்பட்டது' : '⏳ இல்லை') + ')</div>'
+      + '      <div class="flex gap-2">'
+      + '        <button type="button" onclick="window.mjRegisterAppFingerprint()" class="flex-1 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">👆 Fingerprint பதிவு செய்</button>'
+      + (st.fpCredId ? '<button type="button" onclick="window.mjRemoveAppFingerprint()" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">நீக்கு</button>' : '')
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">'
+      + '      <div class="text-xs font-black text-amber-950">🔢 2. 4–6 இலக்க PIN &amp; Idle Lock (' + (hasOldPin ? '✅ அமைக்கப்பட்டது' : '⏳ இல்லை') + ')</div>'
+      + '      <div class="grid grid-cols-2 gap-2">'
+      + '        <input id="inpMjAppLockNewPin" type="password" inputmode="numeric" maxlength="6" placeholder="புதிய 4–6 இலக்க PIN" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900" />'
+      + '        <select id="selMjAppLockIdleMin" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900">'
+      + '          <option value="5"' + (st.idleMin === 5 ? ' selected' : '') + '>5 நிமிடம் Idle</option>'
+      + '          <option value="10"' + (st.idleMin === 10 ? ' selected' : '') + '>10 நிமிடம் Idle</option>'
+      + '          <option value="15"' + (st.idleMin === 15 ? ' selected' : '') + '>15 நிமிடம் Idle</option>'
+      + '        </select>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">'
+      + '      <div class="text-xs font-black text-slate-900">📧 3. Recovery Gmail (PIN / Fingerprint மறந்தால் Reset செய்ய)</div>'
+      + '      <div class="flex gap-2">'
+      + '        <input id="inpMjAppLockRecoveryEmail" type="email" value="' + _esc(st.recoveryEmail) + '" placeholder="உங்கள் Gmail (எ.கா: name@gmail.com)" class="flex-1 px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />'
+      + '        <button type="button" onclick="window.mjLinkRecoveryGmail()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-[11px] cursor-pointer shrink-0">🔗 Google</button>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="flex gap-2">'
+      + '      <button type="button" onclick="window.mjSaveAppLockSettings()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">💾 சேமி (Save Lock)</button>'
+      + (hasOldPin ? '<button type="button" onclick="window.mjResetPinViaButton()" class="px-3 py-2.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">PIN நீக்கு</button>' : '')
+      + '    </div>'
+      + (hasOldPin || st.fpCredId ? '<button type="button" onclick="window.mjUnlockAndResetWithGmail(true)" class="w-full py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-300 font-black text-[11px] cursor-pointer">🔐 PIN / Fingerprint மறந்துவிட்டதா? Gmail-ஆல் Reset செய்</button>' : '')
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjRefreshAppLockFloatingBar = function () {
+    if (typeof document === "undefined") return;
+    let bar = document.getElementById("mjUniversalAppLockFloatingBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "mjUniversalAppLockFloatingBar";
+      bar.className = "fixed bottom-16 left-3 z-[9990] flex items-center gap-1.5";
+      document.body.appendChild(bar);
+    }
+    const st = window.mjGetAppLockState();
+    const hasMethod = !!(st.pinHash || st.fpCredId);
+    bar.innerHTML = ''
+      + '<button type="button" onclick="window.mjOpenAppLockSettings()" class="px-2.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/60 text-[10px] font-black shadow-lg cursor-pointer">🛡️ Lock' + (st.enabled ? (st.fpCredId ? ' (👆+PIN)' : ' (PIN)') : ' (OFF)') + '</button>'
+      + (st.enabled && hasMethod ? '<button type="button" onclick="window.mjLockAppNow()" class="px-2.5 py-1.5 rounded-full bg-rose-700/90 hover:bg-rose-800 text-white border border-rose-300 text-[10px] font-black shadow-lg cursor-pointer">🔒 பூட்டு</button>' : '');
+  };
+
+  // Override legacy owner lock functions in master.html so there is ONE unified lock UI without duplicate bars
+  window.mjOpenOwnerSecurityModal = window.mjOpenAppLockSettings;
+  window.mjLockMasterNow = window.mjLockAppNow;
+  window.mjRefreshOwnerSecurityBadge = function () {
+    const oldBar = document.getElementById("mjOwnerSecurityFloatingBar");
+    if (oldBar) oldBar.remove();
+    window.mjRefreshAppLockFloatingBar();
+  };
+
+  if (typeof document !== "undefined") {
+    ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (evName) {
+      document.addEventListener(evName, function () { _lastActivityMs = Date.now(); }, { passive: true });
+    });
+    setInterval(function () {
+      if (_isCurrentlyLocked) return;
+      const st = window.mjGetAppLockState();
+      if (!st.enabled || (!st.pinHash && !st.fpCredId)) return;
+      if ((Date.now() - _lastActivityMs) >= (st.idleMin * 60 * 1000)) {
+        window.mjLockAppNow(st.idleMin + " நிமிடம் பயன்பாடு இல்லாததால் தானாகப் பூட்டப்பட்டது.");
+      }
+    }, 30000);
+
+    const _initLock = function () {
+      setTimeout(function () {
+        const oldBar = document.getElementById("mjOwnerSecurityFloatingBar");
+        if (oldBar) oldBar.remove();
+        window.mjRefreshAppLockFloatingBar();
+        const st = window.mjGetAppLockState();
+        if (st.enabled && st.isLocked && (st.pinHash || st.fpCredId)) {
+          window.mjLockAppNow("பாதுகாப்பு பூட்டு (Reload பின்னும் பூட்டப்பட்டுள்ளது).");
+        }
+      }, 250);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", _initLock);
+    } else {
+      _initLock();
+    }
+  }
+})();
+</script>
 </body>
 </html>
