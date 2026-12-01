@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.86: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.90: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -753,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.86</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.90</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -21177,13 +21177,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-indigo-400 text-center cursor-pointer hover:bg-indigo-50">'
       + '      <div class="text-[11px] font-black text-indigo-900">🪪 Masked ID படம்</div>'
       + '      <div id="mjFriendKycIdLabel" class="text-[10px] font-bold text-slate-500 mt-0.5">' + (d.idPhoto ? '✅ பதிவேற்றப்பட்டது' : 'படம் தேர்வு செய்') + '</div>'
-      + '      <input id="inpMjFriendKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'id\',this)" class="hidden" />'
+      + '      <input id="inpMjFriendKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'id\',this)" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />'
       + '      <img id="imgMjFriendKycIdPrev" src="' + (d.idPhoto || '') + '" class="' + (d.idPhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
       + '    </label>'
       + '    <div onclick="window.mjKycOpenLiveSelfie(\'friend\')" class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer hover:bg-emerald-50">'
       + '      <div class="text-[11px] font-black text-emerald-900">🤳 நேரடி Selfie</div>'
       + '      <div id="mjFriendKycSelfieLabel" class="text-[10px] font-bold text-slate-500 mt-0.5">' + (d.selfiePhoto ? '✅ பதிவேற்றப்பட்டது' : 'Selfie எடு / தேர்வு') + '</div>'
-      + '      <input id="inpMjFriendKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'selfie\',this)" class="hidden" />'
+      + '      <input id="inpMjFriendKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'selfie\',this)" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />'
       + '      <img id="imgMjFriendKycSelfiePrev" src="' + (d.selfiePhoto || '') + '" class="' + (d.selfiePhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
       + '    </div>'
       + '  </div>'
@@ -21191,6 +21191,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '    <input id="chkMjFriendKycConsent" type="checkbox"' + (d.consent ? ' checked' : '') + ' onchange="window._mjFriendKycDraft.consent=this.checked" class="mt-0.5 w-4 h-4 accent-indigo-600" />'
       + '    <span>எனது அடையாள சரிபார்ப்பிற்காக Masked ID மற்றும் Selfie-ஐ சுய விருப்பத்துடன் வழங்குகிறேன்.</span>'
       + '  </label>'
+      + '  <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-[11px] font-extrabold text-emerald-950 text-center leading-snug">🔒 100% பாதுகாப்பு உறுதிமொழி: நீங்கள் கொடுக்கும் தகவல்கள் மற்றும் அடையாளச் சான்றுகள் உங்கள் பயனர் சரிபார்ப்பிற்காக (User Verification) மட்டுமே பயன்படுத்தப்படும்; வேறு எங்கும் பகிரப்பட மாட்டாது.</div>'
       + '</div>';
   };
 
@@ -21333,13 +21334,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-indigo-400 text-center cursor-pointer">'
       + '      <div class="text-[11px] font-black text-indigo-900">🪪 Masked ID படம்</div>'
       + '      <div id="mjCustKycIdLabel" class="text-[10px] font-bold text-slate-500">படம் தேர்வு செய்</div>'
-      + '      <input id="inpMjCustKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'id\',this)" class="hidden" />'
+      + '      <input id="inpMjCustKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'id\',this)" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />'
       + '      <img id="imgMjCustKycIdPrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
       + '    </label>'
       + '    <div onclick="window.mjKycOpenLiveSelfie(\'customer\')" class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer">'
       + '      <div class="text-[11px] font-black text-emerald-900">🤳 வாடிக்கையாளர் Selfie</div>'
       + '      <div id="mjCustKycSelfieLabel" class="text-[10px] font-bold text-slate-500">Selfie எடு / தேர்வு</div>'
-      + '      <input id="inpMjCustKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'selfie\',this)" class="hidden" />'
+      + '      <input id="inpMjCustKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'selfie\',this)" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />'
       + '      <img id="imgMjCustKycSelfiePrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
       + '    </div>'
       + '  </div>'
@@ -22600,7 +22601,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '      <video id="mjLiveSelfieVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);"></video>'
       + '    </div>'
       + '    <button type="button" onclick="window.mjKycSnapLiveSelfie()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow cursor-pointer">📸 Selfie எடு (Snap)</button>'
-      + '    <button type="button" onclick="window.mjKycFallbackGallerySelfie()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">🖼️ அல்லது Gallery-இல் படம் தேர்வு செய்</button>'
+      + '    <label class="relative block w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center cursor-pointer">🖼️ அல்லது Gallery-இல் படம் தேர்வு செய்<input type="file" accept="image/*" onchange="window.mjKycHandleGallerySelfieDirect(this)" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;" /></label>'
       + '  </div>'
       + '</div>';
     modal.classList.remove("hidden");
@@ -22925,7 +22926,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       } catch (e) {}
     };
     if (typeof window.mjConfirmAction === "function") {
-      window.mjConfirmAction((nextBlocked ? "🚫 எண்ணைத் தடை செய்யவா? (" : "✅ தடையை நீக்கவா? (") + name + " - " + phone + ")", doRun);
+      window.mjConfirmAction(
+        nextBlocked ? "🚫 எண்ணைத் தடை செய்யவா?" : "✅ தடையை நீக்கவா?",
+        nextBlocked
+          ? (name + " (" + phone + ") எண்ணைத் தடை செய்ய விரும்புகிறீர்களா? தடை செய்தால் மீண்டும் உள்நுழைய முடியாது.")
+          : (name + " (" + phone + ") எண்ணின் தடையை நீக்கி மீண்டும் அனுமதிக்கவா?"),
+        doRun
+      );
     } else {
       doRun();
     }
@@ -23034,7 +23041,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.86 owner settings if present
+      // Migrate legacy v26.90 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23463,6 +23470,198 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       _initLock();
     }
   }
+})();
+</script>
+<script id="mjKycGalleryFixScript">
+(function () {
+  if (window._mjKycGalleryFixLoaded) return;
+  window._mjKycGalleryFixLoaded = true;
+
+  // Direct native Gallery Selfie handler (called from <label><input type="file"></label> inside Live Selfie modal)
+  window.mjKycHandleGallerySelfieDirect = async function (inputEl, scopeOverride) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const scope = scopeOverride || (window._mjCurrentLiveSelfieScope || "friend");
+    try {
+      const dataUrl = await window.mjKycCompressImage(file, 520, 0.72);
+      if (scope === "friend") {
+        if (!window._mjFriendKycDraft) window._mjFriendKycDraft = {};
+        window._mjFriendKycDraft.selfiePhoto = dataUrl;
+        const img = document.getElementById("imgMjFriendKycSelfiePrev");
+        const lbl = document.getElementById("mjFriendKycSelfieLabel");
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+        if (lbl) lbl.textContent = "✅ Selfie தயார்";
+        if (typeof window.mjKycSaveSignupDraft === "function") window.mjKycSaveSignupDraft();
+      } else {
+        if (!window._mjCustKycDraft) window._mjCustKycDraft = {};
+        window._mjCustKycDraft.selfiePhoto = dataUrl;
+        window._mjCustKycDraft.status = "pending";
+        const img = document.getElementById("imgMjCustKycSelfiePrev");
+        const lbl = document.getElementById("mjCustKycSelfieLabel");
+        if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+        if (lbl) lbl.textContent = "✅ Selfie தயார்";
+      }
+      if (typeof window.mjKycStopLiveCamera === "function") window.mjKycStopLiveCamera();
+      if (typeof showToast === "function") showToast("✅ Gallery-இல் இருந்து Selfie தேர்வு செய்யப்பட்டது!", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ படத்தை ஏற்ற முடியவில்லை: " + (e.message || ""), "error");
+    } finally {
+      try { inputEl.value = ""; } catch (e2) {}
+    }
+  };
+
+  if (typeof window.mjKycOpenLiveSelfie === "function") {
+    const _origLive = window.mjKycOpenLiveSelfie;
+    window.mjKycOpenLiveSelfie = function (scope) {
+      window._mjCurrentLiveSelfieScope = scope || "friend";
+      return _origLive(scope);
+    };
+  }
+
+  if (typeof window.mjKycHandleFile === "function") {
+    const _origHF = window.mjKycHandleFile;
+    window.mjKycHandleFile = async function (scope, kind, inputEl) {
+      try {
+        return await _origHF(scope, kind, inputEl);
+      } finally {
+        try { if (inputEl) inputEl.value = ""; } catch (e) {}
+      }
+    };
+  }
+})();
+</script>
+<script id="mjMasterReasonModalScript">
+(function () {
+  if (window._mjMasterReasonModalLoaded) return;
+  window._mjMasterReasonModalLoaded = true;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  const PRESET_REASONS = [
+    { id: "wa",   label: "📱 WhatsApp சரிபார்ப்பு தவறு (WhatsApp Verification Mismatch)" },
+    { id: "id",   label: "🪪 Masked ID / ஆவணம் தவறு (Invalid Masked ID)" },
+    { id: "face", label: "🤳 முகம் பொருந்தவில்லை (Face Mismatch — Selfie vs ID)" },
+    { id: "other",label: "✏️ பிற காரணம் (கீழே எழுதவும்)" }
+  ];
+
+  let _pendingAction = null;
+
+  window.mjOpenMasterReasonPicker = function (actionType, phone, name, onConfirmReason) {
+    _pendingAction = { actionType: actionType, phone: phone, name: name, cb: onConfirmReason };
+    let modal = document.getElementById("mjMasterActionReasonModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjMasterActionReasonModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100170] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    modal.style.zIndex = "100170";
+
+    const isDel = actionType === "delete";
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-rose-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-rose-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">' + (isDel ? '🗑️ கணக்கு நீக்கக் காரணம் தேர்வு செய்' : '🚫 எண் தடை செய்யக் காரணம் தேர்வு செய்') + '</div>'
+      + '    <button type="button" onclick="window.mjCloseMasterReasonPicker()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-2.5 text-left">'
+      + '    <div class="text-xs font-black text-slate-800">பயனர்: <span class="text-rose-800">' + _esc(name || phone) + ' (' + _esc(phone) + ')</span></div>'
+      + '    <div class="space-y-1.5">'
+      + PRESET_REASONS.map(function (r, idx) {
+          return '<label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-rose-50/60 cursor-pointer text-xs font-bold text-slate-800">'
+            + '<input type="radio" name="mjActionReasonRadio" value="' + _esc(r.label) + '"' + (idx === 0 ? ' checked' : '') + ' onchange="window.mjOnReasonRadioChange(this.value)" class="mt-0.5 accent-rose-600" />'
+            + '<span>' + _esc(r.label) + '</span>'
+            + '</label>';
+        }).join("")
+      + '    </div>'
+      + '    <input id="inpMjActionCustomReason" type="text" placeholder="காரணத்தை விரிவாக எழுதவும் (விருப்பம்)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900" />'
+      + '    <div class="grid grid-cols-2 gap-2 pt-1">'
+      + '      <button type="button" onclick="window.mjCloseMasterReasonPicker()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs cursor-pointer">✕ வேண்டாம்</button>'
+      + '      <button type="button" onclick="window.mjConfirmMasterReasonPicker()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow cursor-pointer">' + (isDel ? '🗑️ உறுதி & நீக்கு' : '🚫 உறுதி & Block') + '</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjOnReasonRadioChange = function (val) {
+    const inp = document.getElementById("inpMjActionCustomReason");
+    if (inp && String(val).includes("பிற காரணம்")) inp.focus();
+  };
+
+  window.mjCloseMasterReasonPicker = function () {
+    const m = document.getElementById("mjMasterActionReasonModal");
+    if (m) m.classList.add("hidden");
+    _pendingAction = null;
+  };
+
+  window.mjConfirmMasterReasonPicker = function () {
+    const rad = document.querySelector('input[name="mjActionReasonRadio"]:checked');
+    const custom = (document.getElementById("inpMjActionCustomReason")?.value || "").trim();
+    let reason = rad ? rad.value : "நிர்வாகி சரிபார்ப்பு காரணத்தால் நிறுத்தப்பட்டது";
+    if (String(reason).includes("பிற காரணம்")) {
+      reason = custom || "நிர்வாகி காரணத்தால் நிறுத்தப்பட்டது";
+    } else if (custom) {
+      reason = reason + " — " + custom;
+    }
+    const act = _pendingAction;
+    window.mjCloseMasterReasonPicker();
+    if (act && typeof act.cb === "function") act.cb(reason);
+  };
+
+  // Override mjToggleBlockFriendPhone to use Reason Picker when blocking
+  window.mjToggleBlockFriendPhone = function (phone, nextBlocked, name) {
+    if (!nextBlocked) {
+      const doUnblock = async function () {
+        if (typeof mjDb === "undefined" || !mjDb) return;
+        try {
+          await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+            isFriendUserProfile: true,
+            blocked: false,
+            blockReason: "",
+            blockedAt: ""
+          }, { merge: true });
+          if (typeof showToast === "function") showToast("✅ " + name + " (" + phone + ") தடை நீக்கப்பட்டது!", "success");
+        } catch (e) {}
+      };
+      if (typeof window.mjConfirmAction === "function") {
+        window.mjConfirmAction("✅ தடையை நீக்கவா?", name + " (" + phone + ") எண்ணின் தடையை நீக்கி மீண்டும் அனுமதிக்கவா?", doUnblock);
+      } else { doUnblock(); }
+      return;
+    }
+    window.mjOpenMasterReasonPicker("block", phone, name, async function (reason) {
+      if (typeof mjDb === "undefined" || !mjDb) return;
+      try {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+          isFriendUserProfile: true,
+          blocked: true,
+          blockReason: reason,
+          blockedAt: new Date().toISOString()
+        }, { merge: true });
+        if (typeof showToast === "function") showToast("🚫 " + name + " (" + phone + ") தடை செய்யப்பட்டது!", "success");
+      } catch (e) {}
+    });
+  };
+
+  // Override mjDeleteFriendUserRecord to use Reason Picker & save deleted notice so user sees why + contact
+  window.mjDeleteFriendUserRecord = function (phone, name) {
+    window.mjOpenMasterReasonPicker("delete", phone, name, async function (reason) {
+      if (typeof mjDb === "undefined" || !mjDb) return;
+      try {
+        await mjDb.collection("panchangam_years").doc("friend_deleted_" + phone).set({
+          isDeletedNotice: true,
+          phone: phone,
+          name: name || "",
+          reason: reason,
+          deletedAt: new Date().toISOString()
+        });
+        await mjDb.collection("panchangam_years").doc("friend_user_" + phone).delete();
+        if (typeof showToast === "function") showToast("🗑️ " + name + " (" + phone + ") கணக்கு நீக்கப்பட்டது!", "success");
+      } catch (e) {}
+    });
+  };
 })();
 </script>
 </body>
