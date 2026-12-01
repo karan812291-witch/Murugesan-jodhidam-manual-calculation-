@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.77: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.79: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -831,7 +831,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.77</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.79</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -11296,7 +11296,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const dob = getVal("inpDob");
       const tob = getVal("inpTob").slice(0, 5);
       const docId = (phoneClean || "nophone") + "_" + (dob || "nodob") + "_" + (tob.replace(":", "") || "0000");
-      return {
+      const _recOut = {
         id: docId,
         phone: phoneClean,
         name: name,
@@ -11316,6 +11316,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         savedBy: (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE) ? "FriendApp" : "MasterApp",
         savedAt: new Date().toISOString()
       };
+      const _cKyc = (typeof window.mjKycGetCustomerPayloadIfAny === "function") ? window.mjKycGetCustomerPayloadIfAny() : null;
+      if (_cKyc) _recOut.kyc = _cKyc;
+      const _cNotes = (typeof window.mjGetCustomerNotesForSave === "function") ? window.mjGetCustomerNotesForSave() : null;
+      if (_cNotes) _recOut.consultNotes = _cNotes;
+      return _recOut;
     }
 
     async function mjSaveClientToDb() {
@@ -11458,6 +11463,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 '<span>' + mjEscapeHtml(c.name || "பெயர் இல்லை") + '</span>' +
                 '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold">📅 ' + mjEscapeHtml(dobDisp) + ' • ⏰ ' + mjEscapeHtml(tobDisp) + '</span>' +
                 (c.phone ? '<span class="text-emerald-800 font-bold text-xs">📞 ' + mjEscapeHtml(c.phone) + '</span>' : '') +
+                (c.kyc && typeof window.mjKycStatusBadgeHtml === 'function' ? window.mjKycStatusBadgeHtml(c.kyc) : '') +
               '</div>' +
               '<div class="text-[11px] font-semibold text-slate-600">' +
                 '📅 ' + mjEscapeHtml(dobDisp) + ' • ⏰ ' + mjEscapeHtml(tobDisp) +
@@ -11466,6 +11472,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               '</div>' +
             '</div>' +
             '<div class="flex items-center gap-1.5">' +
+              (c.kyc ? '<button type="button" onclick="window.mjOpenCustomerKycById(\'' + mjEscapeHtml(c.id || '') + '\')" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-300 font-extrabold text-[11px] cursor-pointer">🪪 KYC</button>' : '') +
               '<button type="button" onclick="mjLoadClientIntoForm(' + idx + ')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs shadow-xs cursor-pointer">📂 ஏற்று</button>' +
               delBtn +
             '</div>' +
@@ -11511,6 +11518,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         mjPopulateTownDropdown(c.astroDistrict, "inpAstroTownSelect", "inpAstroTown", c.astroTown || "");
       }
 
+      if (typeof window.mjLoadCustomerNotes === "function") window.mjLoadCustomerNotes(c.consultNotes || []);
       mjCloseClientResults();
       if (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE) {
         if (typeof onFriendDateTimeInputChanged === "function") {
@@ -19449,6 +19457,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       function clearLocalUser() {
         try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
         window._mjUserVerified = false;
+        window._mjUserKyc = null;
         window._mjUserVerifyCode = "";
         window._mjUserNotebookAccess = "both";
         window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
@@ -19516,6 +19525,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               const d = doc.data();
               const perms = d.permissions || {};
               window._mjUserVerified = !!d.verified;
+              window._mjUserKyc = d.kyc || null;
               window._mjUserVerifyCode = d.verifyCode || "";
               window._mjUserDirectPerms = {
                 jathagam: !!perms.jathagam,
@@ -19681,6 +19691,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '    <input id="chkMjWhatsappConfirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600" />'
             + '    <span>இது என் இந்த போனில் <b>WhatsApp பயன்படுத்தும் எண்</b> தான் என்பதை உறுதி செய்கிறேன்.</span>'
             + '  </label>'
+            + (typeof window.mjKycGetFriendSignupHtml === "function" ? window.mjKycGetFriendSignupHtml() : "")
             + '  <div id="mjFriendLoginErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center"></div>'
             + '  <button id="btnMjFriendLoginSubmit" type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-md cursor-pointer">✅ உள்நுழை (Login &amp; Save)</button>'
             + '</div>';
@@ -19718,6 +19729,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + (justLoggedIn
               ? '<div class="p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black text-center shadow">🎉 உள்நுழைவு வெற்றி! (Login Successful)</div>'
               : '')
+          + (typeof window.mjKycGetFriendHubBannerHtml === "function" ? window.mjKycGetFriendHubBannerHtml(user) : "")
           + '<div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 text-center space-y-1 shadow-xs">'
           + '  <div class="text-sm sm:text-base font-black text-[#7f1d1d]">🙏 வணக்கம் ' + escapeHtml(user.name) + ',</div>'
           + '  <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது!</div>'
@@ -19799,6 +19811,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           showErr("☑️ உங்கள் போனில் WhatsApp பயன்படுத்தும் எண் தான் என்பதை டிக் (✓) செய்யவும்.");
           return;
         }
+        const _kycCheck = (typeof window.mjKycValidateAndBuildFriendPayload === "function") ? window.mjKycValidateAndBuildFriendPayload() : { ok: true, kyc: null };
+        if (!_kycCheck.ok) {
+          showErr(_kycCheck.error);
+          return;
+        }
 
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Cloud-இல் பதிவு செய்கிறது..."; }
         try {
@@ -19817,7 +19834,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             verifyCode: verifyCode,
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
-            apps: { [APP_CODE]: true }
+            apps: { [APP_CODE]: true },
+            kyc: _kycCheck.kyc || null
           }, { merge: true });
 
           window._mjUserVerifyCode = verifyCode;
@@ -20838,6 +20856,700 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
     return null;
   };
+})();
+</script>
+
+
+<script id="mjMaskedKycScript">
+(function () {
+  if (window._mjMaskedKycLoaded) return;
+  window._mjMaskedKycLoaded = true;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  window._mjFriendKycDraft = { idType: "Masked Aadhaar", idLast4: "", idPhoto: "", selfiePhoto: "", consent: false };
+  window._mjCustKycDraft = { idType: "Masked Aadhaar", idLast4: "", idPhoto: "", selfiePhoto: "", consent: false, status: "pending" };
+
+  window.mjKycSanitizeLast4 = function (rawVal, warnElId) {
+    const digits = String(rawVal || "").replace(/\D/g, "");
+    const warnEl = warnElId ? document.getElementById(warnElId) : null;
+    if (digits.length > 4) {
+      if (warnEl) {
+        warnEl.textContent = "⚠️ முழு 12 இலக்க ஆதார் எண்ணை உள்ளிட வேண்டாம்! கடைசி 4 இலக்கம் மட்டும் (Masked) போதும்.";
+        warnEl.classList.remove("hidden");
+      } else if (typeof showToast === "function") {
+        showToast("⚠️ முழு ஆதார் எண் வேண்டாம் — கடைசி 4 இலக்கம் மட்டும் உள்ளிடவும்!", "error");
+      }
+      return digits.slice(-4);
+    }
+    if (warnEl) warnEl.classList.add("hidden");
+    return digits;
+  };
+
+  window.mjKycCompressImage = function (file, maxWidth, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return reject(new Error("No file selected"));
+      const reader = new FileReader();
+      reader.onerror = function () { reject(new Error("கோப்பைப் படிக்க முடியவில்லை")); };
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onerror = function () { reject(new Error("சரியான படக் கோப்பு அல்ல")); };
+        img.onload = function () {
+          try {
+            const mw = maxWidth || 640;
+            const scale = img.width > mw ? (mw / img.width) : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality || 0.68);
+            resolve(dataUrl);
+          } catch (e) {
+            reject(e);
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  window.mjKycStatusBadgeHtml = function (kyc) {
+    if (!kyc || (!kyc.idPhoto && !kyc.selfiePhoto && !kyc.idLast4)) {
+      return '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 text-[10px] font-black">🪪 KYC இல்லை</span>';
+    }
+    const st = String(kyc.status || "pending").toLowerCase();
+    if (st === "verified") {
+      return '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">🪪 KYC Verified</span>';
+    }
+    if (st === "rejected") {
+      return '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-400 text-[10px] font-black">❌ KYC Rejected</span>';
+    }
+    return '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">🪪 KYC Pending</span>';
+  };
+
+  // Friend Signup KYC HTML block (injected inside renderHubContent login form)
+  window.mjKycGetFriendSignupHtml = function () {
+    const d = window._mjFriendKycDraft || {};
+    return ''
+      + '<div class="p-3 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 space-y-2.5">'
+      + '  <div class="flex items-center justify-between gap-2">'
+      + '    <div class="text-xs font-black text-indigo-950">🪪 அடையாள சரிபார்ப்பு (Masked ID + Selfie KYC)</div>'
+      + '    <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-black">பாதுகாப்பானது</span>'
+      + '  </div>'
+      + '  <div class="text-[11px] font-bold text-indigo-900/90 leading-snug">'
+      + '    முதல் 8 இலக்கங்களை மறைத்த <b>Masked Aadhaar</b> (அல்லது Driving License / Voter ID) படம் + உங்கள் <b>Selfie</b> பதிவேற்றவும். முழு 12 இலக்க ஆதார் எண்ணை ஒருபோதும் உள்ளிட வேண்டாம்.'
+      + '  </div>'
+      + '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+      + '    <div>'
+      + '      <label class="block text-[11px] font-black text-slate-800 mb-1">அடையாள அட்டை வகை</label>'
+      + '      <select id="inpMjFriendKycType" onchange="window._mjFriendKycDraft.idType=this.value" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900">'
+      + '        <option value="Masked Aadhaar"' + (d.idType === "Masked Aadhaar" ? ' selected' : '') + '>Masked Aadhaar (கடைசி 4 இலக்கம்)</option>'
+      + '        <option value="Driving License"' + (d.idType === "Driving License" ? ' selected' : '') + '>Driving License</option>'
+      + '        <option value="Voter ID"' + (d.idType === "Voter ID" ? ' selected' : '') + '>Voter ID</option>'
+      + '      </select>'
+      + '    </div>'
+      + '    <div>'
+      + '      <label class="block text-[11px] font-black text-slate-800 mb-1">கடைசி 4 இலக்கம் (Last 4 Digits)</label>'
+      + '      <input id="inpMjFriendKycLast4" type="text" maxlength="12" inputmode="numeric" value="' + _esc(d.idLast4 || "") + '" oninput="this.value=window.mjKycSanitizeLast4(this.value,\'mjFriendKycWarn\');window._mjFriendKycDraft.idLast4=this.value;" placeholder="எ.கா: 4821" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '    </div>'
+      + '  </div>'
+      + '  <div id="mjFriendKycWarn" class="hidden p-2 rounded-xl bg-amber-100 border border-amber-400 text-[11px] font-extrabold text-amber-950"></div>'
+      + '  <div class="grid grid-cols-2 gap-2">'
+      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-indigo-400 text-center cursor-pointer hover:bg-indigo-50">'
+      + '      <div class="text-[11px] font-black text-indigo-900">🪪 Masked ID படம்</div>'
+      + '      <div id="mjFriendKycIdLabel" class="text-[10px] font-bold text-slate-500 mt-0.5">' + (d.idPhoto ? '✅ பதிவேற்றப்பட்டது' : 'படம் தேர்வு செய்') + '</div>'
+      + '      <input id="inpMjFriendKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'id\',this)" class="hidden" />'
+      + '      <img id="imgMjFriendKycIdPrev" src="' + (d.idPhoto || '') + '" class="' + (d.idPhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
+      + '    </label>'
+      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer hover:bg-emerald-50">'
+      + '      <div class="text-[11px] font-black text-emerald-900">🤳 நேரடி Selfie</div>'
+      + '      <div id="mjFriendKycSelfieLabel" class="text-[10px] font-bold text-slate-500 mt-0.5">' + (d.selfiePhoto ? '✅ பதிவேற்றப்பட்டது' : 'Selfie எடு / தேர்வு') + '</div>'
+      + '      <input id="inpMjFriendKycSelfieFile" type="file" accept="image/*" capture="user" onchange="window.mjKycHandleFile(\'friend\',\'selfie\',this)" class="hidden" />'
+      + '      <img id="imgMjFriendKycSelfiePrev" src="' + (d.selfiePhoto || '') + '" class="' + (d.selfiePhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
+      + '    </label>'
+      + '  </div>'
+      + '  <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-indigo-200 text-[10px] font-bold text-slate-700 cursor-pointer">'
+      + '    <input id="chkMjFriendKycConsent" type="checkbox"' + (d.consent ? ' checked' : '') + ' onchange="window._mjFriendKycDraft.consent=this.checked" class="mt-0.5 w-4 h-4 accent-indigo-600" />'
+      + '    <span>எனது அடையாள சரிபார்ப்பிற்காக Masked ID மற்றும் Selfie-ஐ சுய விருப்பத்துடன் வழங்குகிறேன்.</span>'
+      + '  </label>'
+      + '</div>';
+  };
+
+  window.mjKycHandleFile = async function (scope, kind, inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await window.mjKycCompressImage(file, kind === "selfie" ? 520 : 680, 0.68);
+      if (scope === "friend") {
+        if (kind === "id") {
+          window._mjFriendKycDraft.idPhoto = dataUrl;
+          const img = document.getElementById("imgMjFriendKycIdPrev");
+          const lbl = document.getElementById("mjFriendKycIdLabel");
+          if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+          if (lbl) lbl.textContent = "✅ பதிவேற்றப்பட்டது";
+        } else {
+          window._mjFriendKycDraft.selfiePhoto = dataUrl;
+          const img = document.getElementById("imgMjFriendKycSelfiePrev");
+          const lbl = document.getElementById("mjFriendKycSelfieLabel");
+          if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+          if (lbl) lbl.textContent = "✅ பதிவேற்றப்பட்டது";
+        }
+      } else {
+        if (kind === "id") {
+          window._mjCustKycDraft.idPhoto = dataUrl;
+          const img = document.getElementById("imgMjCustKycIdPrev");
+          const lbl = document.getElementById("mjCustKycIdLabel");
+          if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+          if (lbl) lbl.textContent = "✅ பதிவேற்றப்பட்டது";
+        } else {
+          window._mjCustKycDraft.selfiePhoto = dataUrl;
+          const img = document.getElementById("imgMjCustKycSelfiePrev");
+          const lbl = document.getElementById("mjCustKycSelfieLabel");
+          if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+          if (lbl) lbl.textContent = "✅ பதிவேற்றப்பட்டது";
+        }
+        window._mjCustKycDraft.status = "pending";
+      }
+      if (typeof showToast === "function") showToast("✅ படம் சுருக்கி தயாரிக்கப்பட்டது!", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ படத்தை ஏற்ற முடியவில்லை: " + (e.message || ""), "error");
+    }
+  };
+
+  window.mjKycValidateAndBuildFriendPayload = function () {
+    const d = window._mjFriendKycDraft || {};
+    const typeEl = document.getElementById("inpMjFriendKycType");
+    const last4El = document.getElementById("inpMjFriendKycLast4");
+    const consentEl = document.getElementById("chkMjFriendKycConsent");
+    const idType = (typeEl ? typeEl.value : d.idType) || "Masked Aadhaar";
+    const idLast4 = window.mjKycSanitizeLast4(last4El ? last4El.value : d.idLast4);
+    const consent = consentEl ? !!consentEl.checked : !!d.consent;
+    if (!d.idPhoto) {
+      return { ok: false, error: "🪪 தயவுசெய்து Masked ID (முதல் 8 இலக்கம் மறைத்த ஆதார் / DL / Voter ID) படத்தைப் பதிவேற்றவும்." };
+    }
+    if (!d.selfiePhoto) {
+      return { ok: false, error: "🤳 தயவுசெய்து உங்கள் நேரடி Selfie படத்தைப் பதிவேற்றவும்." };
+    }
+    if (!consent) {
+      return { ok: false, error: "☑️ KYC சம்மதப் பெட்டியை (Consent Checkbox) டிக் செய்யவும்." };
+    }
+    return {
+      ok: true,
+      kyc: {
+        idType: idType,
+        idLast4: idLast4,
+        idPhoto: d.idPhoto,
+        selfiePhoto: d.selfiePhoto,
+        consent: true,
+        status: "pending",
+        submittedAt: new Date().toISOString()
+      }
+    };
+  };
+
+  window.mjKycClearCustomerDraft = function () {
+    window._mjCustKycDraft = { idType: "Masked Aadhaar", idLast4: "", idPhoto: "", selfiePhoto: "", consent: false, status: "pending" };
+    const t = document.getElementById("inpMjCustKycType");
+    const l = document.getElementById("inpMjCustKycLast4");
+    const c = document.getElementById("chkMjCustKycConsent");
+    const i1 = document.getElementById("imgMjCustKycIdPrev");
+    const i2 = document.getElementById("imgMjCustKycSelfiePrev");
+    const lb1 = document.getElementById("mjCustKycIdLabel");
+    const lb2 = document.getElementById("mjCustKycSelfieLabel");
+    if (t) t.value = "Masked Aadhaar";
+    if (l) l.value = "";
+    if (c) c.checked = false;
+    if (i1) { i1.src = ""; i1.classList.add("hidden"); }
+    if (i2) { i2.src = ""; i2.classList.add("hidden"); }
+    if (lb1) lb1.textContent = "படம் தேர்வு செய்";
+    if (lb2) lb2.textContent = "Selfie எடு / தேர்வு";
+  };
+
+  window.mjKycGetCustomerPayloadIfAny = function () {
+    const d = window._mjCustKycDraft || {};
+    const typeEl = document.getElementById("inpMjCustKycType");
+    const last4El = document.getElementById("inpMjCustKycLast4");
+    const consentEl = document.getElementById("chkMjCustKycConsent");
+    const idType = (typeEl ? typeEl.value : d.idType) || "Masked Aadhaar";
+    const idLast4 = window.mjKycSanitizeLast4(last4El ? last4El.value : d.idLast4);
+    const consent = consentEl ? !!consentEl.checked : !!d.consent;
+    if (!d.idPhoto && !d.selfiePhoto && !idLast4) return null;
+    return {
+      idType: idType,
+      idLast4: idLast4,
+      idPhoto: d.idPhoto || "",
+      selfiePhoto: d.selfiePhoto || "",
+      consent: consent,
+      status: d.status || "pending",
+      submittedAt: d.submittedAt || new Date().toISOString()
+    };
+  };
+
+  window.mjKycMountCustomerBox = function () {
+    if (document.getElementById("mjCustKycBox")) return;
+    const phoneInp = document.getElementById("inpClientPhone");
+    if (!phoneInp) return;
+    const gridEl = phoneInp.closest(".grid");
+    if (!gridEl || !gridEl.parentElement) return;
+    const box = document.createElement("details");
+    box.id = "mjCustKycBox";
+    box.className = "mt-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 p-2.5";
+    box.innerHTML = ''
+      + '<summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-black text-indigo-950">'
+      + '  <span>🪪 வாடிக்கையாளர் KYC சரிபார்ப்பு (Masked ID + Selfie — விருப்பம் / Optional)</span>'
+      + '  <span class="text-[10px] font-extrabold text-indigo-700">திற / மூடு ▾</span>'
+      + '</summary>'
+      + '<div class="mt-2.5 space-y-2">'
+      + '  <div class="text-[10px] font-bold text-indigo-900">விருப்பத்திற்குரியது (Optional): முதல் 8 இலக்கங்களை மறைத்த Masked Aadhaar (அல்லது DL/Voter ID) + Selfie. முழு 12 இலக்க ஆதார் எண்ணை சேமிக்க வேண்டாம்.</div>'
+      + '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+      + '    <select id="inpMjCustKycType" onchange="window._mjCustKycDraft.idType=this.value" class="w-full px-2.5 py-1.5 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900">'
+      + '      <option value="Masked Aadhaar">Masked Aadhaar (கடைசி 4 இலக்கம்)</option>'
+      + '      <option value="Driving License">Driving License</option>'
+      + '      <option value="Voter ID">Voter ID</option>'
+      + '    </select>'
+      + '    <input id="inpMjCustKycLast4" type="text" maxlength="12" inputmode="numeric" oninput="this.value=window.mjKycSanitizeLast4(this.value,\'mjCustKycWarn\');window._mjCustKycDraft.idLast4=this.value;" placeholder="கடைசி 4 இலக்கம் மட்டும் (எ.கா: 4821)" class="w-full px-2.5 py-1.5 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '  </div>'
+      + '  <div id="mjCustKycWarn" class="hidden p-1.5 rounded-lg bg-amber-100 border border-amber-400 text-[10px] font-extrabold text-amber-950"></div>'
+      + '  <div class="grid grid-cols-2 gap-2">'
+      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-indigo-400 text-center cursor-pointer">'
+      + '      <div class="text-[11px] font-black text-indigo-900">🪪 Masked ID படம்</div>'
+      + '      <div id="mjCustKycIdLabel" class="text-[10px] font-bold text-slate-500">படம் தேர்வு செய்</div>'
+      + '      <input id="inpMjCustKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'id\',this)" class="hidden" />'
+      + '      <img id="imgMjCustKycIdPrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
+      + '    </label>'
+      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer">'
+      + '      <div class="text-[11px] font-black text-emerald-900">🤳 வாடிக்கையாளர் Selfie</div>'
+      + '      <div id="mjCustKycSelfieLabel" class="text-[10px] font-bold text-slate-500">Selfie எடு / தேர்வு</div>'
+      + '      <input id="inpMjCustKycSelfieFile" type="file" accept="image/*" capture="user" onchange="window.mjKycHandleFile(\'customer\',\'selfie\',this)" class="hidden" />'
+      + '      <img id="imgMjCustKycSelfiePrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
+      + '    </label>'
+      + '  </div>'
+      + '  <div class="flex flex-wrap items-center justify-between gap-2">'
+      + '    <label class="flex items-center gap-1.5 text-[10px] font-bold text-slate-700 cursor-pointer">'
+      + '      <input id="chkMjCustKycConsent" type="checkbox" onchange="window._mjCustKycDraft.consent=this.checked" class="w-3.5 h-3.5 accent-indigo-600" />'
+      + '      <span>வாடிக்கையாளர் சுய விருப்பத்துடன் KYC வழங்கினார்</span>'
+      + '    </label>'
+      + '    <button type="button" onclick="window.mjKycClearCustomerDraft()" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-black cursor-pointer">🧹 அழி</button>'
+      + '  </div>'
+      + '</div>';
+    gridEl.insertAdjacentElement("afterend", box);
+  };
+
+  // Master App KYC Review & Verify Modal (supports both Friend User & Customer records)
+  window.mjOpenMasterKycReview = function (targetType, targetId, displayName, phone, kycObj) {
+    let modal = document.getElementById("mjMasterKycReviewModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjMasterKycReviewModal";
+      modal.className = "fixed inset-0 z-[10050] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      document.body.appendChild(modal);
+    }
+    const k = kycObj || {};
+    const hasData = !!(k.idPhoto || k.selfiePhoto || k.idLast4);
+    const dt = k.submittedAt ? new Date(k.submittedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
+    const isMaster = (typeof IS_FRIEND_APP_MODE === "undefined" || !IS_FRIEND_APP_MODE);
+
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border-2 border-indigo-400 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div>'
+      + '      <div class="text-sm font-black">🪪 KYC சரிபார்ப்புப் பலகம் (Master Verify Panel)</div>'
+      + '      <div class="text-[11px] font-bold text-indigo-200">' + _esc(displayName) + (phone ? (' • ' + _esc(phone)) : '') + '</div>'
+      + '    </div>'
+      + '    <button type="button" onclick="window.mjCloseMasterKycReview()" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 max-h-[75vh] overflow-y-auto">'
+      + '    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200">'
+      + '      <div class="text-xs font-black text-slate-800">வகை: <span class="text-indigo-800">' + _esc(k.idType || "—") + '</span> • கடைசி 4 இலக்கம்: <span class="text-amber-800">' + (k.idLast4 ? ('XXXX-XXXX-' + _esc(k.idLast4)) : '—') + '</span></div>'
+      + '      <div>' + window.mjKycStatusBadgeHtml(k) + '</div>'
+      + '    </div>'
+      + '    <div class="text-[11px] font-bold text-slate-500">சமர்ப்பித்த நேரம்: ' + _esc(dt) + (k.consent ? ' • ✅ Consent உறுதி செய்யப்பட்டது' : '') + (k.rejectReason ? (' • காரணம்: <b class="text-rose-700">' + _esc(k.rejectReason) + '</b>') : '') + '</div>'
+      + (hasData
+          ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+            + '  <div class="p-2 rounded-2xl bg-indigo-50/60 border border-indigo-200">'
+            + '    <div class="text-[11px] font-black text-indigo-900 mb-1.5">🪪 Masked ID ஆவணம்</div>'
+            + (k.idPhoto
+                ? '<img src="' + k.idPhoto + '" class="w-full max-h-60 object-contain rounded-xl bg-white border border-indigo-200" />'
+                : '<div class="p-6 text-center text-xs font-bold text-slate-400">படம் இல்லை</div>')
+            + '  </div>'
+            + '  <div class="p-2 rounded-2xl bg-emerald-50/60 border border-emerald-200">'
+            + '    <div class="text-[11px] font-black text-emerald-900 mb-1.5">🤳 நேரடி Selfie</div>'
+            + (k.selfiePhoto
+                ? '<img src="' + k.selfiePhoto + '" class="w-full max-h-60 object-contain rounded-xl bg-white border border-emerald-200" />'
+                : '<div class="p-6 text-center text-xs font-bold text-slate-400">Selfie இல்லை</div>')
+            + '  </div>'
+            + '</div>'
+          : '<div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs font-black text-amber-900">இந்தப் பயனர் இன்னும் Masked ID / Selfie KYC பதிவேற்றவில்லை.</div>')
+      + (isMaster && hasData
+          ? '<div class="space-y-2 pt-2 border-t border-slate-200">'
+            + '  <input id="inpMjMasterKycRejectReason" type="text" placeholder="நிராகரித்தால் காரணம் (விருப்பம் — எ.கா: படம் தெளிவாக இல்லை)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900" />'
+            + '  <div class="grid grid-cols-2 gap-2">'
+            + '    <button type="button" onclick="window.mjSaveMasterKycDecision(\'' + _esc(targetType) + '\',\'' + _esc(targetId) + '\',\'verified\')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">✅ KYC அங்கீகரி (Verify)</button>'
+            + '    <button type="button" onclick="window.mjSaveMasterKycDecision(\'' + _esc(targetType) + '\',\'' + _esc(targetId) + '\',\'rejected\')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow cursor-pointer">❌ நிராகரி (Reject)</button>'
+            + '  </div>'
+            + '</div>'
+          : '')
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjCloseMasterKycReview = function () {
+    const m = document.getElementById("mjMasterKycReviewModal");
+    if (m) m.classList.add("hidden");
+  };
+
+  window.mjSaveMasterKycDecision = async function (targetType, targetId, decision) {
+    if (typeof mjDb === "undefined" || !mjDb) {
+      if (typeof showToast === "function") showToast("📶 Cloud இணைப்பு இல்லை!", "error");
+      return;
+    }
+    const reasonEl = document.getElementById("inpMjMasterKycRejectReason");
+    const reason = reasonEl ? String(reasonEl.value || "").trim() : "";
+    try {
+      if (targetType === "friend") {
+        const updateObj = {
+          isFriendUserProfile: true,
+          kyc: {
+            status: decision,
+            reviewedAt: new Date().toISOString(),
+            rejectReason: decision === "rejected" ? reason : ""
+          }
+        };
+        if (decision === "verified") {
+          updateObj.verified = true;
+          updateObj.verifiedAt = new Date().toISOString();
+        }
+        await mjDb.collection("panchangam_years").doc("friend_user_" + targetId).set(updateObj, { merge: true });
+        if (typeof window.mjRefreshMasterFriendUsers === "function") window.mjRefreshMasterFriendUsers();
+      } else {
+        await mjDb.collection("clients").doc(targetId).set({
+          kyc: {
+            status: decision,
+            reviewedAt: new Date().toISOString(),
+            rejectReason: decision === "rejected" ? reason : ""
+          }
+        }, { merge: true });
+      }
+      window.mjCloseMasterKycReview();
+      if (typeof showToast === "function") {
+        showToast(decision === "verified" ? "✅ KYC வெற்றிகரமாக அங்கீகரிக்கப்பட்டது!" : "❌ KYC நிராகரிக்கப்பட்டது!", decision === "verified" ? "success" : "error");
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ KYC சேமிப்புப் பிழை: " + (e.message || ""), "error");
+    }
+  };
+
+  window.mjOpenFriendKycByPhone = function (phone) {
+    const arr = window._mjMasterFriendUsersCache || [];
+    const u = arr.find(function (x) { return String(x.phone) === String(phone); });
+    if (!u) return;
+    window.mjOpenMasterKycReview("friend", u.phone, u.name || u.phone, u.phone, u.kyc || null);
+  };
+
+  window.mjOpenCustomerKycById = function (docId) {
+    const arr = (typeof mjLastLoadedClients !== "undefined" && Array.isArray(mjLastLoadedClients)) ? mjLastLoadedClients : [];
+    const c = arr.find(function (x) { return String(x.id) === String(docId); });
+    if (!c) return;
+    window.mjOpenMasterKycReview("customer", c.id, c.name || c.phone || "வாடிக்கையாளர்", c.phone || "", c.kyc || null);
+  };
+
+  // Mount Optional Customer KYC UI on DOM ready
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", window.mjKycMountCustomerBox);
+    } else {
+      window.mjKycMountCustomerBox();
+    }
+  }
+})();
+</script>
+
+
+<script id="mjFreeProToolsScript">
+(function () {
+  if (window._mjFreeProToolsLoaded) return;
+  window._mjFreeProToolsLoaded = true;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // 1. 1-Click WhatsApp KYC Status Reply URL Builder
+  window.mjBuildKycWaUrl = function (phone, name, decision, reason) {
+    const cleanPhone = String(phone || "").replace(/\D/g, "").slice(-10);
+    if (!cleanPhone) return "";
+    const nm = name || "நண்பரே";
+    let msg = "";
+    if (decision === "verified") {
+      msg = "வணக்கம் " + nm + ", உங்கள் முருகேசன் ஜோதிடம் ஆப் KYC மற்றும் கணக்கு வெற்றிகரமாக அங்கீகரிக்கப்பட்டது (Verified). இனி நீங்கள் ஆப்பைப் பயன்படுத்தலாம். — ஜெ. கரண் BE, DA.";
+    } else {
+      msg = "வணக்கம் " + nm + ", உங்கள் முருகேசன் ஜோதிடம் KYC சரிபார்ப்பில் திருத்தம் தேவை" + (reason ? (" (" + reason + ")") : "") + ". தயவுசெய்து ஆப்பிலேயே தெளிவான Masked ID மற்றும் Selfie-ஐ மீண்டும் பதிவேற்றவும். — ஜெ. கரண் BE, DA.";
+    }
+    return "https://wa.me/91" + cleanPhone + "?text=" + encodeURIComponent(msg);
+  };
+
+  // Enhance Master KYC Review Modal with 1-Click WhatsApp Status Reply buttons
+  if (typeof window.mjOpenMasterKycReview === "function") {
+    const _origOpenReview = window.mjOpenMasterKycReview;
+    window.mjOpenMasterKycReview = function (targetType, targetId, displayName, phone, kycObj) {
+      _origOpenReview(targetType, targetId, displayName, phone, kycObj);
+      const modal = document.getElementById("mjMasterKycReviewModal");
+      if (!modal || !phone) return;
+      const bodyWrap = modal.querySelector(".overflow-y-auto");
+      if (!bodyWrap || bodyWrap.querySelector("#mjMasterKycWaBar")) return;
+      const k = kycObj || {};
+      const waOk = window.mjBuildKycWaUrl(phone, displayName, "verified", "");
+      const waRej = window.mjBuildKycWaUrl(phone, displayName, "rejected", k.rejectReason || "");
+      const bar = document.createElement("div");
+      bar.id = "mjMasterKycWaBar";
+      bar.className = "pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2";
+      bar.innerHTML = ''
+        + '<span class="text-[10px] font-black text-slate-600">💬 WhatsApp தகவல்:</span>'
+        + '<a href="' + waOk + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-900 border border-green-400 text-[11px] font-black">✅ Approved WA</a>'
+        + '<a href="' + waRej + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-[11px] font-black">📤 Re-upload WA</a>';
+      bodyWrap.appendChild(bar);
+    };
+  }
+
+  // 2. Friend App Post-Login KYC Status & Re-Upload Banner + Modal
+  window.mjKycGetFriendHubBannerHtml = function (user) {
+    if (!user || !user.phone) return "";
+    const k = window._mjUserKyc || null;
+    if (k && k.status === "verified") {
+      return '<div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-2 text-xs font-black text-emerald-900">'
+        + '<span>🪪 உங்கள் Masked ID + Selfie KYC அங்கீகரிக்கப்பட்டது (Verified)</span>'
+        + '<span>✅</span></div>';
+    }
+    if (k && k.status === "rejected") {
+      return '<div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-400 space-y-2">'
+        + '<div class="text-xs font-black text-rose-900">❌ உங்கள் KYC நிராகரிக்கப்பட்டது' + (k.rejectReason ? (': ' + _esc(k.rejectReason)) : '') + '</div>'
+        + '<button type="button" onclick="window.mjOpenFriendKycReuploadModal(\'' + _esc(user.phone) + '\')" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow cursor-pointer">📤 தெளிவான Masked ID + Selfie மீண்டும் பதிவேற்று</button>'
+        + '</div>';
+    }
+    if (k && (k.idPhoto || k.selfiePhoto)) {
+      return '<div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2">'
+        + '<span class="text-[11px] font-black text-amber-950">⏳ உங்கள் KYC Master சரிபார்ப்பில் உள்ளது (Pending)</span>'
+        + '<button type="button" onclick="window.mjOpenFriendKycReuploadModal(\'' + _esc(user.phone) + '\')" class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[10px] font-black cursor-pointer">🔄 மாற்று</button>'
+        + '</div>';
+    }
+    return '<div class="p-3 rounded-2xl bg-indigo-50 border-2 border-indigo-300 flex flex-wrap items-center justify-between gap-2">'
+      + '<span class="text-xs font-black text-indigo-950">🪪 KYC இன்னும் பதிவேற்றப்படவில்லை</span>'
+      + '<button type="button" onclick="window.mjOpenFriendKycReuploadModal(\'' + _esc(user.phone) + '\')" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-black cursor-pointer">📤 KYC பதிவேற்று</button>'
+      + '</div>';
+  };
+
+  window.mjOpenFriendKycReuploadModal = function (phone) {
+    let modal = document.getElementById("mjFriendKycReuploadModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjFriendKycReuploadModal";
+      modal.className = "fixed inset-0 z-[10060] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      document.body.appendChild(modal);
+    }
+    const signupHtml = (typeof window.mjKycGetFriendSignupHtml === "function") ? window.mjKycGetFriendSignupHtml() : "";
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-indigo-400 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">📤 KYC பதிவேற்றம் / புதுப்பிப்பு</div>'
+      + '    <button type="button" onclick="document.getElementById(\'mjFriendKycReuploadModal\')?.classList.add(\'hidden\')" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3">'
+      +      signupHtml
+      + '    <div id="mjFriendKycReupErr" class="hidden p-2 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center"></div>'
+      + '    <button id="btnMjFriendKycReupSave" type="button" onclick="window.mjSubmitFriendKycReupload(\'' + _esc(phone) + '\')" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">☁️ KYC சேமி &amp; சரிபார்ப்பிற்கு அனுப்பு</button>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjSubmitFriendKycReupload = async function (phone) {
+    const errEl = document.getElementById("mjFriendKycReupErr");
+    const btnEl = document.getElementById("btnMjFriendKycReupSave");
+    if (errEl) errEl.classList.add("hidden");
+    const res = (typeof window.mjKycValidateAndBuildFriendPayload === "function") ? window.mjKycValidateAndBuildFriendPayload() : { ok: false, error: "KYC module missing" };
+    if (!res.ok) {
+      if (errEl) { errEl.textContent = res.error; errEl.classList.remove("hidden"); }
+      return;
+    }
+    if (typeof mjDb === "undefined" || !mjDb) {
+      if (errEl) { errEl.textContent = "📶 Cloud இணைப்பு இல்லை! Internet ON செய்து முயற்சிக்கவும்."; errEl.classList.remove("hidden"); }
+      return;
+    }
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ சேமிக்கிறது..."; }
+    try {
+      await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+        isFriendUserProfile: true,
+        kyc: res.kyc
+      }, { merge: true });
+      window._mjUserKyc = res.kyc;
+      document.getElementById("mjFriendKycReuploadModal")?.classList.add("hidden");
+      if (typeof showToast === "function") showToast("✅ உங்கள் புதிய KYC Master சரிபார்ப்பிற்கு அனுப்பப்பட்டது!", "success");
+    } catch (e) {
+      if (errEl) { errEl.textContent = "⚠️ சேமிக்க முடியவில்லை: " + (e.message || ""); errEl.classList.remove("hidden"); }
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = "☁️ KYC சேமி & சரிபார்ப்பிற்கு அனுப்பு"; }
+    }
+  };
+
+  // 3. Customer Consultation Notes & Visit History
+  window._mjLoadedCustNotes = [];
+
+  window.mjRenderCustomerNotesHistory = function () {
+    const listEl = document.getElementById("mjCustNotesHistoryList");
+    if (!listEl) return;
+    const notes = Array.isArray(window._mjLoadedCustNotes) ? window._mjLoadedCustNotes : [];
+    if (!notes.length) {
+      listEl.innerHTML = '<div class="text-[10px] font-bold text-slate-500">முந்தைய ஆலோசனை குறிப்புகள் இல்லை.</div>';
+      return;
+    }
+    listEl.innerHTML = notes.slice().reverse().map(function (n) {
+      const dt = n.date ? new Date(n.date).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+      return '<div class="p-2 rounded-xl bg-white border border-amber-200 space-y-0.5">'
+        + '<div class="text-[10px] font-black text-amber-800">🗓️ ' + _esc(dt) + '</div>'
+        + '<div class="text-xs font-bold text-slate-800 whitespace-pre-wrap">' + _esc(n.text) + '</div>'
+        + '</div>';
+    }).join("");
+  };
+
+  window.mjLoadCustomerNotes = function (notesArr) {
+    window._mjLoadedCustNotes = Array.isArray(notesArr) ? notesArr.slice() : [];
+    const ta = document.getElementById("inpMjCustNoteText");
+    if (ta) ta.value = "";
+    window.mjRenderCustomerNotesHistory();
+    const box = document.getElementById("mjCustNotesBox");
+    if (box && window._mjLoadedCustNotes.length > 0) box.open = true;
+  };
+
+  window.mjGetCustomerNotesForSave = function () {
+    const base = Array.isArray(window._mjLoadedCustNotes) ? window._mjLoadedCustNotes.slice() : [];
+    const ta = document.getElementById("inpMjCustNoteText");
+    const txt = ta ? String(ta.value || "").trim() : "";
+    if (txt) {
+      base.push({ date: new Date().toISOString(), text: txt });
+      window._mjLoadedCustNotes = base.slice();
+      if (ta) ta.value = "";
+      setTimeout(window.mjRenderCustomerNotesHistory, 50);
+    }
+    return base.length ? base : null;
+  };
+
+  // 4. 1-Click All Clients Backup Export (Excel CSV with UTF-8 BOM & Full JSON)
+  window.mjBuildClientsCsv = function (clients) {
+    const cols = ["Name", "Phone", "DOB", "TOB", "Gender", "Father", "Mother", "Town", "District", "KYC_Type", "KYC_Last4", "KYC_Status", "Notes_Count", "Latest_Note", "Saved_At"];
+    const q = function (v) {
+      const s = String(v == null ? "" : v).replace(/\r?\n/g, " ");
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    const rows = [cols.map(q).join(",")];
+    (clients || []).forEach(function (c) {
+      const k = c.kyc || {};
+      const notes = Array.isArray(c.consultNotes) ? c.consultNotes : [];
+      const latest = notes.length ? notes[notes.length - 1].text : "";
+      rows.push([
+        c.name || "", c.phone || "", c.dob || "", c.tob || "", c.gender || "",
+        c.father || "", c.mother || "", c.town || "", c.district || "",
+        k.idType || "", k.idLast4 || "", k.status || "",
+        String(notes.length), latest, c.savedAt || ""
+      ].map(q).join(","));
+    });
+    return "\uFEFF" + rows.join("\r\n");
+  };
+
+  window.mjExportAllClientsBackup = async function (fmt) {
+    let clients = [];
+    let src = "Local";
+    if (typeof mjDb !== "undefined" && mjDb) {
+      try {
+        const snap = await mjDb.collection("clients").get();
+        snap.forEach(function (doc) {
+          const d = doc.data();
+          if (d) clients.push(Object.assign({ id: doc.id }, d));
+        });
+        src = "Firebase Cloud";
+      } catch (e) {}
+    }
+    if (!clients.length && typeof mjGetLocalClients === "function") {
+      clients = mjGetLocalClients() || [];
+    }
+    if (!clients.length) {
+      if (typeof showToast === "function") showToast("ℹ️ Backup எடுக்க வாடிக்கையாளர் பதிவுகள் எதுவும் இல்லை.", "error");
+      return;
+    }
+    const stamp = new Date().toISOString().slice(0, 10);
+    let content = "", mime = "", fname = "";
+    if (fmt === "csv") {
+      content = window.mjBuildClientsCsv(clients);
+      mime = "text/csv;charset=utf-8";
+      fname = "Murugesan_Clients_Backup_" + stamp + ".csv";
+    } else {
+      content = JSON.stringify({ exportedAt: new Date().toISOString(), source: src, count: clients.length, clients: clients }, null, 2);
+      mime = "application/json;charset=utf-8";
+      fname = "Murugesan_Clients_Backup_" + stamp + ".json";
+    }
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+    if (typeof showToast === "function") showToast("✅ " + clients.length + " வாடிக்கையாளர்கள் (" + src + ") Backup பதிவிறக்கம் ஆனது!", "success");
+  };
+
+  // Mount Consultation Notes Box & Backup Buttons cleanly
+  window.mjMountFreeProUi = function () {
+    const kycBox = document.getElementById("mjCustKycBox");
+    if (kycBox && !document.getElementById("mjCustNotesBox")) {
+      const nBox = document.createElement("details");
+      nBox.id = "mjCustNotesBox";
+      nBox.className = "mt-2 rounded-2xl bg-amber-50/80 border border-amber-300 p-2.5";
+      nBox.innerHTML = ''
+        + '<summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-black text-amber-950">'
+        + '  <span>📝 ஆலோசனை குறிப்பு &amp; வரலாறு (Consultation Notes &amp; History)</span>'
+        + '  <span class="text-[10px] font-extrabold text-amber-800">திற / மூடு ▾</span>'
+        + '</summary>'
+        + '<div class="mt-2 space-y-2">'
+        + '  <textarea id="inpMjCustNoteText" rows="2" placeholder="இன்றைய பலன் / பரிகாரம் / குறிப்பு எழுதுங்கள்... (சேமிக்கும்போது வரலாற்றில் சேரும்)" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-amber-500"></textarea>'
+        + '  <div class="text-[10px] font-black text-amber-900">📜 முந்தைய ஆலோசனை வரலாறு:</div>'
+        + '  <div id="mjCustNotesHistoryList" class="space-y-1.5 max-h-40 overflow-y-auto"><div class="text-[10px] font-bold text-slate-500">முந்தைய ஆலோசனை குறிப்புகள் இல்லை.</div></div>'
+        + '</div>';
+      kycBox.insertAdjacentElement("afterend", nBox);
+    }
+
+    // Add 1-Click Backup buttons right below Customer Notes Box
+    const anchor = document.getElementById("mjCustNotesBox") || kycBox;
+    if (anchor && !document.getElementById("mjClientsBackupBar")) {
+      const bar = document.createElement("div");
+      bar.id = "mjClientsBackupBar";
+      bar.className = "mt-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-200/80";
+      bar.innerHTML = ''
+        + '<span class="text-[10px] font-black text-emerald-950">💾 வாடிக்கையாளர் Backup (1-Click):</span>'
+        + '<div class="flex items-center gap-1.5">'
+        + '  <button type="button" onclick="window.mjExportAllClientsBackup(\'csv\')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-400 text-[11px] font-black cursor-pointer">📊 Excel (CSV)</button>'
+        + '  <button type="button" onclick="window.mjExportAllClientsBackup(\'json\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-[11px] font-black cursor-pointer">📥 JSON Backup</button>'
+        + '</div>';
+      anchor.insertAdjacentElement("afterend", bar);
+    }
+  };
+
+  if (typeof document !== "undefined") {
+    const _runMount = function () { setTimeout(window.mjMountFreeProUi, 80); };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", _runMount);
+    } else {
+      _runMount();
+    }
+  }
 })();
 </script>
 
