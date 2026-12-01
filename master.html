@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.96: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.97: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -753,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.96</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.97</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -20024,6 +20024,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + '      <p class="text-[11px] font-bold text-slate-600">குறிப்பிட்ட கணக்கிற்கு OTP &amp; Payment இல்லாமல் நேரடியாக Open அல்லது Close செய்யவும்</p>'
           + '    </div>'
           + '    <div class="flex items-center gap-1.5">'
+          + '      <button id="btnMjMasterCloudAuthPill" type="button" onclick="window.mjEnsureMasterCloudAuth(true)" class="px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-400 text-[11px] font-black cursor-pointer">🔑 Owner Sign-In</button>'
           + '      <button type="button" onclick="window.mjRefreshMasterFriendUsers()" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-xs font-black cursor-pointer">🔄 Refresh</button>'
           + '      <button type="button" onclick="window.mjCloseMasterFriendUsers()" class="px-3 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black cursor-pointer">✕ மூடு</button>'
           + '    </div>'
@@ -20135,6 +20136,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           .onSnapshot(applySnap, function () {});
       }
 
+      window.mjRemoveMasterUserCacheItem = function (phone) {
+        _usersList = _usersList.filter(function (x) { return String(x.phone) !== String(phone); });
+        window._mjMasterFriendUsersCache = _usersList;
+        const badge = document.getElementById("mjTopFriendUsersCount");
+        if (badge) badge.textContent = String(_usersList.length);
+        renderUsersList();
+      };
+
       window.mjPatchMasterUserCacheItem = function (phone, patchObj) {
         const idx = _usersList.findIndex(function (x) { return String(x.phone) === String(phone); });
         if (idx !== -1) {
@@ -20162,6 +20171,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const modal = ensureMasterUsersModal();
         startListener();
         renderUsersList();
+        if (typeof window.mjRefreshMasterCloudAuthPill === "function") window.mjRefreshMasterCloudAuthPill();
         modal.classList.remove("hidden");
       };
 
@@ -23035,7 +23045,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.96 owner settings if present
+      // Migrate legacy v26.97 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23608,11 +23618,68 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (act && typeof act.cb === "function") act.cb(reason);
   };
 
-  // Override mjToggleBlockFriendPhone to use Reason Picker when blocking
+  const OWNER_EMAIL_DEFAULT = "karan812291@gmail.com";
+
+  window.mjRefreshMasterCloudAuthPill = function () {
+    const btn = document.getElementById("btnMjMasterCloudAuthPill");
+    if (!btn) return;
+    const cu = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null;
+    const em = (cu && cu.email) ? String(cu.email).trim().toLowerCase() : "";
+    if (em === OWNER_EMAIL_DEFAULT) {
+      btn.textContent = "✅ Owner Cloud";
+      btn.className = "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400 text-[11px] font-black cursor-pointer";
+      btn.title = "Signed in: " + em;
+    } else {
+      btn.textContent = "🔑 Owner Sign-In";
+      btn.className = "px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-400 text-[11px] font-black cursor-pointer";
+      btn.title = "Cloud மாற்றங்களுக்கு Owner Gmail (karan812291@gmail.com) உள்நுழையவும்";
+    }
+  };
+
+  window.mjEnsureMasterCloudAuth = async function (forcePrompt) {
+    if (typeof firebase === "undefined" || !firebase.auth) return true;
+    try {
+      const auth = firebase.auth();
+      const cu = auth.currentUser;
+      const em = (cu && cu.email) ? String(cu.email).trim().toLowerCase() : "";
+      if (em === OWNER_EMAIL_DEFAULT && !forcePrompt) {
+        window.mjRefreshMasterCloudAuthPill();
+        return true;
+      }
+      if (em === OWNER_EMAIL_DEFAULT && forcePrompt) {
+        if (typeof showToast === "function") showToast("✅ Owner Google (" + em + ") ஏற்கனவே இணைக்கப்பட்டுள்ளது!", "success");
+        window.mjRefreshMasterCloudAuthPill();
+        return true;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account", login_hint: OWNER_EMAIL_DEFAULT });
+      const res = await auth.signInWithPopup(provider);
+      const signedEmail = (res && res.user && res.user.email) ? String(res.user.email).trim().toLowerCase() : "";
+      window.mjRefreshMasterCloudAuthPill();
+      if (signedEmail !== OWNER_EMAIL_DEFAULT) {
+        if (typeof showToast === "function") showToast("❌ Owner கணக்கு (" + OWNER_EMAIL_DEFAULT + ") மூலம் உள்நுழையவும்!", "error");
+        return false;
+      }
+      if (typeof showToast === "function") showToast("✅ Owner Cloud இணைக்கப்பட்டது (" + signedEmail + ")", "success");
+      return true;
+    } catch (err) {
+      window.mjRefreshMasterCloudAuthPill();
+      if (typeof showToast === "function") showToast("🔑 Owner Google Sign-In தேவை (" + (err && err.code ? err.code : "popup") + ")", "error");
+      return false;
+    }
+  };
+
+  if (typeof firebase !== "undefined" && firebase.auth) {
+    try { firebase.auth().onAuthStateChanged(function () { window.mjRefreshMasterCloudAuthPill(); }); } catch (e) {}
+  }
+
+  // Override mjToggleBlockFriendPhone to ensure Owner Cloud Auth & never swallow errors
   window.mjToggleBlockFriendPhone = function (phone, nextBlocked, name) {
     if (!nextBlocked) {
       const doUnblock = async function () {
         if (typeof mjDb === "undefined" || !mjDb) return;
+        const okAuth = await window.mjEnsureMasterCloudAuth(false);
+        if (!okAuth) return;
         try {
           await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
             isFriendUserProfile: true,
@@ -23620,8 +23687,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             blockReason: "",
             blockedAt: ""
           }, { merge: true });
+          if (typeof window.mjPatchMasterUserCacheItem === "function") {
+            window.mjPatchMasterUserCacheItem(phone, { blocked: false, blockReason: "", blockedAt: "" });
+          }
           if (typeof showToast === "function") showToast("✅ " + name + " (" + phone + ") தடை நீக்கப்பட்டது!", "success");
-        } catch (e) {}
+        } catch (e) {
+          if (typeof showToast === "function") showToast("⚠️ தடை நீக்க முடியவில்லை: " + (e && e.code ? e.code : (e && e.message ? e.message : "")), "error");
+        }
       };
       if (typeof window.mjConfirmAction === "function") {
         window.mjConfirmAction("✅ தடையை நீக்கவா?", name + " (" + phone + ") எண்ணின் தடையை நீக்கி மீண்டும் அனுமதிக்கவா?", doUnblock);
@@ -23630,6 +23702,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
     window.mjOpenMasterReasonPicker("block", phone, name, async function (reason) {
       if (typeof mjDb === "undefined" || !mjDb) return;
+      const okAuth = await window.mjEnsureMasterCloudAuth(false);
+      if (!okAuth) return;
       try {
         await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
           isFriendUserProfile: true,
@@ -23637,15 +23711,22 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           blockReason: reason,
           blockedAt: new Date().toISOString()
         }, { merge: true });
+        if (typeof window.mjPatchMasterUserCacheItem === "function") {
+          window.mjPatchMasterUserCacheItem(phone, { blocked: true, blockReason: reason });
+        }
         if (typeof showToast === "function") showToast("🚫 " + name + " (" + phone + ") தடை செய்யப்பட்டது!", "success");
-      } catch (e) {}
+      } catch (e) {
+        if (typeof showToast === "function") showToast("⚠️ தடை செய்ய முடியவில்லை: " + (e && e.code ? e.code : (e && e.message ? e.message : "")), "error");
+      }
     });
   };
 
-  // Override mjDeleteFriendUserRecord to use Reason Picker & save deleted notice so user sees why + contact
+  // Override mjDeleteFriendUserRecord to ensure Owner Cloud Auth, update cache immediately, & report errors
   window.mjDeleteFriendUserRecord = function (phone, name) {
     window.mjOpenMasterReasonPicker("delete", phone, name, async function (reason) {
       if (typeof mjDb === "undefined" || !mjDb) return;
+      const okAuth = await window.mjEnsureMasterCloudAuth(false);
+      if (!okAuth) return;
       try {
         await mjDb.collection("panchangam_years").doc("friend_deleted_" + phone).set({
           isDeletedNotice: true,
@@ -23655,8 +23736,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           deletedAt: new Date().toISOString()
         });
         await mjDb.collection("panchangam_years").doc("friend_user_" + phone).delete();
+        if (typeof window.mjRemoveMasterUserCacheItem === "function") {
+          window.mjRemoveMasterUserCacheItem(phone);
+        }
         if (typeof showToast === "function") showToast("🗑️ " + name + " (" + phone + ") கணக்கு நீக்கப்பட்டது!", "success");
-      } catch (e) {}
+      } catch (e) {
+        if (typeof showToast === "function") showToast("⚠️ கணக்கு நீக்க முடியவில்லை: " + (e && e.code ? e.code : (e && e.message ? e.message : "")), "error");
+      }
     });
   };
 })();
@@ -23765,6 +23851,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (typeof mjDb === "undefined" || !mjDb) {
       if (typeof showToast === "function") showToast("📶 Cloud இணைப்பு இல்லை!", "error");
       return false;
+    }
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const okAuth = await window.mjEnsureMasterCloudAuth(false);
+      if (!okAuth) return false;
     }
     const btn = document.getElementById("btnMjMasterDetailSaveAll");
     if (btn) { btn.disabled = true; btn.textContent = "⏳ சேமிக்கிறது..."; }
