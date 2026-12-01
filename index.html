@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.90: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.91: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -832,7 +832,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.90</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.91</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19478,7 +19478,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       function clearLocalUser() {
         try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
+        window._mjUserDocSnapshot = null;
         window._mjUserVerified = false;
+        if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
         window._mjUserKyc = null;
         window._mjUserVerifyCode = "";
         window._mjUserNotebookAccess = "both";
@@ -19562,6 +19564,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 }
               }
               const perms = d.permissions || {};
+              window._mjUserDocSnapshot = d;
               window._mjUserVerified = !!d.verified;
               window._mjUserKyc = d.kyc || null;
               window._mjUserVerifyCode = d.verifyCode || "";
@@ -19573,6 +19576,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               window._mjUserNotebookAccess = d.notebookAccess || "both";
               if (typeof window.mjApplyNotebookAccessUI === "function") window.mjApplyNotebookAccessUI();
               window.mjRefreshServiceGateFees();
+              if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
               if (currentActiveService) {
                 applyCurrentServiceLockState(currentActiveService);
               }
@@ -19722,6 +19726,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '    <input id="inpMjFriendLoginName" data-mj-tamil="1" type="text" placeholder="உங்கள் பெயரை உள்ளிடவும் (எ.கா: கரண்)" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
             + '  </div>'
             + '  <div>'
+            + '    <label class="block text-xs font-black text-slate-800 mb-1">🎂 பிறந்த தேதி (DOB — ID கார்டுடன் ஒப்பிட)</label>'
+            + '    <input id="inpMjFriendLoginDob" type="date" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+            + '  </div>'
+            + '  <div>'
             + '    <label class="block text-xs font-black text-slate-800 mb-1">📱 WhatsApp மொபைல் எண் (இந்த போனில் உள்ள எண்)</label>'
             + '    <input id="inpMjFriendLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="உங்கள் போனில் WhatsApp உள்ள 10 இலக்க எண்" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
             + '  </div>'
@@ -19837,8 +19845,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
         const name = (nameEl ? nameEl.value : "").trim();
         const phone = (phoneEl ? phoneEl.value : "").replace(/\D/g, "").slice(-10);
+        const dobEl = document.getElementById("inpMjFriendLoginDob");
+        const dobVal = (dobEl ? dobEl.value : "").trim();
         if (!name || name.length < 2) {
           showErr("⚠️ தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.");
+          return;
+        }
+        if (!dobVal) {
+          showErr("⚠️ தயவுசெய்து உங்கள் பிறந்த தேதியை (DOB) உள்ளிடவும்.");
           return;
         }
         if (!/^[6-9][0-9]{9}$/.test(phone)) {
@@ -19879,7 +19893,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           await docRef.set({
             isFriendUserProfile: true,
             name: name,
+            displayName: name,
+            dob: dobVal,
             phone: phone,
+            profilePhoto: (_kycCheck.kyc && _kycCheck.kyc.selfiePhoto) ? _kycCheck.kyc.selfiePhoto : "",
             verifyCode: verifyCode,
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
@@ -19891,12 +19908,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
           window._mjUserVerifyCode = verifyCode;
           forceLogoutNotice = "";
-          const user = { name: name, phone: phone, verifyCode: verifyCode, loggedInAt: new Date().toISOString() };
+          const user = { name: name, displayName: name, dob: dobVal, phone: phone, profilePhoto: (_kycCheck.kyc && _kycCheck.kyc.selfiePhoto) ? _kycCheck.kyc.selfiePhoto : "", verifyCode: verifyCode, loggedInAt: new Date().toISOString() };
           saveLocalUser(user);
           if (typeof window.mjKycClearSignupDraft === "function") window.mjKycClearSignupDraft();
           justLoggedIn = true;
           attachUserSnapshotListener(phone);
           renderHubContent();
+          if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
           if (typeof showToast === "function") {
             showToast("✅ உள்நுழைவு வெற்றி! (Login Successful)", "success");
           }
@@ -22590,7 +22608,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.90 owner settings if present
+      // Migrate legacy v26.91 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23118,6 +23136,228 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
       return _origEval(docData, localToken);
     };
+  }
+})();
+</script>
+<script id="mjUserProfileCornerScript">
+(function () {
+  if (window._mjUserProfileCornerLoaded) return;
+  window._mjUserProfileCornerLoaded = true;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function _fmtDob(iso) {
+    if (!iso) return "—";
+    const p = String(iso).split("-");
+    return (p.length === 3) ? (p[2] + "-" + p[1] + "-" + p[0]) : iso;
+  }
+
+  window.mjGetUserProfileSummary = function () {
+    let localU = null;
+    try {
+      const raw = localStorage.getItem("MJ_FRIEND_USER_PROFILE_V1");
+      if (raw) localU = JSON.parse(raw);
+    } catch (e) {}
+    const doc = window._mjUserDocSnapshot || {};
+    const kyc = doc.kyc || window._mjUserKyc || {};
+    const phone = (doc.phone || (localU && localU.phone) || "").trim();
+    const idName = (doc.name || (localU && localU.name) || "").trim();
+    const displayName = (doc.displayName || (localU && localU.displayName) || idName || "பயனர்").trim();
+    const dob = (doc.dob || (localU && localU.dob) || "").trim();
+    const city = (doc.city || (localU && localU.city) || "").trim();
+    // Separate Display Photo vs Immutable Verification Selfie!
+    const profilePhoto = doc.profilePhoto || (localU && localU.profilePhoto) || kyc.selfiePhoto || "";
+    const verifySelfie = kyc.selfiePhoto || "";
+    return {
+      loggedIn: !!phone,
+      phone: phone,
+      idName: idName,
+      displayName: displayName,
+      dob: dob,
+      city: city,
+      profilePhoto: profilePhoto,
+      verifySelfie: verifySelfie,
+      verified: !!window._mjUserVerified,
+      kyc: kyc,
+      notebookAccess: window._mjUserNotebookAccess || doc.notebookAccess || "both",
+      perms: window._mjUserDirectPerms || doc.permissions || {},
+      createdAt: doc.createdAt || (localU && localU.loggedInAt) || ""
+    };
+  };
+
+  window.mjRefreshUserCornerAvatar = function () {
+    if (typeof document === "undefined") return;
+    const isFriend = (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE);
+    if (!isFriend) return;
+    const prof = window.mjGetUserProfileSummary();
+    let btn = document.getElementById("mjUserCornerProfileBtn");
+    if (!prof.loggedIn) {
+      if (btn) btn.classList.add("hidden");
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "mjUserCornerProfileBtn";
+      btn.type = "button";
+      btn.onclick = function () { window.mjOpenUserProfileModal(); };
+      btn.className = "fixed top-2.5 right-2.5 z-[9992] flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-slate-900/95 hover:bg-slate-800 text-white border-2 border-amber-400 shadow-xl cursor-pointer transition";
+      document.body.appendChild(btn);
+    }
+    const initChar = (prof.displayName || "U").slice(0, 1).toUpperCase();
+    const avatarHtml = prof.profilePhoto
+      ? '<img src="' + prof.profilePhoto + '" class="w-7 h-7 rounded-full object-cover border border-amber-300" />'
+      : '<span class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">' + _esc(initChar) + '</span>';
+    const dot = prof.verified ? '🟢' : '🟡';
+    btn.innerHTML = avatarHtml + '<span class="text-[11px] font-black max-w-[85px] truncate">' + _esc(prof.displayName) + '</span><span class="text-[9px]">' + dot + '</span>';
+    btn.classList.remove("hidden");
+  };
+
+  window.mjChangeDisplayProfilePhoto = async function (inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = (typeof window.mjKycCompressImage === "function") ? await window.mjKycCompressImage(file, 420, 0.72) : "";
+      if (!dataUrl) return;
+      const prof = window.mjGetUserProfileSummary();
+      // Update ONLY display profilePhoto (NEVER overwrite kyc.selfiePhoto!)
+      try {
+        const raw = localStorage.getItem("MJ_FRIEND_USER_PROFILE_V1");
+        const u = raw ? JSON.parse(raw) : {};
+        u.profilePhoto = dataUrl;
+        localStorage.setItem("MJ_FRIEND_USER_PROFILE_V1", JSON.stringify(u));
+      } catch (e) {}
+      if (window._mjUserDocSnapshot) window._mjUserDocSnapshot.profilePhoto = dataUrl;
+      if (typeof mjDb !== "undefined" && mjDb && prof.phone) {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + prof.phone).set({
+          isFriendUserProfile: true,
+          profilePhoto: dataUrl,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      }
+      window.mjRefreshUserCornerAvatar();
+      window.mjOpenUserProfileModal();
+      if (typeof showToast === "function") showToast("✅ சுயவிவரப் படம் மாற்றப்பட்டது! (KYC சரிபார்ப்புப் படம் பாதுகாப்பாக உள்ளது)", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ படத்தை மாற்ற முடியவில்லை.", "error");
+    } finally {
+      try { inputEl.value = ""; } catch (e2) {}
+    }
+  };
+
+  window.mjSaveUserProfileDetails = async function () {
+    const dispInp = document.getElementById("inpMjProfDisplayName");
+    const cityInp = document.getElementById("inpMjProfCity");
+    const displayName = dispInp ? String(dispInp.value || "").trim() : "";
+    const city = cityInp ? String(cityInp.value || "").trim() : "";
+    const prof = window.mjGetUserProfileSummary();
+    if (!displayName || displayName.length < 2) {
+      if (typeof showToast === "function") showToast("⚠️ காட்சிப் பெயர் குறைந்தது 2 எழுத்து இருக்க வேண்டும்.", "error");
+      return false;
+    }
+    try {
+      const raw = localStorage.getItem("MJ_FRIEND_USER_PROFILE_V1");
+      const u = raw ? JSON.parse(raw) : {};
+      u.displayName = displayName;
+      u.city = city;
+      localStorage.setItem("MJ_FRIEND_USER_PROFILE_V1", JSON.stringify(u));
+    } catch (e) {}
+    if (window._mjUserDocSnapshot) {
+      window._mjUserDocSnapshot.displayName = displayName;
+      window._mjUserDocSnapshot.city = city;
+    }
+    if (typeof mjDb !== "undefined" && mjDb && prof.phone) {
+      try {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + prof.phone).set({
+          isFriendUserProfile: true,
+          displayName: displayName,
+          city: city,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {}
+    }
+    window.mjRefreshUserCornerAvatar();
+    if (typeof showToast === "function") showToast("✅ சுயவிவர விவரங்கள் சேமிக்கப்பட்டன!", "success");
+    return true;
+  };
+
+  window.mjOpenUserProfileModal = function () {
+    const prof = window.mjGetUserProfileSummary();
+    let modal = document.getElementById("mjUserProfileModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjUserProfileModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100145] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    modal.style.zIndex = "100145";
+
+    const kycBadge = (typeof window.mjKycStatusBadgeHtml === "function") ? window.mjKycStatusBadgeHtml(prof.kyc) : "";
+    const nbLabel = prof.notebookAccess === "note1" ? "📘 நோட்டு 1 மட்டும்" : (prof.notebookAccess === "note2" ? "🪷 நோட்டு 2 மட்டும்" : "📖 2 நோட்டும்");
+    const initChar = (prof.displayName || "U").slice(0, 1).toUpperCase();
+
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-slate-900 via-[#7f1d1d] to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">👤 எனது சுயவிவரம் (My Profile)</div>'
+      + '    <button type="button" onclick="document.getElementById(\'mjUserProfileModal\')?.classList.add(\'hidden\')" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 max-h-[82vh] overflow-y-auto text-left">'
+      + '    <div class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 border border-amber-300">'
+      + '      <div class="relative shrink-0">'
+      + (prof.profilePhoto
+          ? '<img src="' + prof.profilePhoto + '" class="w-16 h-16 rounded-full object-cover border-2 border-amber-500 shadow" />'
+          : '<div class="w-16 h-16 rounded-full bg-amber-400 text-slate-950 font-black text-xl flex items-center justify-center border-2 border-amber-600">' + _esc(initChar) + '</div>')
+      + '        <label class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-black cursor-pointer border border-amber-300 shadow" title="படம் மாற்று">📷<input type="file" accept="image/*" onchange="window.mjChangeDisplayProfilePhoto(this)" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;" /></label>'
+      + '      </div>'
+      + '      <div class="min-w-0 flex-1 space-y-1">'
+      + '        <div class="font-black text-sm text-slate-900 truncate">' + _esc(prof.displayName) + '</div>'
+      + '        <div class="text-xs font-bold text-slate-600">📱 ' + _esc(prof.phone) + '</div>'
+      + '        <div class="flex flex-wrap gap-1">'
+      + (prof.verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">✅ Verified</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black">⏳ Pending</span>')
+      + '          ' + kycBadge
+      + '        </div>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">'
+      + '      <div class="text-[11px] font-black text-slate-800">🔒 ID சரிபார்ப்பு விவரங்கள் (மாற்ற முடியாது)</div>'
+      + '      <div class="grid grid-cols-2 gap-2 text-xs">'
+      + '        <div class="p-2 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500 font-bold">🪪 ID பெயர் (Default)</div><div class="font-black text-slate-900">' + _esc(prof.idName || "—") + '</div></div>'
+      + '        <div class="p-2 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500 font-bold">🎂 பிறந்த தேதி (DOB)</div><div class="font-black text-slate-900">' + _esc(_fmtDob(prof.dob)) + '</div></div>'
+      + '      </div>'
+      + '      <div class="text-[10px] font-bold text-slate-500">ℹ️ சுயவிவரப் படம் (📷) மாற்றினாலும், KYC-க்காக வழங்கிய Selfie படம் பாதுகாப்பாக மாற்றப்படாமல் இருக்கும்.</div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">'
+      + '      <div class="text-[11px] font-black text-indigo-950">✏️ மாற்றக்கூடிய விவரங்கள்</div>'
+      + '      <div>'
+      + '        <label class="block text-[10px] font-black text-slate-700 mb-0.5">உள் காட்சிப் பெயர் (Display Name)</label>'
+      + '        <input id="inpMjProfDisplayName" type="text" value="' + _esc(prof.displayName) + '" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '      </div>'
+      + '      <div>'
+      + '        <label class="block text-[10px] font-black text-slate-700 mb-0.5">ஊர் / நகரம் (City)</label>'
+      + '        <input id="inpMjProfCity" type="text" value="' + _esc(prof.city) + '" placeholder="எ.கா: சங்கராபுரம்" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '      </div>'
+      + '      <button type="button" onclick="window.mjSaveUserProfileDetails()" class="w-full py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">💾 சுயவிவரம் சேமி</button>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1 text-[11px] font-bold text-emerald-950">'
+      + '      <div class="font-black">🔑 உங்கள் அனுமதிகள்:</div>'
+      + '      <div>• 🪐 ஜாதகம்: <b>' + (prof.perms.jathagam ? '🔓 OPEN' : '🔐 OTP') + '</b> • 💍 பொருத்தம்: <b>' + (prof.perms.porutham ? '🔓 OPEN' : '🔐 OTP') + '</b> • 🏠 வாஸ்து: <b>' + (prof.perms.vasthu ? '🔓 OPEN' : '🔐 OTP') + '</b></div>'
+      + '      <div>• 📒 நோட்டு அனுமதி: <b>' + _esc(nbLabel) + '</b></div>'
+      + '    </div>'
+      + '    <div class="grid grid-cols-2 gap-2">'
+      + '      <button type="button" onclick="document.getElementById(\'mjUserProfileModal\')?.classList.add(\'hidden\'); if(window.mjOpenAppLockSettings) window.mjOpenAppLockSettings();" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-amber-300 font-black text-xs cursor-pointer">🛡️ App Lock</button>'
+      + '      <button type="button" onclick="document.getElementById(\'mjUserProfileModal\')?.classList.add(\'hidden\'); if(window.mjFriendLogout) window.mjFriendLogout();" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">🚪 வெளியேறு</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  if (typeof document !== "undefined") {
+    const _initAvatar = function () { setTimeout(window.mjRefreshUserCornerAvatar, 300); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _initAvatar);
+    else _initAvatar();
   }
 })();
 </script>

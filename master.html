@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.90: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.91: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -753,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.90</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.91</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -20074,53 +20074,30 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         ];
 
         box.innerHTML = filtered.map(function (u) {
-          const perms = u.permissions || {};
           const dt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
-          const btns = svcDefs.map(function (sd) {
-            const on = !!perms[sd.key];
-            const cls = on
-              ? "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700"
-              : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300";
-            return '<button type="button" onclick="window.mjToggleUserServiceAccess(\'' + esc(u.phone) + '\',\'' + sd.key + '\',' + (on ? 'false' : 'true') + ')" class="px-2.5 py-1.5 rounded-xl border font-black text-[11px] cursor-pointer transition flex items-center gap-1 ' + cls + '">'
-              + '<span>' + sd.label + ':</span>'
-              + '<span>' + (on ? '🔓 OPEN' : '🔒 LOCK') + '</span>'
-              + '</button>';
-          }).join("");
-
-          return '<div class="p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-2xs space-y-2">'
-            + '  <div class="flex flex-wrap items-center justify-between gap-2">'
-            + '    <div>'
-            + '      <div class="font-black text-sm text-slate-900 flex flex-wrap items-center gap-1.5"><span>👤 ' + esc(u.name) + '</span> <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span> '
+          const k = u.kyc || {};
+          const av = u.profilePhoto || k.selfiePhoto || "";
+          const initCh = (u.name || "U").slice(0, 1).toUpperCase();
+          const avHtml = av
+            ? '<img src="' + av + '" class="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shrink-0" />'
+            : '<div class="w-11 h-11 rounded-full bg-amber-200 text-slate-950 font-black text-sm flex items-center justify-center shrink-0">' + esc(initCh) + '</div>';
+          return '<div onclick="window.mjOpenMasterUserDetail(\'' + esc(u.phone) + '\')" class="p-3 rounded-2xl bg-white hover:bg-indigo-50/40 border-2 border-slate-200 hover:border-indigo-400 shadow-2xs flex items-center justify-between gap-3 cursor-pointer transition">'
+            + '  <div class="flex items-center gap-3 min-w-0">'
+            +      avHtml
+            + '    <div class="min-w-0">'
+            + '      <div class="font-black text-sm text-slate-900 flex flex-wrap items-center gap-1.5">'
+            + '        <span>' + esc(u.name) + '</span>'
+            + '        <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span>'
             + (u.verified
                 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">✅ Verified</span>'
                 : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">⏳ Unverified</span>')
-            + (typeof window.mjKycStatusBadgeHtml === 'function' ? (' ' + window.mjKycStatusBadgeHtml(u.kyc)) : '') + (u.blocked ? ' <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
-            + '</div>'
-            + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + (u.verifyCode ? (' • 🔐 Code: <b>' + esc(u.verifyCode) + '</b>') : '') + '</div>'
-            + '    </div>'
-            + '    <div class="flex flex-wrap items-center gap-1.5">'
-            + '      <button type="button" onclick="window.mjOpenFriendKycByPhone(\'' + esc(u.phone) + '\')" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-400 text-[11px] font-black cursor-pointer">🪪 KYC பார்</button>'
-            + '      <a href="https://wa.me/91' + esc(u.phone) + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-900 border border-green-400 text-[11px] font-black">💬 WA Check</a>'
-            + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg ' + (u.verified ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-400' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700') + ' border text-[11px] font-black cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify') + '</button>'
-            + '      <button type="button" onclick="window.mjForceLogoutFriendDevice(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-[11px] font-black cursor-pointer" title="1-Device Force Logout">🔌 Logout</button>'
-            + '      <button type="button" onclick="window.mjToggleBlockFriendPhone(\'' + esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border text-[11px] font-black cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
-            + '      <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
+            + (typeof window.mjKycStatusBadgeHtml === 'function' ? (' ' + window.mjKycStatusBadgeHtml(u.kyc)) : '')
+            + (u.blocked ? ' <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
+            + '      </div>'
+            + '      <div class="text-[10px] font-bold text-slate-500 truncate">' + (u.dob ? ('🎂 ' + esc(u.dob) + ' • ') : '') + 'உள்நுழைவு: ' + esc(dt) + '</div>'
             + '    </div>'
             + '  </div>'
-            + '  <div class="flex flex-wrap gap-2 pt-1">' + btns + '</div>'
-            + '  <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">'
-            + '    <span class="text-[10px] font-black text-slate-600">📒 நோட்டு அனுமதி:</span>'
-            + [
-                { k: "both", lbl: "📖 2 நோட்டும்" },
-                { k: "note1", lbl: "📘 நோட்டு 1 மட்டும்" },
-                { k: "note2", lbl: "🪷 நோட்டு 2 மட்டும்" }
-              ].map(function(nb) {
-                const curNb = u.notebookAccess || "both";
-                const isOn = (curNb === nb.k);
-                const nbCls = isOn ? "bg-indigo-700 text-white border-indigo-800" : "bg-slate-100 text-slate-700 border-slate-300";
-                return '<button type="button" onclick="window.mjSetUserNotebookAccess(\'' + esc(u.phone) + '\',\'' + nb.k + '\')" class="px-2 py-0.5 rounded-lg border text-[10px] font-black cursor-pointer ' + nbCls + '">' + nb.lbl + '</button>';
-              }).join("")
-            + '  </div>'
+            + '  <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs font-black shrink-0">👤 Profile →</span>'
             + '</div>';
         }).join("");
       }
@@ -23041,7 +23018,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.90 owner settings if present
+      // Migrate legacy v26.91 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23661,6 +23638,139 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         if (typeof showToast === "function") showToast("🗑️ " + name + " (" + phone + ") கணக்கு நீக்கப்பட்டது!", "success");
       } catch (e) {}
     });
+  };
+})();
+</script>
+<script id="mjMasterUserDetailScript">
+(function () {
+  if (window._mjMasterUserDetailLoaded) return;
+  window._mjMasterUserDetailLoaded = true;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function _fmtDob(iso) {
+    if (!iso) return "—";
+    const p = String(iso).split("-");
+    return (p.length === 3) ? (p[2] + "-" + p[1] + "-" + p[0]) : iso;
+  }
+
+  window.mjOpenMasterUserDetail = function (phone) {
+    const arr = window._mjMasterFriendUsersCache || [];
+    const u = arr.find(function (x) { return String(x.phone) === String(phone); });
+    if (!u) return;
+
+    let modal = document.getElementById("mjMasterUserDetailModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjMasterUserDetailModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100090] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    modal.style.zIndex = "100090";
+
+    const k = u.kyc || {};
+    const ac = k.autoCheck || null;
+    const perms = u.permissions || {};
+    const avatar = u.profilePhoto || k.selfiePhoto || "";
+    const dt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
+    const kycBadge = (typeof window.mjKycStatusBadgeHtml === "function") ? window.mjKycStatusBadgeHtml(k) : "";
+
+    const svcDefs = [
+      { key: "jathagam", label: "🪐 ஜாதகம்" },
+      { key: "porutham", label: "💍 பொருத்தம்" },
+      { key: "vasthu",   label: "🏠 வாஸ்து" }
+    ];
+    const svcHtml = svcDefs.map(function (sd) {
+      const on = !!perms[sd.key];
+      const cls = on ? "bg-emerald-600 text-white border-emerald-700" : "bg-slate-100 text-slate-800 border-slate-300";
+      return '<button type="button" onclick="window.mjToggleUserServiceAccess(\'' + _esc(u.phone) + '\',\'' + sd.key + '\',' + (on ? 'false' : 'true') + '); setTimeout(function(){window.mjOpenMasterUserDetail(\'' + _esc(u.phone) + '\');}, 350);" class="px-2.5 py-1.5 rounded-xl border font-black text-[11px] cursor-pointer ' + cls + '">'
+        + sd.label + ': ' + (on ? '🔓 OPEN' : '🔒 LOCK') + '</button>';
+    }).join("");
+
+    const nbHtml = [
+      { k: "both", lbl: "📖 2 நோட்டும்" },
+      { k: "note1", lbl: "📘 நோட்டு 1 மட்டும்" },
+      { k: "note2", lbl: "🪷 நோட்டு 2 மட்டும்" }
+    ].map(function (nb) {
+      const curNb = u.notebookAccess || "both";
+      const cls = (curNb === nb.k) ? "bg-indigo-700 text-white border-indigo-800" : "bg-slate-100 text-slate-700 border-slate-300";
+      return '<button type="button" onclick="window.mjSetUserNotebookAccess(\'' + _esc(u.phone) + '\',\'' + nb.k + '\'); setTimeout(function(){window.mjOpenMasterUserDetail(\'' + _esc(u.phone) + '\');}, 350);" class="px-2.5 py-1 rounded-lg border text-[11px] font-black cursor-pointer ' + cls + '">' + nb.lbl + '</button>';
+    }).join("");
+
+    const waOk = (typeof window.mjBuildKycWaUrl === "function") ? window.mjBuildKycWaUrl(u.phone, u.name, "verified", "") : ("https://wa.me/91" + u.phone);
+    const waRej = (typeof window.mjBuildKycWaUrl === "function") ? window.mjBuildKycWaUrl(u.phone, u.name, "rejected", k.rejectReason || "") : ("https://wa.me/91" + u.phone);
+
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-2 border-indigo-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">👤 பயனர் சுயவிவரம் &amp; முழு கட்டுப்பாடு</div>'
+      + '    <button type="button" onclick="window.mjCloseMasterUserDetail()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 max-h-[82vh] overflow-y-auto text-left">'
+      + '    <div class="flex flex-wrap items-center gap-3 p-3 rounded-2xl bg-amber-50/80 border border-amber-300">'
+      + (avatar
+          ? '<img src="' + avatar + '" class="w-16 h-16 rounded-full object-cover border-2 border-amber-500 shrink-0" />'
+          : '<div class="w-16 h-16 rounded-full bg-amber-300 text-slate-950 font-black text-xl flex items-center justify-center shrink-0">' + _esc((u.name || "U").slice(0, 1).toUpperCase()) + '</div>')
+      + '      <div class="flex-1 min-w-[180px] space-y-1">'
+      + '        <div class="font-black text-base text-slate-900">' + _esc(u.name) + (u.displayName && u.displayName !== u.name ? (' <span class="text-xs font-bold text-indigo-700">(' + _esc(u.displayName) + ')</span>') : '') + '</div>'
+      + '        <div class="text-xs font-extrabold text-slate-700">📱 ' + _esc(u.phone) + ' • 🎂 பிறந்த தேதி: <b class="text-indigo-900">' + _esc(_fmtDob(u.dob)) + '</b>' + (u.city ? (' • 📍 ' + _esc(u.city)) : '') + '</div>'
+      + '        <div class="flex flex-wrap gap-1.5">'
+      + (u.verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">✅ Verified</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black">⏳ Unverified</span>')
+      + '          ' + kycBadge
+      + (u.blocked ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
+      + '        </div>'
+      + '        <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + _esc(dt) + (u.activeDeviceLabel ? (' • ' + _esc(u.activeDeviceLabel)) : '') + '</div>'
+      + '      </div>'
+      + '    </div>'
+      + (ac
+          ? '<div class="p-2.5 rounded-2xl border ' + (ac.level === "suspicious" ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-emerald-50 border-emerald-300 text-emerald-900") + ' text-[11px] font-black">🤖 Auto ID Check: ' + _esc(ac.summaryTa || "") + '</div>'
+          : '')
+      + '    <div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">'
+      + '      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-indigo-950">'
+      + '        <span>🪪 ID &amp; முகம் சரிபார்ப்பு (பெயர்: ' + _esc(u.name) + ' | DOB: ' + _esc(_fmtDob(u.dob)) + ')</span>'
+      + '        <span class="text-amber-800">' + _esc(k.idType || "—") + (k.idLast4 ? (' • XXXX-XXXX-' + _esc(k.idLast4)) : '') + '</span>'
+      + '      </div>'
+      + '      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">'
+      + '        <div class="p-2 rounded-xl bg-white border border-indigo-200">'
+      + '          <div class="text-[10px] font-black text-indigo-900 mb-1">🪪 Masked ID ஆவணம்</div>'
+      + (k.idPhoto ? '<img src="' + k.idPhoto + '" class="w-full max-h-52 object-contain rounded-lg" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">படம் இல்லை</div>')
+      + '        </div>'
+      + '        <div class="p-2 rounded-xl bg-white border border-emerald-200">'
+      + '          <div class="text-[10px] font-black text-emerald-900 mb-1">🤳 KYC Selfie (மாற்ற முடியாதது)</div>'
+      + (k.selfiePhoto ? '<img src="' + k.selfiePhoto + '" class="w-full max-h-52 object-contain rounded-lg" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">Selfie இல்லை</div>')
+      + '        </div>'
+      + '      </div>'
+      + '      <div class="space-y-1.5 pt-1">'
+      + '        <input id="inpMjMasterKycRejectReason" type="text" placeholder="KYC நிராகரித்தால் காரணம் (விருப்பம்)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />'
+      + '        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">'
+      + '          <button type="button" onclick="window.mjSaveMasterKycDecision(\'friend\',\'' + _esc(u.phone) + '\',\'verified\'); window.mjCloseMasterUserDetail();" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer">✅ KYC &amp; Verify</button>'
+      + '          <button type="button" onclick="window.mjSaveMasterKycDecision(\'friend\',\'' + _esc(u.phone) + '\',\'rejected\'); window.mjCloseMasterUserDetail();" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] cursor-pointer">❌ Reject KYC</button>'
+      + '          <a href="' + waOk + '" target="_blank" rel="noopener" class="py-2 rounded-xl bg-green-100 text-green-900 border border-green-400 font-black text-[11px] text-center">💬 Approved WA</a>'
+      + '          <a href="' + waRej + '" target="_blank" rel="noopener" class="py-2 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 font-black text-[11px] text-center">📤 Re-upload WA</a>'
+      + '        </div>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">'
+      + '      <div class="text-xs font-black text-slate-800">🔓 சேவைகள் &amp; நோட்டு அனுமதி (Access Control)</div>'
+      + '      <div class="flex flex-wrap gap-1.5">' + svcHtml + '</div>'
+      + '      <div class="flex flex-wrap items-center gap-1.5 pt-1">' + nbHtml + '</div>'
+      + '    </div>'
+      + '    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">'
+      + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + _esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl ' + (u.verified ? 'bg-amber-100 text-amber-900 border-amber-400' : 'bg-emerald-600 text-white border-emerald-700') + ' border font-black text-xs cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify Only') + '</button>'
+      + '      <button type="button" onclick="window.mjForceLogoutFriendDevice(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-black text-xs cursor-pointer">🔌 Logout</button>'
+      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(); window.mjToggleBlockFriendPhone(\'' + _esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border font-black text-xs cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
+      + '      <button type="button" onclick="window.mjCloseMasterUserDetail(); window.mjDeleteFriendUserRecord(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">🗑️ நீக்கு</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjCloseMasterUserDetail = function () {
+    const m = document.getElementById("mjMasterUserDetailModal");
+    if (m) m.classList.add("hidden");
   };
 })();
 </script>
