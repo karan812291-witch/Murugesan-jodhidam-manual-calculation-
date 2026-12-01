@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.81: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.83: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -28,6 +28,7 @@
   <!-- Firebase Compat SDK (Firestore Client DB + Master-Friend Live Cloud OTP) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script id="bakedFirebaseConfigScript">window.BAKED_FIREBASE_CONFIG = {"apiKey": "AIzaSyD3ji1XGteLmN5wTQB7ufVMBjzusbbVpSk", "authDomain": "murugesan-jodhidam-app.firebaseapp.com", "projectId": "murugesan-jodhidam-app", "storageBucket": "murugesan-jodhidam-app.firebasestorage.app", "messagingSenderId": "7767368752", "appId": "1:7767368752:android:3263c0b8b3f7499fb7f9f5"};</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -752,7 +753,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.81</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.83</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -20072,7 +20073,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + (u.verified
                 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">✅ Verified</span>'
                 : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">⏳ Unverified</span>')
-            + (typeof window.mjKycStatusBadgeHtml === 'function' ? (' ' + window.mjKycStatusBadgeHtml(u.kyc)) : '')
+            + (typeof window.mjKycStatusBadgeHtml === 'function' ? (' ' + window.mjKycStatusBadgeHtml(u.kyc)) : '') + (u.blocked ? ' <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
             + '</div>'
             + '      <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + esc(dt) + (u.lastApp ? (' • ' + esc(u.lastApp)) : '') + (u.verifyCode ? (' • 🔐 Code: <b>' + esc(u.verifyCode) + '</b>') : '') + '</div>'
             + '    </div>'
@@ -20080,6 +20081,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '      <button type="button" onclick="window.mjOpenFriendKycByPhone(\'' + esc(u.phone) + '\')" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-400 text-[11px] font-black cursor-pointer">🪪 KYC பார்</button>'
             + '      <a href="https://wa.me/91' + esc(u.phone) + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-900 border border-green-400 text-[11px] font-black">💬 WA Check</a>'
             + '      <button type="button" onclick="window.mjToggleUserVerified(\'' + esc(u.phone) + '\',' + (u.verified ? 'false' : 'true') + ',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg ' + (u.verified ? 'bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-400' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700') + ' border text-[11px] font-black cursor-pointer">' + (u.verified ? '⏳ Unverify' : '✅ Verify') + '</button>'
+            + '      <button type="button" onclick="window.mjForceLogoutFriendDevice(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-[11px] font-black cursor-pointer" title="1-Device Force Logout">🔌 Logout</button>'
+            + '      <button type="button" onclick="window.mjToggleBlockFriendPhone(\'' + esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border text-[11px] font-black cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
             + '      <button type="button" onclick="window.mjDeleteFriendUserRecord(\'' + esc(u.phone) + '\',\'' + esc(u.name) + '\')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[11px] font-black cursor-pointer">🗑️ நீக்கு</button>'
             + '    </div>'
             + '  </div>'
@@ -21156,12 +21159,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '      <input id="inpMjFriendKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'id\',this)" class="hidden" />'
       + '      <img id="imgMjFriendKycIdPrev" src="' + (d.idPhoto || '') + '" class="' + (d.idPhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
       + '    </label>'
-      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer hover:bg-emerald-50">'
+      + '    <div onclick="window.mjKycOpenLiveSelfie(\'friend\')" class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer hover:bg-emerald-50">'
       + '      <div class="text-[11px] font-black text-emerald-900">🤳 நேரடி Selfie</div>'
       + '      <div id="mjFriendKycSelfieLabel" class="text-[10px] font-bold text-slate-500 mt-0.5">' + (d.selfiePhoto ? '✅ பதிவேற்றப்பட்டது' : 'Selfie எடு / தேர்வு') + '</div>'
-      + '      <input id="inpMjFriendKycSelfieFile" type="file" accept="image/*" capture="user" onchange="window.mjKycHandleFile(\'friend\',\'selfie\',this)" class="hidden" />'
+      + '      <input id="inpMjFriendKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'friend\',\'selfie\',this)" class="hidden" />'
       + '      <img id="imgMjFriendKycSelfiePrev" src="' + (d.selfiePhoto || '') + '" class="' + (d.selfiePhoto ? '' : 'hidden ') + 'mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
-      + '    </label>'
+      + '    </div>'
       + '  </div>'
       + '  <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-indigo-200 text-[10px] font-bold text-slate-700 cursor-pointer">'
       + '    <input id="chkMjFriendKycConsent" type="checkbox"' + (d.consent ? ' checked' : '') + ' onchange="window._mjFriendKycDraft.consent=this.checked" class="mt-0.5 w-4 h-4 accent-indigo-600" />'
@@ -21312,12 +21315,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '      <input id="inpMjCustKycIdFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'id\',this)" class="hidden" />'
       + '      <img id="imgMjCustKycIdPrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-indigo-200" />'
       + '    </label>'
-      + '    <label class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer">'
+      + '    <div onclick="window.mjKycOpenLiveSelfie(\'customer\')" class="block p-2 rounded-xl bg-white border border-dashed border-emerald-400 text-center cursor-pointer">'
       + '      <div class="text-[11px] font-black text-emerald-900">🤳 வாடிக்கையாளர் Selfie</div>'
       + '      <div id="mjCustKycSelfieLabel" class="text-[10px] font-bold text-slate-500">Selfie எடு / தேர்வு</div>'
-      + '      <input id="inpMjCustKycSelfieFile" type="file" accept="image/*" capture="user" onchange="window.mjKycHandleFile(\'customer\',\'selfie\',this)" class="hidden" />'
+      + '      <input id="inpMjCustKycSelfieFile" type="file" accept="image/*" onchange="window.mjKycHandleFile(\'customer\',\'selfie\',this)" class="hidden" />'
       + '      <img id="imgMjCustKycSelfiePrev" src="" class="hidden mt-1.5 w-full h-16 object-cover rounded-lg border border-emerald-200" />'
-      + '    </label>'
+      + '    </div>'
       + '  </div>'
       + '  <div class="flex flex-wrap items-center justify-between gap-2">'
       + '    <label class="flex items-center gap-1.5 text-[10px] font-bold text-slate-700 cursor-pointer">'
@@ -21336,7 +21339,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "mjMasterKycReviewModal";
-      modal.className = "fixed inset-0 z-[10050] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      modal.className = "fixed inset-0 z-[100100] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
       document.body.appendChild(modal);
     }
     const k = kycObj || {};
@@ -21539,7 +21542,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "mjFriendKycReuploadModal";
-      modal.className = "fixed inset-0 z-[10060] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      modal.className = "fixed inset-0 z-[100110] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
       document.body.appendChild(modal);
     }
     const signupHtml = (typeof window.mjKycGetFriendSignupHtml === "function") ? window.mjKycGetFriendSignupHtml() : "";
@@ -21818,7 +21821,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "mjKycMaskEditorModal";
-      modal.className = "fixed inset-0 z-[10080] bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2.5 overflow-y-auto";
+      modal.className = "fixed inset-0 z-[100120] bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2.5 overflow-y-auto";
       document.body.appendChild(modal);
     }
     modal.innerHTML = ''
@@ -22241,6 +22244,641 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
     _lastPendingCount = pendingCount;
   };
+})();
+</script>
+
+
+<script id="mjKycAutoMaskAndLiveSelfieScript">
+(function () {
+  if (window._mjKycAutoMaskLiveSelfieLoaded) return;
+  window._mjKycAutoMaskLiveSelfieLoaded = true;
+
+  const DRAFT_KEY = "MJ_FRIEND_SIGNUP_DRAFT_V1";
+  let _autoMaskState = { scope: "friend", rawDataUrl: "", imgObj: null, yOffsetPct: 0, fullBottomBar: false };
+  let _camStream = null;
+  let _camScope = "friend";
+
+  // 1. SessionStorage Draft Persistence (prevents losing form/ID if mobile browser ever reloads)
+  window.mjKycSaveSignupDraft = function () {
+    try {
+      if (typeof sessionStorage === "undefined") return;
+      const nameEl = document.getElementById("inpMjFriendLoginName");
+      const phoneEl = document.getElementById("inpMjFriendLoginPhone");
+      const chkEl = document.getElementById("chkMjWhatsappConfirm");
+      const payload = {
+        name: nameEl ? nameEl.value : "",
+        phone: phoneEl ? phoneEl.value : "",
+        waConfirmed: chkEl ? !!chkEl.checked : false,
+        kyc: window._mjFriendKycDraft || {}
+      };
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  };
+
+  window.mjKycRestoreSignupDraft = function () {
+    try {
+      if (typeof sessionStorage === "undefined") return;
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return;
+      if (p.kyc && typeof p.kyc === "object") {
+        window._mjFriendKycDraft = Object.assign({ idType: "Masked Aadhaar", idLast4: "", idPhoto: "", selfiePhoto: "", consent: false }, p.kyc);
+      }
+      setTimeout(function () {
+        const nameEl = document.getElementById("inpMjFriendLoginName");
+        const phoneEl = document.getElementById("inpMjFriendLoginPhone");
+        const chkEl = document.getElementById("chkMjWhatsappConfirm");
+        if (nameEl && p.name && !nameEl.value) nameEl.value = p.name;
+        if (phoneEl && p.phone && !phoneEl.value) phoneEl.value = p.phone;
+        if (chkEl && p.waConfirmed) chkEl.checked = true;
+      }, 40);
+    } catch (e) {}
+  };
+
+  window.mjKycClearSignupDraft = function () {
+    try { if (typeof sessionStorage !== "undefined") sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  };
+
+  // Restore draft immediately on load
+  window.mjKycRestoreSignupDraft();
+
+  // 2. Replace Help Guide with Automatic 8-Digit Masking Info (NO manual finger/paper instructions)
+  window.mjKycGetHelpGuideHtml = function () {
+    return ''
+      + '<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-300 text-[10px] font-bold text-emerald-950 leading-relaxed">'
+      + '  🤖 <b>தானியங்கி Aadhaar Mask:</b> சாதாரண ஆதார் கார்டு photo-வைப் பதிவேற்றினால் போதும் — முதல் 8 இலக்கத்தை <b>ஆப்பே தானாகக் கருப்பு (Black Mask)</b> செய்து சேமிக்கும்! (DL / Voter ID / PAN Card-ம் ஏற்கப்படும்)'
+      + '</div>';
+  };
+
+  // 3. Automatic 8-Digit Masking Renderer on Canvas
+  window.mjKycComputeAutoMaskRects = function (w, h, yOffsetPct, fullBottomBar) {
+    const dy = (Number(yOffsetPct || 0) / 100) * h;
+    const ratio = w / Math.max(1, h);
+    const rects = [];
+    if (ratio >= 1.85) {
+      // Double-panel e-Aadhaar cutout (front + back side-by-side)
+      const y = Math.round(h * 0.72 + dy);
+      const bh = Math.max(18, Math.round(h * 0.11));
+      if (fullBottomBar) {
+        rects.push({ x: Math.round(w * 0.08), y: y, w: Math.round(w * 0.84), h: bh });
+      } else {
+        // Left panel first 8 digits + VID, Right panel first 8 digits + VID
+        rects.push({ x: Math.round(w * 0.14), y: y, w: Math.round(w * 0.195), h: bh });
+        rects.push({ x: Math.round(w * 0.64), y: y, w: Math.round(w * 0.195), h: bh });
+      }
+    } else {
+      // Standard single-card Aadhaar photo
+      const y = Math.round(h * 0.70 + dy);
+      const bh = Math.max(20, Math.round(h * 0.13));
+      if (fullBottomBar) {
+        rects.push({ x: Math.round(w * 0.12), y: y, w: Math.round(w * 0.76), h: bh });
+      } else {
+        // Cover first 8 digits (~25%..59% of width), keep last 4 digits visible
+        rects.push({ x: Math.round(w * 0.23), y: y, w: Math.round(w * 0.37), h: bh });
+      }
+    }
+    return rects;
+  };
+
+  function _drawAutoMaskedCanvas() {
+    const canvas = document.getElementById("mjKycMaskCanvas");
+    if (!canvas || !_autoMaskState.imgObj) return;
+    const img = _autoMaskState.imgObj;
+    const w = img.width || 720;
+    const h = img.height || 450;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const typeEl = document.getElementById(_autoMaskState.scope === "friend" ? "inpMjFriendKycType" : "inpMjCustKycType");
+    const idType = typeEl ? typeEl.value : "Masked Aadhaar";
+    const alreadyChk = document.getElementById("chkMjAlreadyMasked");
+    const isAlreadyMasked = alreadyChk ? !!alreadyChk.checked : false;
+
+    if (String(idType).toLowerCase().includes("aadhaar") && !isAlreadyMasked) {
+      const rects = window.mjKycComputeAutoMaskRects(w, h, _autoMaskState.yOffsetPct, _autoMaskState.fullBottomBar);
+      ctx.fillStyle = "#0f172a";
+      rects.forEach(function (r) {
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+      });
+    }
+  }
+
+  function _commitIdToDraft(scope, finalUrl) {
+    if (scope === "friend") {
+      if (!window._mjFriendKycDraft) window._mjFriendKycDraft = {};
+      window._mjFriendKycDraft.idPhoto = finalUrl;
+      const img = document.getElementById("imgMjFriendKycIdPrev");
+      const lbl = document.getElementById("mjFriendKycIdLabel");
+      if (img) { img.src = finalUrl; img.classList.remove("hidden"); }
+      if (lbl) lbl.textContent = "✅ Auto-Masked தயார்";
+      window.mjKycSaveSignupDraft();
+    } else {
+      if (!window._mjCustKycDraft) window._mjCustKycDraft = {};
+      window._mjCustKycDraft.idPhoto = finalUrl;
+      window._mjCustKycDraft.status = "pending";
+      const img = document.getElementById("imgMjCustKycIdPrev");
+      const lbl = document.getElementById("mjCustKycIdLabel");
+      if (img) { img.src = finalUrl; img.classList.remove("hidden"); }
+      if (lbl) lbl.textContent = "✅ Auto-Masked தயார்";
+    }
+    if (typeof showToast === "function") showToast("✅ முதல் 8 இலக்கம் தானாக மறைக்கப்பட்டு தயார்!", "success");
+  }
+
+  window.mjKycUpdateAutoMaskPos = function (val) {
+    _autoMaskState.yOffsetPct = Number(val || 0);
+    _drawAutoMaskedCanvas();
+  };
+
+  window.mjKycToggleFullBottomMask = function (checked) {
+    _autoMaskState.fullBottomBar = !!checked;
+    _drawAutoMaskedCanvas();
+  };
+
+  window.mjKycRedrawAutoMask = function () {
+    _drawAutoMaskedCanvas();
+  };
+
+  window.mjKycCloseMaskEditor = function () {
+    const m = document.getElementById("mjKycMaskEditorModal");
+    if (m) m.classList.add("hidden");
+  };
+
+  window.mjKycMaskConfirm = function () {
+    const canvas = document.getElementById("mjKycMaskCanvas");
+    let outUrl = _autoMaskState.rawDataUrl;
+    if (canvas && typeof canvas.toDataURL === "function") {
+      outUrl = canvas.toDataURL("image/jpeg", 0.72);
+    }
+    _commitIdToDraft(_autoMaskState.scope, outUrl);
+    window.mjKycCloseMaskEditor();
+  };
+
+  // Override mjKycOpenMaskEditor with high z-[100120] + automatic 8-digit masking!
+  window.mjKycOpenMaskEditor = function (scope, compressedDataUrl) {
+    _autoMaskState.scope = scope || "friend";
+    _autoMaskState.rawDataUrl = compressedDataUrl || "";
+    _autoMaskState.yOffsetPct = 0;
+    _autoMaskState.fullBottomBar = false;
+
+    let modal = document.getElementById("mjKycMaskEditorModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjKycMaskEditorModal";
+      document.body.appendChild(modal);
+    }
+    // Always enforce z-[100120] so it sits ABOVE mjServiceHubModal (z-[99990])!
+    modal.className = "fixed inset-0 z-[100120] bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2.5 overflow-y-auto";
+    modal.style.zIndex = "100120";
+
+    const typeEl = document.getElementById(scope === "friend" ? "inpMjFriendKycType" : "inpMjCustKycType");
+    const isAadhaar = String(typeEl ? typeEl.value : "Masked Aadhaar").toLowerCase().includes("aadhaar");
+
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border-2 border-indigo-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div>'
+      + '      <div class="text-sm font-black">' + (isAadhaar ? '🤖 தானியங்கி 8-இலக்க Mask சரிபார்ப்பு' : '🪪 ID Card சரிபார்ப்பு') + '</div>'
+      + '      <div class="text-[10px] font-bold text-indigo-200">' + (isAadhaar ? 'ஆதாரின் முதல் 8 இலக்கங்கள் தானாக கருப்பு நிறத்தில் மறைக்கப்பட்டுள்ளன' : 'படம் தெளிவாக உள்ளதா என சரிபார்த்து சேமிக்கவும்') + '</div>'
+      + '    </div>'
+      + '    <button type="button" onclick="window.mjKycCloseMaskEditor()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-3 space-y-2.5">'
+      + '    <div class="rounded-2xl bg-slate-100 border-2 border-indigo-300 p-1.5 flex items-center justify-center overflow-hidden">'
+      + '      <canvas id="mjKycMaskCanvas" style="max-width:100%;max-height:48vh;border-radius:10px;background:#fff;"></canvas>'
+      + '    </div>'
+      + (isAadhaar
+          ? '  <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1.5">'
+            + '    <div class="flex items-center justify-between gap-2 text-[10px] font-black text-indigo-950">'
+            + '      <span>📍 கருப்புப் பட்டை மேலே/கீழே நகர்த்த:</span>'
+            + '      <input id="rngMjMaskY" type="range" min="-25" max="20" value="0" oninput="window.mjKycUpdateAutoMaskPos(this.value)" class="w-36 accent-indigo-700" />'
+            + '    </div>'
+            + '    <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-slate-700">'
+            + '      <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" onchange="window.mjKycToggleFullBottomMask(this.checked)" class="w-3.5 h-3.5 accent-indigo-600" /> <span>முழு எண் வரியையும் மறை</span></label>'
+            + '      <label class="flex items-center gap-1.5 cursor-pointer"><input id="chkMjAlreadyMasked" type="checkbox" onchange="window.mjKycRedrawAutoMask()" class="w-3.5 h-3.5 accent-emerald-600" /> <span>என் கார்டு ஏற்கனவே Masked</span></label>'
+            + '    </div>'
+            + '  </div>'
+          : '')
+      + '    <div id="mjKycAutoCheckPill" class="p-2 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-black text-center text-slate-700">🔍 படம் சரிபார்க்கப்படுகிறது...</div>'
+      + '    <button type="button" onclick="window.mjKycMaskConfirm()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">✅ உறுதி செய் &amp; சேமி (Save Masked ID)</button>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+
+    const canvas = document.getElementById("mjKycMaskCanvas");
+    if (!canvas || typeof Image === "undefined") return;
+    const img = new Image();
+    img.onload = async function () {
+      _autoMaskState.imgObj = img;
+      _drawAutoMaskedCanvas();
+      // Run quality check on the loaded canvas
+      if (typeof window.mjKycAnalyzeCanvas === "function") {
+        const res = await window.mjKycAnalyzeCanvas(canvas, typeEl ? typeEl.value : "Masked Aadhaar");
+        if (scope === "friend") {
+          if (!window._mjFriendKycDraft) window._mjFriendKycDraft = {};
+          window._mjFriendKycDraft.autoCheck = res;
+        } else {
+          if (!window._mjCustKycDraft) window._mjCustKycDraft = {};
+          window._mjCustKycDraft.autoCheck = res;
+        }
+        const pill = document.getElementById("mjKycAutoCheckPill");
+        if (pill) {
+          const cls = res.level === "suspicious"
+            ? "bg-rose-100 border-rose-400 text-rose-900"
+            : (res.level === "warn" ? "bg-amber-100 border-amber-400 text-amber-950" : "bg-emerald-100 border-emerald-400 text-emerald-900");
+          pill.className = "p-2 rounded-xl border text-[11px] font-black text-center " + cls;
+          pill.textContent = res.summaryTa;
+        }
+      }
+    };
+    img.src = compressedDataUrl;
+  };
+
+  // 4. In-App Live Selfie Camera Modal (prevents Android TWA/Chrome from killing & restarting the app!)
+  window.mjKycStopLiveCamera = function () {
+    if (_camStream && typeof _camStream.getTracks === "function") {
+      try {
+        _camStream.getTracks().forEach(function (t) { t.stop(); });
+      } catch (e) {}
+    }
+    _camStream = null;
+    const m = document.getElementById("mjLiveSelfieModal");
+    if (m) m.classList.add("hidden");
+  };
+
+  window.mjKycSnapLiveSelfie = function () {
+    const video = document.getElementById("mjLiveSelfieVideo");
+    if (!video || !video.videoWidth) {
+      if (typeof showToast === "function") showToast("⏳ கேமரா தயாராகும் வரை 1 வினாடி காத்திருக்கவும்...", "error");
+      return;
+    }
+    const maxW = 520;
+    const scale = video.videoWidth > maxW ? (maxW / video.videoWidth) : 1;
+    const w = Math.max(1, Math.round(video.videoWidth * scale));
+    const h = Math.max(1, Math.round(video.videoHeight * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    // Mirror horizontally for natural selfie look
+    ctx.translate(w, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(video, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+
+    if (_camScope === "friend") {
+      if (!window._mjFriendKycDraft) window._mjFriendKycDraft = {};
+      window._mjFriendKycDraft.selfiePhoto = dataUrl;
+      const img = document.getElementById("imgMjFriendKycSelfiePrev");
+      const lbl = document.getElementById("mjFriendKycSelfieLabel");
+      if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+      if (lbl) lbl.textContent = "✅ Selfie தயார்";
+      window.mjKycSaveSignupDraft();
+    } else {
+      if (!window._mjCustKycDraft) window._mjCustKycDraft = {};
+      window._mjCustKycDraft.selfiePhoto = dataUrl;
+      window._mjCustKycDraft.status = "pending";
+      const img = document.getElementById("imgMjCustKycSelfiePrev");
+      const lbl = document.getElementById("mjCustKycSelfieLabel");
+      if (img) { img.src = dataUrl; img.classList.remove("hidden"); }
+      if (lbl) lbl.textContent = "✅ Selfie தயார்";
+    }
+    window.mjKycStopLiveCamera();
+    if (typeof showToast === "function") showToast("✅ Selfie எடுக்கப்பட்டது! (ஆப் Restart ஆகாது)", "success");
+  };
+
+  window.mjKycOpenLiveSelfie = async function (scope) {
+    _camScope = scope || "friend";
+    window.mjKycSaveSignupDraft();
+    if (typeof navigator === "undefined" || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      // Fallback to gallery picker (without capture="user" so Android doesn't kill the tab)
+      const inp = document.getElementById(scope === "friend" ? "inpMjFriendKycSelfieFile" : "inpMjCustKycSelfieFile");
+      if (inp) inp.click();
+      return;
+    }
+
+    let modal = document.getElementById("mjLiveSelfieModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjLiveSelfieModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100140] bg-slate-950/95 flex items-center justify-center p-3";
+    modal.style.zIndex = "100140";
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-emerald-500 overflow-hidden">'
+      + '  <div class="bg-gradient-to-r from-emerald-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">🤳 நேரடி Selfie கேமரா</div>'
+      + '    <button type="button" onclick="window.mjKycStopLiveCamera()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-3 space-y-2.5">'
+      + '    <div class="rounded-2xl overflow-hidden bg-black border-2 border-emerald-300 aspect-[3/4] flex items-center justify-center">'
+      + '      <video id="mjLiveSelfieVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);"></video>'
+      + '    </div>'
+      + '    <button type="button" onclick="window.mjKycSnapLiveSelfie()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow cursor-pointer">📸 Selfie எடு (Snap)</button>'
+      + '    <button type="button" onclick="window.mjKycFallbackGallerySelfie()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer">🖼️ அல்லது Gallery-இல் படம் தேர்வு செய்</button>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+
+    try {
+      _camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+      const video = document.getElementById("mjLiveSelfieVideo");
+      if (video) {
+        video.srcObject = _camStream;
+        if (typeof video.play === "function") video.play().catch(function () {});
+      }
+    } catch (e) {
+      window.mjKycStopLiveCamera();
+      if (typeof showToast === "function") showToast("⚠️ கேமரா அனுமதி இல்லை — Gallery-இல் படம் தேர்வு செய்யவும்.", "error");
+      window.mjKycFallbackGallerySelfie();
+    }
+  };
+
+  window.mjKycFallbackGallerySelfie = function () {
+    window.mjKycStopLiveCamera();
+    const inp = document.getElementById(_camScope === "friend" ? "inpMjFriendKycSelfieFile" : "inpMjCustKycSelfieFile");
+    if (inp) inp.click();
+  };
+
+  // Save draft whenever Friend Selfie file fallback succeeds
+  if (typeof window.mjKycHandleFile === "function") {
+    const _prevHF = window.mjKycHandleFile;
+    window.mjKycHandleFile = async function (scope, kind, inputEl) {
+      await _prevHF(scope, kind, inputEl);
+      if (scope === "friend") window.mjKycSaveSignupDraft();
+    };
+  }
+})();
+</script>
+
+
+<script id="mjOwnerSecurityScript">
+(function () {
+  if (window._mjOwnerSecurityLoaded) return;
+  window._mjOwnerSecurityLoaded = true;
+
+  const PIN_HASH_KEY = "MJ_OWNER_PIN_HASH_V1";
+  const IDLE_MIN_KEY = "MJ_OWNER_IDLE_MIN_V1";
+  const OWNER_EMAIL_KEY = "MJ_OWNER_AUTH_EMAIL_V1";
+  let _lastActivityMs = Date.now();
+  let _idleTimer = null;
+  let _isLocked = false;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // Deterministic lightweight hash (works both offline & in Node.js without async SubtleCrypto quirks)
+  window.mjHashPin = function (pinStr) {
+    const s = "MJ_SALT_2026_" + String(pinStr || "").trim();
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "pin_" + (h >>> 0).toString(16);
+  };
+
+  window.mjGetOwnerSecurityConfig = function () {
+    let pinHash = "", idleMin = 10, ownerEmail = "";
+    try {
+      pinHash = localStorage.getItem(PIN_HASH_KEY) || "";
+      idleMin = Number(localStorage.getItem(IDLE_MIN_KEY) || 10) || 10;
+      ownerEmail = localStorage.getItem(OWNER_EMAIL_KEY) || "";
+    } catch (e) {}
+    return { hasPin: !!pinHash, pinHash: pinHash, idleMin: idleMin, ownerEmail: ownerEmail };
+  };
+
+  window.mjCheckOwnerPin = function (rawPin) {
+    const cfg = window.mjGetOwnerSecurityConfig();
+    if (!cfg.hasPin) return true;
+    return window.mjHashPin(rawPin) === cfg.pinHash;
+  };
+
+  window.mjSaveOwnerSecuritySettings = function () {
+    const p1 = (document.getElementById("inpMjOwnerNewPin")?.value || "").trim();
+    const idleSel = document.getElementById("selMjOwnerIdleMin");
+    const emailInp = document.getElementById("inpMjOwnerAuthEmail");
+    const idleMin = idleSel ? Number(idleSel.value || 10) : 10;
+    const ownerEmail = emailInp ? String(emailInp.value || "").trim().toLowerCase() : "";
+
+    if (p1 && !/^\d{4,6}$/.test(p1)) {
+      if (typeof showToast === "function") showToast("⚠️ PIN எண் 4 முதல் 6 இலக்க எண்களாக இருக்க வேண்டும்!", "error");
+      return false;
+    }
+    try {
+      if (p1) localStorage.setItem(PIN_HASH_KEY, window.mjHashPin(p1));
+      localStorage.setItem(IDLE_MIN_KEY, String(idleMin));
+      if (ownerEmail) localStorage.setItem(OWNER_EMAIL_KEY, ownerEmail);
+    } catch (e) {}
+    _lastActivityMs = Date.now();
+    window.mjRefreshOwnerSecurityBadge();
+    if (typeof showToast === "function") showToast("🛡️ Owner பாதுகாப்பு அமைப்புகள் சேமிக்கப்பட்டன!", "success");
+    return true;
+  };
+
+  window.mjClearOwnerPin = function () {
+    try { localStorage.removeItem(PIN_HASH_KEY); } catch (e) {}
+    window.mjRefreshOwnerSecurityBadge();
+    if (typeof showToast === "function") showToast("🔓 Auto-Lock PIN நீக்கப்பட்டது.", "success");
+  };
+
+  window.mjLockMasterNow = function (reasonMsg) {
+    const cfg = window.mjGetOwnerSecurityConfig();
+    if (!cfg.hasPin) {
+      window.mjOpenOwnerSecurityModal();
+      if (typeof showToast === "function") showToast("ℹ️ முதலில் 4–6 இலக்க Owner PIN அமைக்கவும்.", "error");
+      return;
+    }
+    _isLocked = true;
+    let modal = document.getElementById("mjMasterIdleLockModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjMasterIdleLockModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100150] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4";
+    modal.style.zIndex = "100150";
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-amber-400 p-5 space-y-3 text-center">'
+      + '  <div class="text-3xl">🔒</div>'
+      + '  <div class="text-base font-black text-slate-900">Master App பூட்டப்பட்டுள்ளது</div>'
+      + '  <div class="text-xs font-bold text-slate-600">' + _esc(reasonMsg || "பாதுகாப்பு காரணத்திற்காக உங்கள் Owner PIN-ஐ உள்ளிட்டுத் திறக்கவும்.") + '</div>'
+      + '  <input id="inpMjMasterUnlockPin" type="password" inputmode="numeric" maxlength="6" onkeydown="if(event.key===\'Enter\') window.mjTryUnlockMasterPin()" placeholder="4–6 இலக்க Owner PIN" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 text-center text-lg font-black tracking-widest text-slate-900" />'
+      + '  <div id="mjMasterUnlockPinErr" class="hidden text-xs font-black text-rose-700"></div>'
+      + '  <button type="button" onclick="window.mjTryUnlockMasterPin()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow cursor-pointer">🔓 திறக்கவும் (Unlock)</button>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjTryUnlockMasterPin = function () {
+    const inp = document.getElementById("inpMjMasterUnlockPin");
+    const err = document.getElementById("mjMasterUnlockPinErr");
+    const val = inp ? String(inp.value || "").trim() : "";
+    if (!window.mjCheckOwnerPin(val)) {
+      if (err) { err.textContent = "❌ தவறான PIN எண்! மீண்டும் முயற்சிக்கவும்."; err.classList.remove("hidden"); }
+      return;
+    }
+    _isLocked = false;
+    _lastActivityMs = Date.now();
+    const m = document.getElementById("mjMasterIdleLockModal");
+    if (m) m.classList.add("hidden");
+  };
+
+  window.mjSignInOwnerGoogle = async function () {
+    const stEl = document.getElementById("mjOwnerGoogleAuthStatus");
+    if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+      if (stEl) stEl.textContent = "⚠️ Firebase Auth SDK கிடைக்கவில்லை.";
+      return;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const res = await firebase.auth().signInWithPopup(provider);
+      const user = res && res.user;
+      if (!user || !user.email) return;
+      const email = String(user.email).trim().toLowerCase();
+      const cfg = window.mjGetOwnerSecurityConfig();
+      if (cfg.ownerEmail && cfg.ownerEmail !== email) {
+        await firebase.auth().signOut();
+        if (stEl) stEl.textContent = "❌ அனுமதியற்ற மின்னஞ்சல் (" + email + ")! பதிவு செய்த Owner Email: " + cfg.ownerEmail;
+        return;
+      }
+      if (!cfg.ownerEmail) {
+        try { localStorage.setItem(OWNER_EMAIL_KEY, email); } catch (e) {}
+        const emailInp = document.getElementById("inpMjOwnerAuthEmail");
+        if (emailInp) emailInp.value = email;
+      }
+      if (stEl) stEl.textContent = "✅ Google Auth இணைக்கப்பட்டது: " + email;
+      window.mjRefreshOwnerSecurityBadge();
+      if (typeof showToast === "function") showToast("🛡️ Owner Google Auth வெற்றி: " + email, "success");
+    } catch (e) {
+      if (stEl) stEl.textContent = "⚠️ Google Sign-In பிழை (Firebase Console -> Authentication -> Google Enable செய்யவும்): " + (e.message || "");
+    }
+  };
+
+  window.mjOpenOwnerSecurityModal = function () {
+    const cfg = window.mjGetOwnerSecurityConfig();
+    let modal = document.getElementById("mjOwnerSecurityModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjOwnerSecurityModal";
+      document.body.appendChild(modal);
+    }
+    modal.className = "fixed inset-0 z-[100130] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    modal.style.zIndex = "100130";
+
+    const curUser = (typeof firebase !== "undefined" && typeof firebase.auth === "function" && firebase.auth().currentUser) ? firebase.auth().currentUser : null;
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-indigo-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">🛡️ Owner பாதுகாப்பு மையம் (Master Security)</div>'
+      + '    <button type="button" onclick="document.getElementById(\'mjOwnerSecurityModal\')?.classList.add(\'hidden\')" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 text-left">'
+      + '    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">'
+      + '      <div class="text-xs font-black text-indigo-950">1️⃣ Firebase Owner Google Sign-In</div>'
+      + '      <input id="inpMjOwnerAuthEmail" type="email" value="' + _esc(cfg.ownerEmail) + '" placeholder="Owner Gmail (எ.கா: karan...@gmail.com)" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '      <div id="mjOwnerGoogleAuthStatus" class="text-[11px] font-bold text-indigo-900">' + (curUser ? ('✅ Google Auth இணைக்கப்பட்டது: ' + _esc(curUser.email)) : 'ℹ️ Google Sign-In இன்னும் இணைக்கப்படவில்லை') + '</div>'
+      + '      <button type="button" onclick="window.mjSignInOwnerGoogle()" class="w-full py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">🔐 Google கணக்கில் Owner உள்நுழைவு</button>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">'
+      + '      <div class="text-xs font-black text-amber-950">2️⃣ Auto-Lock Idle PIN (' + (cfg.hasPin ? '✅ அமைக்கப்பட்டது' : '⏳ அமைக்கப்படவில்லை') + ')</div>'
+      + '      <div class="grid grid-cols-2 gap-2">'
+      + '        <input id="inpMjOwnerNewPin" type="password" inputmode="numeric" maxlength="6" placeholder="புதிய 4–6 இலக்க PIN" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900" />'
+      + '        <select id="selMjOwnerIdleMin" class="w-full px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-900">'
+      + '          <option value="5"' + (cfg.idleMin === 5 ? ' selected' : '') + '>5 நிமிடம் Idle Lock</option>'
+      + '          <option value="10"' + (cfg.idleMin === 10 ? ' selected' : '') + '>10 நிமிடம் Idle Lock</option>'
+      + '          <option value="15"' + (cfg.idleMin === 15 ? ' selected' : '') + '>15 நிமிடம் Idle Lock</option>'
+      + '        </select>'
+      + '      </div>'
+      + '      <div class="flex gap-2">'
+      + '        <button type="button" onclick="window.mjSaveOwnerSecuritySettings()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">💾 சேமி</button>'
+      + (cfg.hasPin ? '<button type="button" onclick="window.mjClearOwnerPin()" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">PIN நீக்கு</button>' : '')
+      + '      </div>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjRefreshOwnerSecurityBadge = function () {
+    if (typeof document === "undefined") return;
+    let bar = document.getElementById("mjOwnerSecurityFloatingBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "mjOwnerSecurityFloatingBar";
+      bar.className = "fixed bottom-16 left-3 z-[9990] flex items-center gap-1.5";
+      document.body.appendChild(bar);
+    }
+    const cfg = window.mjGetOwnerSecurityConfig();
+    bar.innerHTML = ''
+      + '<button type="button" onclick="window.mjOpenOwnerSecurityModal()" class="px-2.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/60 text-[10px] font-black shadow-lg cursor-pointer">🛡️ Security' + (cfg.hasPin ? ' (PIN)' : '') + '</button>'
+      + (cfg.hasPin ? '<button type="button" onclick="window.mjLockMasterNow()" class="px-2.5 py-1.5 rounded-full bg-rose-700/90 hover:bg-rose-800 text-white border border-rose-300 text-[10px] font-black shadow-lg cursor-pointer">🔒 Lock</button>' : '');
+  };
+
+  // Master Actions: Block/Unblock Number + Force Logout 1-Device Session
+  window.mjToggleBlockFriendPhone = function (phone, nextBlocked, name) {
+    const doRun = async function () {
+      if (typeof mjDb === "undefined" || !mjDb) return;
+      try {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+          isFriendUserProfile: true,
+          blocked: !!nextBlocked,
+          blockedAt: nextBlocked ? new Date().toISOString() : ""
+        }, { merge: true });
+        if (typeof showToast === "function") {
+          showToast(nextBlocked ? ("🚫 " + name + " (" + phone + ") தடை செய்யப்பட்டது!") : ("✅ " + name + " (" + phone + ") தடை நீக்கப்பட்டது!"), "success");
+        }
+      } catch (e) {}
+    };
+    if (typeof window.mjConfirmAction === "function") {
+      window.mjConfirmAction(
+        (nextBlocked ? "🚫 எண்ணைத் தடை செய்யவா? (" : "✅ தடையை நீக்கவா? (") + name + " - " + phone + ")",
+        doRun
+      );
+    } else {
+      doRun();
+    }
+  };
+
+  window.mjForceLogoutFriendDevice = async function (phone, name) {
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    try {
+      const newTok = "revoked_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+        isFriendUserProfile: true,
+        activeDeviceToken: newTok
+      }, { merge: true });
+      if (typeof showToast === "function") {
+        showToast("🔌 " + name + " (" + phone + ") போனிலிருந்து உடனே வெளியேற்றப்பட்டது!", "success");
+      }
+    } catch (e) {}
+  };
+
+  // Idle timeout watcher (runs every 30s)
+  if (typeof document !== "undefined") {
+    ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (evName) {
+      document.addEventListener(evName, function () { _lastActivityMs = Date.now(); }, { passive: true });
+    });
+    setInterval(function () {
+      if (_isLocked) return;
+      const cfg = window.mjGetOwnerSecurityConfig();
+      if (!cfg.hasPin) return;
+      if ((Date.now() - _lastActivityMs) >= (cfg.idleMin * 60 * 1000)) {
+        window.mjLockMasterNow(cfg.idleMin + " நிமிடம் பயன்பாடு இல்லாததால் தானாகப் பூட்டப்பட்டது.");
+      }
+    }, 30000);
+    const _initSec = function () { setTimeout(window.mjRefreshOwnerSecurityBadge, 200); };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", _initSec);
+    } else {
+      _initSec();
+    }
+  }
 })();
 </script>
 
