@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v26.91: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v26.92: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -832,7 +832,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.91</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v26.92</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -22608,7 +22608,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v26.91 owner settings if present
+      // Migrate legacy v26.92 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
