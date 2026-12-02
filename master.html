@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.18: Version synced to v27.18 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.20: Version synced to v27.20 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.18</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.20</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -12155,13 +12155,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.18) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.20) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.18)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.20)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -12182,7 +12182,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 <ul class="list-disc pl-5 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
                   <li><strong>ஜாதகம் கணிக்க (1 ஜாதகம் = 1 கட்டணம்):</strong> முதலில் பிறந்த தேதி &amp; நேரத்தைத் தேர்ந்தெடுத்து <strong>⚡ செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</strong> அழுத்தினால் 2 வினாடியில் அந்த ஜாதகம் தானாகத் திறக்கும் (OTP தேவையில்லை). ஏற்கனவே பணம் கட்டிய தேதி/நேரத்திற்கு மறுபடி கட்டணம் கேட்காது.</li>
                   <li><strong>திருமணப் பொருத்தம் &amp; வாஸ்து சாஸ்திரம்:</strong> 10 பொருத்தம் + நாடி/ரஜ்ஜு ஆய்வு மற்றும் மனை ஆயாதி வாஸ்து ஆகியவற்றுக்கும் இதே உடனடி Auto-Unlock / OTP வசதி உள்ளது.</li>
-                  <li><strong>நேரடி UPI / Owner OTP &amp; Open to All:</strong> நேரடி UPI QR மூலம் பணம் அனுப்பினால் 6-இலக்கக் குறியீட்டை ஆப் உரிமையாளருக்கு அனுப்பி OTP பெறலாம். நிர்வாகி <strong>🌐 Open to All</strong> இயக்கியிருந்தால் அந்தச் சேவை அனைவருக்கும் இலவசமாகத் திறக்கும்.</li>
+                  <li><strong>நேரடி UPI / Owner OTP &amp; Open to All:</strong> நேரடி UPI QR மூலம் பணம் அனுப்பினால் 6-இலக்கக் குறியீட்டை ஆப் உரிமையாளருக்கு அனுப்பி OTP பெறலாம். நிர்வாகி கடவுச்சொல் உறுதிப்படுத்தலுடன் <strong>🌐 Open to All</strong> இயக்கியிருந்தால் அந்தச் சேவை அனைவருக்கும் இலவசமாகத் திறக்கும்.</li>
                 </ul>
               </div>
 
@@ -12649,30 +12649,28 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       </div>
       <button type="button" onclick="mjCloseSideMenu()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#2e050d] font-extrabold text-xs cursor-pointer">✕ மூடு</button>
     </div>
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-3">
-      <!-- 🌐 Top-of-Menu: Open to All (3 Services Free Toggle) -->
-      <div id="mjMasterOpenToAllPanel" class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-950 text-white border-2 border-amber-400 shadow-lg space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">🌐</span>
-            <div>
-              <div class="text-xs sm:text-sm font-black text-amber-300">Open to All (அனைவருக்கும் இலவசம்)</div>
-              <div class="text-[10px] font-bold text-emerald-100/90">தேவைப்பட்டால் எந்த சேவையையும் அனைவருக்கும் இலவசமாகத் திறக்கலாம்</div>
-            </div>
+    <div class="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-3 w-full box-border">
+      <!-- 🌐 Top-of-Menu: Open to All (3 Services Free Toggle with Password Lock) -->
+      <div id="mjMasterOpenToAllPanel" class="w-full min-w-0 p-3 rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-950 text-white border-2 border-amber-400 shadow-lg space-y-2 box-border">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="text-base shrink-0 mt-0.5">🌐</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-black text-amber-300 leading-tight">Open to All (அனைவருக்கும் இலவசம்)</div>
+            <div class="text-[10px] font-bold text-emerald-100/90 mt-0.5 leading-snug">🔐 கடவுச்சொல் பாதுகாப்புடன் எந்த சேவையையும் இலவசமாகத் திறக்கலாம் / மூடலாம்</div>
           </div>
         </div>
-        <div class="grid grid-cols-1 gap-1.5">
-          <button id="btnMjOpenAll_jathagam" type="button" onclick="window.mjToggleMasterOpenToAll('jathagam')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
-            <span>🪐 ஜாதகம் கணிக்க</span>
-            <span id="lblMjOpenAll_jathagam" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+        <div class="grid grid-cols-1 gap-1.5 w-full">
+          <button id="btnMjOpenAll_jathagam" type="button" onclick="window.mjOpenConfirmOpenToAllModal('jathagam')" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between gap-2 text-xs font-black cursor-pointer transition">
+            <span class="truncate text-left">🪐 ஜாதகம் கணிக்க</span>
+            <span id="lblMjOpenAll_jathagam" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF</span>
           </button>
-          <button id="btnMjOpenAll_porutham" type="button" onclick="window.mjToggleMasterOpenToAll('porutham')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
-            <span>💍 திருமணப் பொருத்தம்</span>
-            <span id="lblMjOpenAll_porutham" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+          <button id="btnMjOpenAll_porutham" type="button" onclick="window.mjOpenConfirmOpenToAllModal('porutham')" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between gap-2 text-xs font-black cursor-pointer transition">
+            <span class="truncate text-left">💍 திருமணப் பொருத்தம்</span>
+            <span id="lblMjOpenAll_porutham" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF</span>
           </button>
-          <button id="btnMjOpenAll_vasthu" type="button" onclick="window.mjToggleMasterOpenToAll('vasthu')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
-            <span>🏠 வாஸ்து சாஸ்திரம்</span>
-            <span id="lblMjOpenAll_vasthu" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+          <button id="btnMjOpenAll_vasthu" type="button" onclick="window.mjOpenConfirmOpenToAllModal('vasthu')" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between gap-2 text-xs font-black cursor-pointer transition">
+            <span class="truncate text-left">🏠 வாஸ்து சாஸ்திரம்</span>
+            <span id="lblMjOpenAll_vasthu" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF</span>
           </button>
         </div>
       </div>
@@ -12684,8 +12682,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <div id="mjNotebookAccessNotice" class="text-[11px] font-bold text-emerald-800">28-பக்க பாரம்பரிய நோட்டு அல்லது 16-பக்க திருவள்ளுவர் ஜாதக நோட்டு — தேவையானதைத் தேர்வு செய்யவும்.</div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="inpNotebookType" onchange="window.mjOnNotebookTypeChange(this.value)" class="px-3 py-1.5 rounded-xl border-2 border-emerald-500 text-xs font-extrabold text-emerald-950 bg-white shadow-2xs">
+        <div class="w-full min-w-0">
+          <select id="inpNotebookType" onchange="window.mjOnNotebookTypeChange(this.value)" class="w-full max-w-full px-3 py-2 rounded-xl border-2 border-emerald-500 text-xs font-extrabold text-emerald-950 bg-white shadow-2xs truncate">
             <option value="note1">📘 நோட்டு 1: பாரம்பரிய ஜாதகப் புத்தகம் (28 பக்கம்)</option>
             <option value="note2">📜 நோட்டு 2: திருவள்ளுவர் ஜாதக நோட்டு (16 பக்கம்)</option>
           </select>
@@ -12700,8 +12698,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <div class="text-[11px] font-semibold text-stone-600">புதிய ஜாதகம் உருவாக்கும் போதெல்லாம் முருகன், விநாயகர், பார்வதி, மகாலட்சுமி, கலைவாணி திருவுருவப் படம் தானாக மாறும்!</div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="inpPage0Deity" onchange="calculateAndFillBook()" class="px-3 py-1.5 rounded-xl border border-amber-400 text-xs font-extrabold text-amber-950 bg-white shadow-2xs">
+        <div class="w-full min-w-0 flex flex-wrap items-center gap-2">
+          <select id="inpPage0Deity" onchange="calculateAndFillBook()" class="w-full max-w-full px-3 py-2 rounded-xl border border-amber-400 text-xs font-extrabold text-amber-950 bg-white shadow-2xs truncate">
             <option value="auto" selected>🔄 தானியங்கி (புதிய ஜாதகம் உருவாக்கும்போது மாறும்)</option>
             <option value="murugan">🦚 முருகப்பெருமான்</option>
             <option value="vinayagar">🐘 விநாயகப் பெருமான்</option>
@@ -24511,7 +24509,23 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 (function () {
   if (window._mjMasterOpenToAllLoaded) return;
   window._mjMasterOpenToAllLoaded = true;
-  window._mjMasterOpenToAllState = { jathagam: false, porutham: false, vasthu: false };
+  const DEFAULT_OPEN_ALL_PWD = "81229102@Opentoall";
+  const LOCAL_PWD_KEY = "MJ_OPEN_TO_ALL_PWD_V1";
+  window._mjMasterOpenToAllState = { jathagam: false, porutham: false, vasthu: false, lockPassword: "" };
+  let _pendingSvcKey = "";
+  let _pendingEmailOtp = "";
+  let _pendingEmailOtpExp = 0;
+
+  function _getCurrentOpenAllPwd() {
+    if (window._mjMasterOpenToAllState && window._mjMasterOpenToAllState.lockPassword) {
+      return String(window._mjMasterOpenToAllState.lockPassword).trim();
+    }
+    try {
+      const localP = localStorage.getItem(LOCAL_PWD_KEY);
+      if (localP && localP.trim()) return localP.trim();
+    } catch (e) {}
+    return DEFAULT_OPEN_ALL_PWD;
+  }
 
   function _renderOpenAllUi() {
     const st = window._mjMasterOpenToAllState || {};
@@ -24521,14 +24535,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const lbl = document.getElementById("lblMjOpenAll_" + k);
       if (btn) {
         btn.className = on
-          ? "w-full px-3 py-2 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border-2 border-amber-300 flex items-center justify-between text-xs font-black cursor-pointer transition"
-          : "w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition";
+          ? "w-full min-w-0 px-2.5 py-2 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border-2 border-amber-300 flex items-center justify-between gap-2 text-xs font-black cursor-pointer transition"
+          : "w-full min-w-0 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between gap-2 text-xs font-black cursor-pointer transition";
       }
       if (lbl) {
         lbl.className = on
-          ? "px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow"
-          : "px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black";
-        lbl.textContent = on ? "🌐 ON — Open to All" : "🔒 OFF (கட்டணம் / OTP)";
+          ? "shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow"
+          : "shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black";
+        lbl.textContent = on ? "🌐 ON (FREE)" : "🔒 OFF";
       }
     });
   }
@@ -24544,19 +24558,104 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         window._mjMasterOpenToAllState = {
           jathagam: !!d.jathagam,
           porutham: !!d.porutham,
-          vasthu: !!d.vasthu
+          vasthu: !!d.vasthu,
+          lockPassword: String(d.lockPassword || "").trim()
         };
+        if (d.lockPassword) {
+          try { localStorage.setItem(LOCAL_PWD_KEY, String(d.lockPassword).trim()); } catch (e) {}
+        }
         _renderOpenAllUi();
       }, function () {});
     } catch (e) {}
   }
 
-  window.mjToggleMasterOpenToAll = async function (serviceKey) {
-    if (typeof mjDb === "undefined" || !mjDb) return;
+  window.mjToggleOpenAllPwdVis = function () {
+    const i = document.getElementById("inpMjOpenAllLockPwd");
+    if (i) i.type = (i.type === "password" ? "text" : "password");
+  };
+  window.mjToggleOpenAllForgotBox = function () {
+    const b = document.getElementById("mjOpenAllForgotBox");
+    if (b) b.classList.toggle("hidden");
+  };
+  window.mjCloseOpenToAllModal = function () {
+    const m = document.getElementById("mjOpenToAllConfirmModal");
+    if (m) { m.classList.add("hidden"); m.style.display = "none"; }
+    _pendingSvcKey = "";
+  };
+
+  window.mjOpenConfirmOpenToAllModal = function (serviceKey) {
+    _pendingSvcKey = serviceKey;
+    const names = { jathagam: "🪐 ஜாதகம் கணிக்க", porutham: "💍 திருமணப் பொருத்தம்", vasthu: "🏠 வாஸ்து சாஸ்திரம்" };
+    const curOn = !!(window._mjMasterOpenToAllState && window._mjMasterOpenToAllState[serviceKey]);
+    const nextAction = curOn
+      ? ("🔒 " + (names[serviceKey] || serviceKey) + " — Open to All நிறுத்தி வழக்கமான கட்டணம் / OTP முறைக்கு மாற்றவா?")
+      : ("🌐 " + (names[serviceKey] || serviceKey) + " — அனைவருக்கும் இலவசமாகத் திறக்கவா (Open to All ON)?");
+
+    let m = document.getElementById("mjOpenToAllConfirmModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "mjOpenToAllConfirmModal";
+      document.body.appendChild(m);
+    }
+    m.className = "fixed inset-0 z-[100250] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    m.style.zIndex = "100250";
+    m.style.display = "";
+    m.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black text-amber-300">🔐 Open to All பாதுகாப்பு உறுதிப்படுத்தல்</div>'
+      + '    <button type="button" onclick="window.mjCloseOpenToAllModal()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 text-left">'
+      + '    <div class="p-3 rounded-2xl ' + (curOn ? 'bg-rose-50 border border-rose-300 text-rose-950' : 'bg-emerald-50 border border-emerald-300 text-emerald-950') + ' text-xs font-black leading-relaxed">' + nextAction + '</div>'
+      + '    <div>'
+      + '      <label class="block text-xs font-black text-slate-800 mb-1">🔑 Open to All கடவுச்சொல் (Password)</label>'
+      + '      <div class="relative">'
+      + '        <input id="inpMjOpenAllLockPwd" type="password" placeholder="கடவுச்சொல் உள்ளிடவும்..." class="w-full px-3.5 py-2.5 pr-11 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-sm font-bold text-slate-900 bg-slate-50 focus:bg-white" />'
+      + '        <button type="button" onclick="window.mjToggleOpenAllPwdVis()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sm cursor-pointer">👁️</button>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div id="mjOpenAllPwdErr" class="hidden p-2 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center"></div>'
+      + '    <div class="flex gap-2">'
+      + '      <button id="btnMjConfirmOpenAllSubmit" type="button" onclick="window.mjConfirmOpenToAllWithPwd()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow cursor-pointer">✅ உறுதி செய்து மாற்று</button>'
+      + '      <button type="button" onclick="window.mjCloseOpenToAllModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer">ரத்து</button>'
+      + '    </div>'
+      + '    <div class="pt-2 border-t border-slate-200">'
+      + '      <button type="button" onclick="window.mjToggleOpenAllForgotBox()" class="w-full text-center text-[11px] font-black text-indigo-800 underline cursor-pointer">📧 கடவுச்சொல் மறந்ததா? (Email OTP மூலம் Reset செய்)</button>'
+      + '      <div id="mjOpenAllForgotBox" class="hidden mt-2.5 p-3 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">'
+      + '        <div class="text-[11px] font-bold text-indigo-950">உங்கள் நிர்வாகி Email (karan812291@gmail.com) வழியாக 6-இலக்க OTP பெற்று புதிய கடவுச்சொல் அமைக்கலாம்:</div>'
+      + '        <button type="button" onclick="window.mjSendOpenAllResetEmailOtp()" class="w-full py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow cursor-pointer">📨 Email OTP அனுப்பு (karan812291@gmail.com)</button>'
+      + '        <div id="mjOpenAllResetStatus" class="hidden text-[11px] font-extrabold text-indigo-900 text-center"></div>'
+      + '        <div id="mjOpenAllResetFields" class="hidden space-y-2 pt-1">'
+      + '          <input id="inpMjOpenAllResetOtp" type="tel" maxlength="6" inputmode="numeric" placeholder="Email-இல் வந்த 6-இலக்க OTP" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-black tracking-widest text-center text-slate-900" />'
+      + '          <input id="inpMjOpenAllNewPwd" type="text" placeholder="புதிய Open to All கடவுச்சொல் (குறைந்தது 6 எழுத்து)" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-bold text-slate-900" />'
+      + '          <button type="button" onclick="window.mjApplyOpenAllEmailReset()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">💾 புதிய கடவுச்சொல் சேமி</button>'
+      + '        </div>'
+      + '      </div>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    setTimeout(function () { document.getElementById("inpMjOpenAllLockPwd")?.focus(); }, 100);
+  };
+
+  window.mjConfirmOpenToAllWithPwd = async function () {
+    const errEl = document.getElementById("mjOpenAllPwdErr");
+    const showErr = function (msg) { if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); } };
+    if (errEl) errEl.classList.add("hidden");
+    const entered = (document.getElementById("inpMjOpenAllLockPwd")?.value || "").trim();
+    if (!entered) { showErr("⚠️ தயவுசெய்து கடவுச்சொல்லை உள்ளிடவும்."); return; }
+    if (entered !== _getCurrentOpenAllPwd()) {
+      showErr("❌ தவறான கடவுச்சொல்! சரியான Open to All கடவுச்சொல் உள்ளிடவும் (அல்லது Email OTP மூலம் Reset செய்யவும்).");
+      return;
+    }
+    const serviceKey = _pendingSvcKey;
+    if (!serviceKey || typeof mjDb === "undefined" || !mjDb) return;
     if (typeof window.mjEnsureMasterCloudAuth === "function") {
       const ok = await window.mjEnsureMasterCloudAuth(false);
       if (!ok) return;
     }
+    const btn = document.getElementById("btnMjConfirmOpenAllSubmit");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ சேமிக்கிறது..."; }
     const nextVal = !(window._mjMasterOpenToAllState && window._mjMasterOpenToAllState[serviceKey]);
     const names = { jathagam: "ஜாதகம் கணிக்க", porutham: "திருமணப் பொருத்தம்", vasthu: "வாஸ்து சாஸ்திரம்" };
     try {
@@ -24564,13 +24663,98 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         [serviceKey]: nextVal,
         updatedAt: new Date().toISOString()
       }, { merge: true });
+      window.mjCloseOpenToAllModal();
       if (typeof showToast === "function") {
         showToast(nextVal
           ? ("🌐 " + (names[serviceKey] || serviceKey) + " — அனைவருக்கும் இலவசமாகத் திறக்கப்பட்டது (Open to All ON)!")
           : ("🔒 " + (names[serviceKey] || serviceKey) + " — Open to All நிறுத்தப்பட்டது (வழக்கமான கட்டணம் / OTP)."), "success");
       }
     } catch (e) {
-      if (typeof showToast === "function") showToast("⚠️ மாற்ற முடியவில்லை: " + (e.code || ""), "error");
+      showErr("⚠️ மாற்ற முடியவில்லை: " + (e.code || "error"));
+      if (btn) { btn.disabled = false; btn.textContent = "✅ உறுதி செய்து மாற்று"; }
+    }
+  };
+
+  window.mjSendOpenAllResetEmailOtp = async function () {
+    const stEl = document.getElementById("mjOpenAllResetStatus");
+    const setSt = function (msg) { if (stEl) { stEl.textContent = msg; stEl.classList.remove("hidden"); } };
+    let cfg = null;
+    try { cfg = JSON.parse(localStorage.getItem("MJ_EMAILJS_CFG_V1") || "null"); } catch (e) {}
+    if ((!cfg || !cfg.serviceId || !cfg.templateId || !cfg.publicKey || !cfg.email) && typeof mjDb !== "undefined" && mjDb) {
+      try {
+        const snap = await mjDb.collection("panchangam_years").doc("app_passwords_config").get();
+        if (snap && snap.exists && snap.data() && snap.data().emailJsConfig) {
+          cfg = snap.data().emailJsConfig;
+          try { localStorage.setItem("MJ_EMAILJS_CFG_V1", JSON.stringify(cfg)); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    if (!cfg || !cfg.serviceId || !cfg.templateId || !cfg.publicKey || !cfg.email) {
+      setSt("⚠️ EmailJS அமைப்பு இன்னும் சேமிக்கப்படவில்லை. Password Manager → EmailJS Setup-இல் அமைத்த பிறகு Email OTP அனுப்பலாம்.");
+      return;
+    }
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    _pendingEmailOtp = otp;
+    _pendingEmailOtpExp = Date.now() + 5 * 60 * 1000;
+    setSt("⏳ " + cfg.email + " முகவரிக்கு OTP அனுப்பப்படுகிறது...");
+    try {
+      const resp = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: cfg.serviceId,
+          template_id: cfg.templateId,
+          user_id: cfg.publicKey,
+          template_params: {
+            to_email: cfg.email,
+            otp_code: otp,
+            app_name: "முருகேசன் ஜோதிடம் — Open to All Password Reset"
+          }
+        })
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      setSt("✅ " + cfg.email + " முகவரிக்கு 6-இலக்க OTP அனுப்பப்பட்டது!");
+      document.getElementById("mjOpenAllResetFields")?.classList.remove("hidden");
+    } catch (e) {
+      setSt("❌ Email OTP அனுப்ப முடியவில்லை: " + (e.message || "error"));
+    }
+  };
+
+  window.mjApplyOpenAllEmailReset = async function () {
+    const stEl = document.getElementById("mjOpenAllResetStatus");
+    const setSt = function (msg) { if (stEl) { stEl.textContent = msg; stEl.classList.remove("hidden"); } };
+    const code = (document.getElementById("inpMjOpenAllResetOtp")?.value || "").replace(/\D/g, "").trim();
+    const newPwd = (document.getElementById("inpMjOpenAllNewPwd")?.value || "").trim();
+    if (!_pendingEmailOtp || Date.now() > _pendingEmailOtpExp) {
+      setSt("⏳ OTP காலாவதியாகிவிட்டது. மீண்டும் Email OTP அனுப்பவும்.");
+      return;
+    }
+    if (code !== _pendingEmailOtp) {
+      setSt("❌ தவறான Email OTP! மின்னஞ்சலில் வந்த 6-இலக்க எண்ணைச் சரியாக உள்ளிடவும்.");
+      return;
+    }
+    if (newPwd.length < 6) {
+      setSt("⚠️ புதிய கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.");
+      return;
+    }
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      await mjDb.collection("panchangam_years").doc("app_open_to_all_config").set({
+        lockPassword: newPwd,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      try { localStorage.setItem(LOCAL_PWD_KEY, newPwd); } catch (e) {}
+      _pendingEmailOtp = "";
+      setSt("✅ புதிய Open to All கடவுச்சொல் வெற்றிகரமாகச் சேமிக்கப்பட்டது!");
+      const inp = document.getElementById("inpMjOpenAllLockPwd");
+      if (inp) inp.value = newPwd;
+      document.getElementById("mjOpenAllForgotBox")?.classList.add("hidden");
+      if (typeof showToast === "function") showToast("🔑 Open to All புதிய கடவுச்சொல் சேமிக்கப்பட்டது!", "success");
+    } catch (e) {
+      setSt("⚠️ சேமிக்க முடியவில்லை: " + (e.code || "error"));
     }
   };
 
