@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.08: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -869,7 +869,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.08</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.09</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -17352,7 +17352,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const gatewayBtnHtml = _canAutoRzp
           ? `<button type="button" onclick="window.mjStartCashfreeAutoPay('${serviceKey}', ${amt})" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 border border-emerald-300 cursor-pointer">
                <span>⚡</span>
-               <span>₹${amt} உடனடி Auto-Unlock (Razorpay UPI / Card)</span>
+               <span>₹${amt} செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</span>
              </button>
              <div class="text-[10px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">
                ⚡ மேலே உள்ள பிறந்த தேதி & நேர ஜாதகத்திற்கு மட்டும் 2 வினாடிகளில் தானாகத் திறக்கும் (1 ஜாதகம் = 1 கட்டணம் • OTP தேவையில்லை!)
@@ -17364,6 +17364,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <div class="font-black text-xs sm:text-sm text-[#13294b]">📲 கட்டணம் செலுத்தித் திறக்க (Payment &amp; Auto-Unlock)</div>
             ${amtHtml}
             ${gatewayBtnHtml}
+            <details class="mt-2 rounded-xl border border-slate-200 bg-slate-50/80 p-2 text-center">
+              <summary class="cursor-pointer text-[11px] font-black text-slate-700 select-none">🔽 நேரடி UPI QR / ஆப் உரிமையாளர் OTP வழி (Manual)</summary>
+              <div class="pt-2 space-y-2">
             <div class="flex justify-center pt-1">
               <img src="${window.MJ_OWNER_UPI_QR_URI}" alt="UPI QR karan812291@okaxis" class="w-36 sm:w-40 h-auto rounded-xl border border-slate-300 shadow-xs" />
             </div>
@@ -17376,6 +17379,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               ✅ நேரடியாக UPI QR / UPI ID மூலம் பணம் அனுப்பினால் மட்டும், கீழே உள்ள 6-இலக்க குறியீட்டை ஆப் உரிமையாளர் (ஜெ. கரண் BE, DA. — 7418609681) அவர்களிடம் அனுப்பி OTP கேட்டுப் பெற்றுக்கொள்ளவும்
             </div>
             <a href="${upiUrl}" class="inline-block px-4 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow">📲 UPI App-இல் நேரடியாகச் செலுத்து</a>
+              </div>
+            </details>
           </div>
         `;
       };
@@ -19568,6 +19573,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         try { localStorage.removeItem(USER_STORAGE_KEY); } catch (e) {}
         window._mjUserDocSnapshot = null;
         window._mjUserVerified = false;
+        window._mjUserPaidCharts = {};
+        window._mjLastPermSig = "";
+        try { sessionStorage.removeItem("MJ_LAST_PAID_CHART_DOB_TOB"); localStorage.removeItem("MJ_VERIFIED_PAYMENT_UNLOCK_V1"); } catch (e) {}
         if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
         window._mjUserKyc = null;
         window._mjUserVerifyCode = "";
@@ -19827,68 +19835,63 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           const isOnline = (typeof navigator === "undefined" || navigator.onLine !== false);
           const mode = (window._mjAuthTabMode === "login") ? "login" : "signup";
           const tabBarHtml = ''
-            + '<div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/80 border border-slate-300">'
-            + '  <button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="py-2 rounded-xl text-xs font-black cursor-pointer transition ' + (mode === "login" ? 'bg-slate-900 text-amber-300 shadow' : 'text-slate-700 hover:bg-white/60') + '">🔑 உள்நுழை (Login)</button>'
-            + '  <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="py-2 rounded-xl text-xs font-black cursor-pointer transition ' + (mode === "signup" ? 'bg-slate-900 text-amber-300 shadow' : 'text-slate-700 hover:bg-white/60') + '">📝 புதிய கணக்கு (Sign Up)</button>'
+            + '<div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/90 border border-slate-300 shadow-inner">'
+            + '  <button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="py-2.5 rounded-xl text-xs font-black cursor-pointer transition ' + (mode === "login" ? 'bg-gradient-to-r from-[#5c0b1b] to-[#7f1d1d] text-amber-300 shadow' : 'text-slate-700 hover:bg-white/70') + '">🔑 உள்நுழை (Login)</button>'
+            + '  <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="py-2.5 rounded-xl text-xs font-black cursor-pointer transition ' + (mode === "signup" ? 'bg-gradient-to-r from-[#5c0b1b] to-[#7f1d1d] text-amber-300 shadow' : 'text-slate-700 hover:bg-white/70') + '">✨ புதிய கணக்கு (Sign Up)</button>'
             + '</div>';
 
           const tcHtml = ''
-            + '<label class="flex items-start gap-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-300 text-[11px] font-bold text-indigo-950 cursor-pointer">'
-            + '  <input id="chkMjTermsAccept" type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0" />'
-            + '  <span><button type="button" onclick="event.preventDefault(); event.stopPropagation(); if(window.mjOpenTermsModal) window.mjOpenTermsModal();" class="underline font-black text-indigo-800 hover:text-indigo-950 cursor-pointer">விதிமுறைகள் மற்றும் நிபந்தனைகளை (Terms &amp; Conditions)</button> படித்து முழுமையாக ஏற்றுக்கொள்கிறேன்.</span>'
+            + '<label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[11px] font-bold text-slate-800 cursor-pointer">'
+            + '  <input id="chkMjTermsAccept" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#7f1d1d] shrink-0" />'
+            + '  <span><button type="button" onclick="event.preventDefault(); event.stopPropagation(); if(window.mjOpenTermsModal) window.mjOpenTermsModal();" class="underline font-black text-[#7f1d1d] cursor-pointer">விதிமுறைகள் &amp; நிபந்தனைகளை (Terms)</button> ஏற்றுக்கொள்கிறேன்.</span>'
             + '</label>';
 
           if (mode === "login") {
             body.innerHTML = ''
-              + '<div class="space-y-3 text-left">'
+              + '<div class="space-y-3.5 text-left">'
               + (forceLogoutNotice ? ('<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center whitespace-pre-line">' + escapeHtml(forceLogoutNotice) + '</div>' + (typeof window.mjGetOwnerSupportContactHtml === 'function' ? window.mjGetOwnerSupportContactHtml() : '')) : '')
               + tabBarHtml
-              + (!isOnline
-                  ? '<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை! உள்நுழைய Internet ON செய்து மீண்டும் முயற்சிக்கவும்.</div>'
-                  : '<div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-950 text-center">🔑 ஏற்கனவே பதிவு செய்த <b>மொபைல் எண்</b> மற்றும் <b>பிறந்த தேதி (DOB)</b> உள்ளிட்டு நேரடியாக உள்நுழையலாம்.</div>')
-              + '  <div>'
-              + '    <label class="block text-xs font-black text-slate-800 mb-1">📱 பதிவு செய்த மொபைல் எண்</label>'
-              + '    <input id="inpMjExistingLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="உங்கள் 10 இலக்க WhatsApp எண்" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
-              + '  </div>'
-              + '  <div>'
-              + '    <label class="block text-xs font-black text-slate-800 mb-1">🎂 பிறந்த தேதி (DOB — பாதுகாப்பு சரிபார்ப்பு)</label>'
-              + '    <input id="inpMjExistingLoginDob" type="date" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+              + (!isOnline ? '<div class="p-2.5 rounded-xl bg-rose-100 border border-rose-400 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை!</div>' : '')
+              + '  <div class="p-3.5 rounded-2xl bg-white border-2 border-amber-300/80 shadow-xs space-y-3">'
+              + '    <div>'
+              + '      <label class="block text-xs font-black text-slate-800 mb-1">📱 மொபைல் எண் (10 இலக்கம்)</label>'
+              + '      <input id="inpMjExistingLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="உங்கள் 10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-slate-50 focus:bg-white text-slate-900" />'
+              + '    </div>'
+              + '    <div>'
+              + '      <label class="block text-xs font-black text-slate-800 mb-1">🔐 4-இலக்க ரகசிய PIN</label>'
+              + '      <input id="inpMjExistingLoginPin" type="password" maxlength="4" inputmode="numeric" placeholder="•••• (உங்கள் 4-இலக்க PIN)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-black tracking-widest bg-slate-50 focus:bg-white text-slate-900" />'
+              + '    </div>'
               + '  </div>'
               + tcHtml
               + '  <div id="mjFriendLoginErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center whitespace-pre-line"></div>'
-              + '  <button id="btnMjExistingLoginSubmit" type="button" onclick="window.mjSubmitExistingLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-sm shadow-md cursor-pointer">🔑 உள்நுழை (Login)</button>'
-              + '  <div class="text-center text-[11px] font-bold text-slate-600">புதிய பயனரா? <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="text-indigo-700 underline font-black cursor-pointer">புதிய கணக்கு தொடங்கு (Sign Up)</button></div>'
+              + '  <button id="btnMjExistingLoginSubmit" type="button" onclick="window.mjSubmitExistingLogin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-sm shadow-lg cursor-pointer transition">🔑 பாதுகாப்பாக உள்நுழை (Secure Login)</button>'
+              + '  <div class="text-center text-[11px] font-bold text-slate-600">புதிய பயனரா? <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="text-[#7f1d1d] underline font-black cursor-pointer">30 வினாடிகளில் Sign Up செய்</button></div>'
               + '</div>';
             return;
           }
 
           body.innerHTML = ''
-            + '<div class="space-y-3 text-left">'
+            + '<div class="space-y-3.5 text-left">'
             + (forceLogoutNotice ? ('<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center whitespace-pre-line">' + escapeHtml(forceLogoutNotice) + '</div>' + (typeof window.mjGetOwnerSupportContactHtml === 'function' ? window.mjGetOwnerSupportContactHtml() : '')) : '')
             + tabBarHtml
-            + (!isOnline
-                ? '<div class="p-3 rounded-2xl bg-rose-100 border-2 border-rose-500 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை! முதல் முறை பதிவு செய்ய Internet ON செய்து மீண்டும் முயற்சிக்கவும்.</div>'
-                : '<div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-950 text-center">📲 முதல் முறை பதிவு செய்ய <b>Internet ON</b>-இல் இருக்க வேண்டும். உங்கள் இந்த போனில் <b>WhatsApp உள்ள எண்ணை</b> மட்டுமே உள்ளிடவும்.</div>')
-            + '  <div>'
-            + '    <label class="block text-xs font-black text-slate-800 mb-1">பெயர் (Name — ID அட்டைப் படி)</label>'
-            + '    <input id="inpMjFriendLoginName" data-mj-tamil="1" type="text" placeholder="உங்கள் பெயரை உள்ளிடவும் (எ.கா: கரண்)" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+            + (!isOnline ? '<div class="p-2.5 rounded-xl bg-rose-100 border border-rose-400 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை!</div>' : '')
+            + '  <div class="p-3.5 rounded-2xl bg-white border-2 border-amber-300/80 shadow-xs space-y-3">'
+            + '    <div>'
+            + '      <label class="block text-xs font-black text-slate-800 mb-1">👤 உங்கள் பெயர் (Name)</label>'
+            + '      <input id="inpMjFriendLoginName" data-mj-tamil="1" type="text" placeholder="எ.கா: கரண்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-slate-50 focus:bg-white text-slate-900" />'
+            + '    </div>'
+            + '    <div>'
+            + '      <label class="block text-xs font-black text-slate-800 mb-1">📱 WhatsApp மொபைல் எண்</label>'
+            + '      <input id="inpMjFriendLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-slate-50 focus:bg-white text-slate-900" />'
+            + '    </div>'
+            + '    <div>'
+            + '      <label class="block text-xs font-black text-slate-800 mb-1">🔐 4-இலக்க ரகசிய PIN உருவாக்கு (உங்கள் பாதுகாப்புக்கு)</label>'
+            + '      <input id="inpMjFriendLoginPin" type="password" maxlength="4" inputmode="numeric" placeholder="•••• (எ.கா: 2580 — Login செய்யத் தேவை)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-black tracking-widest bg-slate-50 focus:bg-white text-slate-900" />'
+            + '    </div>'
             + '  </div>'
-            + '  <div>'
-            + '    <label class="block text-xs font-black text-slate-800 mb-1">🎂 பிறந்த தேதி (DOB — ID கார்டுடன் ஒப்பிட)</label>'
-            + '    <input id="inpMjFriendLoginDob" type="date" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
-            + '  </div>'
-            + '  <div>'
-            + '    <label class="block text-xs font-black text-slate-800 mb-1">📱 WhatsApp மொபைல் எண் (இந்த போனில் உள்ள எண்)</label>'
-            + '    <input id="inpMjFriendLoginPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="உங்கள் போனில் WhatsApp உள்ள 10 இலக்க எண்" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
-            + '  </div>'
-            + '  <label class="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-950 cursor-pointer">'
-            + '    <input id="chkMjWhatsappConfirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600" />'
-            + '    <span>இது என் இந்த போனில் <b>WhatsApp பயன்படுத்தும் எண்</b> தான் என்பதை உறுதி செய்கிறேன்.</span>'
-            + '  </label>'
-            + (typeof window.mjKycGetFriendSignupHtml === "function" ? window.mjKycGetFriendSignupHtml() : "")
             + tcHtml
             + '  <div id="mjFriendLoginErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center whitespace-pre-line"></div>'
-            + '  <button id="btnMjFriendLoginSubmit" type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-md cursor-pointer">✅ பதிவு செய் &amp; உள்நுழை (Sign Up)</button>'
+            + '  <button id="btnMjFriendLoginSubmit" type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg cursor-pointer transition">✨ கணக்கு தொடங்கு &amp; உள்நுழை (Sign Up)</button>'
             + '  <div class="text-center text-[11px] font-bold text-slate-600">ஏற்கனவே கணக்கு உள்ளதா? <button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="text-emerald-700 underline font-black cursor-pointer">இங்கே உள்நுழை (Login)</button></div>'
             + '</div>';
           return;
@@ -19926,8 +19929,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + (justLoggedIn
               ? '<div class="p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black text-center shadow">🎉 உள்நுழைவு வெற்றி! (Login Successful)</div>'
               : '')
-          + (typeof window.mjKycGetFriendHubBannerHtml === "function" ? window.mjKycGetFriendHubBannerHtml(user) : "")
-          + (typeof window.mjGetFriendAutoBannerHtml === "function" ? window.mjGetFriendAutoBannerHtml(user) : "")
+          
           + '<div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 text-center space-y-1 shadow-xs">'
           + '  <div class="text-sm sm:text-base font-black text-[#7f1d1d]">🙏 வணக்கம் ' + escapeHtml(user.name) + ',</div>'
           + '  <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது!</div>'
@@ -19978,10 +19980,24 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         overlay.classList.remove("hidden");
       }
 
+      async function _hashUserPin(phone, pin) {
+        const raw = "MJ_PIN_V2_" + String(phone).trim() + "::" + String(pin).trim();
+        try {
+          if (typeof crypto !== "undefined" && crypto.subtle) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+          }
+        } catch (e) {}
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return "fnv_" + (h >>> 0).toString(16);
+      }
+
       window.mjSubmitFriendLogin = async function () {
         const nameEl = document.getElementById("inpMjFriendLoginName");
         const phoneEl = document.getElementById("inpMjFriendLoginPhone");
-        const chkEl = document.getElementById("chkMjWhatsappConfirm");
+        const pinEl = document.getElementById("inpMjFriendLoginPin");
+        const tcEl = document.getElementById("chkMjTermsAccept");
         const errEl = document.getElementById("mjFriendLoginErr");
         const btnEl = document.getElementById("btnMjFriendLoginSubmit");
         const showErr = function (msg) {
@@ -19989,54 +20005,39 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         };
         if (errEl) errEl.classList.add("hidden");
 
-        // 1. Strict Internet check for first-time login
         if (typeof navigator !== "undefined" && navigator.onLine === false) {
-          showErr("📶 இணைய இணைப்பு (Internet) இல்லை! தயவுசெய்து Internet ON செய்து மீண்டும் முயற்சிக்கவும்.");
+          showErr("📶 இணைய இணைப்பு (Internet) இல்லை! Internet ON செய்து மீண்டும் முயற்சிக்கவும்.");
           return;
         }
-
         const name = (nameEl ? nameEl.value : "").trim();
         const phone = (phoneEl ? phoneEl.value : "").replace(/\D/g, "").slice(-10);
-        const dobEl = document.getElementById("inpMjFriendLoginDob");
-        const dobVal = (dobEl ? dobEl.value : "").trim();
-        const _fakeCheck = (typeof window.mjDetectFakeSignupInfo === "function")
-          ? window.mjDetectFakeSignupInfo({ name: name, dob: dobVal, phone: phone })
-          : { ok: true };
-        if (!_fakeCheck.ok) {
-          showErr(_fakeCheck.error);
+        const pin = (pinEl ? pinEl.value : "").replace(/\D/g, "").trim();
+
+        if (!name || name.length < 2 || /[0-9]/.test(name)) {
+          showErr("⚠️ தயவுசெய்து உங்கள் சரியான பெயரை (குறைந்தது 2 எழுத்துகள்) உள்ளிடவும்.");
           return;
         }
-        if (chkEl && !chkEl.checked) {
-          showErr("☑️ உங்கள் போனில் WhatsApp பயன்படுத்தும் எண் தான் என்பதை டிக் (✓) செய்யவும்.");
+        if (!/^[6-9][0-9]{9}$/.test(phone) || new Set(phone.split("")).size <= 2) {
+          showErr("⚠️ சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.");
           return;
         }
-        const tcEl = document.getElementById("chkMjTermsAccept");
+        if (!/^[0-9]{4}$/.test(pin)) {
+          showErr("🔐 தயவுசெய்து 4-இலக்க எண் PIN உருவாக்கவும் (எ.கா: 2580).");
+          return;
+        }
         if (tcEl && !tcEl.checked) {
-          showErr("📜 தயவுசெய்து விதிமுறைகள் மற்றும் நிபந்தனைகளை (Terms & Conditions) படித்து டிக் (✓) செய்யவும்.");
+          showErr("📜 தயவுசெய்து விதிமுறைகள் & நிபந்தனைகளை டிக் (✓) செய்யவும்.");
           return;
-        }
-        const _kycCheck = (typeof window.mjKycValidateAndBuildFriendPayload === "function") ? window.mjKycValidateAndBuildFriendPayload() : { ok: true, kyc: null };
-        if (!_kycCheck.ok) {
-          showErr(_kycCheck.error);
-          return;
-        }
-        if (_kycCheck.kyc && typeof window.mjDetectFakeKycInfo === "function") {
-          const _fkKyc = window.mjDetectFakeKycInfo(_kycCheck.kyc);
-          if (!_fkKyc.ok) {
-            showErr(_fkKyc.error);
-            return;
-          }
         }
 
-        if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Cloud-இல் பதிவு செய்கிறது..."; }
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ கணக்கு உருவாக்கப்படுகிறது..."; }
         try {
           const db = await waitForMjDb(6000);
           if (!db) {
-            showErr("📶 Cloud இணைப்பு கிடைக்கவில்லை! Internet ON உள்ளதா என சரிபார்த்து மீண்டும் முயற்சிக்கவும்.");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ உள்நுழை (Login & Save)"; }
+            showErr("📶 Cloud இணைப்பு கிடைக்கவில்லை! மீண்டும் முயற்சிக்கவும்.");
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
             return;
           }
-          const verifyCode = String(Math.floor(1000 + Math.random() * 9000));
           const docRef = db.collection("panchangam_years").doc("friend_user_" + phone);
           try {
             const prevSnap = await docRef.get();
@@ -20044,55 +20045,26 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               if (prevSnap.data().blocked === true) {
                 const _blkR = prevSnap.data().blockReason || "";
                 showErr(((typeof window.mjBuildBlockedOrDeletedNotice === "function") ? window.mjBuildBlockedOrDeletedNotice("blocked", _blkR) : "🚫 இந்த மொபைல் எண் தடை செய்யப்பட்டுள்ளது.") + "\nதொடர்புக்கு: ஜெ. கரண் BE, DA. (7418609681)");
-                if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ பதிவு செய் & உள்நுழை (Sign Up)"; }
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
                 return;
               }
-              showErr("⚠️ இந்த மொபைல் எண்ணில் (" + phone + ") ஏற்கனவே கணக்கு உள்ளது!\nதயவுசெய்து மேலே உள்ள '🔑 உள்நுழை (Login)' பிரிவில் உங்கள் மொபைல் எண் & பிறந்த தேதியை உள்ளிட்டு உள்நுழையவும்.");
-              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ பதிவு செய் & உள்நுழை (Sign Up)"; }
+              showErr("⚠️ இந்த எண்ணில் (" + phone + ") ஏற்கனவே கணக்கு உள்ளது!\nமேலே உள்ள '🔑 உள்நுழை (Login)' பிரிவில் உங்கள் எண் & PIN உள்ளிட்டு உள்நுழையவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
               return;
             }
           } catch (chkErr) {}
-          const _shrinkDataUrl = function (dUrl, maxW, maxBytes) {
-            return new Promise(function (resolve) {
-              if (!dUrl || typeof dUrl !== "string" || dUrl.length <= maxBytes || typeof Image === "undefined") {
-                return resolve(dUrl || "");
-              }
-              try {
-                const img = new Image();
-                img.onload = function () {
-                  try {
-                    const scale = img.width > maxW ? (maxW / img.width) : 1;
-                    const w = Math.max(1, Math.round(img.width * scale));
-                    const h = Math.max(1, Math.round(img.height * scale));
-                    const cv = document.createElement("canvas");
-                    cv.width = w; cv.height = h;
-                    const cx = cv.getContext("2d");
-                    cx.fillStyle = "#ffffff";
-                    cx.fillRect(0, 0, w, h);
-                    cx.drawImage(img, 0, 0, w, h);
-                    let out = cv.toDataURL("image/jpeg", 0.68);
-                    if (out.length > maxBytes) out = cv.toDataURL("image/jpeg", 0.52);
-                    if (out.length > maxBytes) out = cv.toDataURL("image/jpeg", 0.38);
-                    resolve(out);
-                  } catch (ce) { resolve(dUrl); }
-                };
-                img.onerror = function () { resolve(dUrl); };
-                img.src = dUrl;
-              } catch (ie) { resolve(dUrl); }
-            });
-          };
-          if (_kycCheck.kyc) {
-            if (_kycCheck.kyc.idPhoto) _kycCheck.kyc.idPhoto = await _shrinkDataUrl(_kycCheck.kyc.idPhoto, 780, 240000);
-            if (_kycCheck.kyc.selfiePhoto) _kycCheck.kyc.selfiePhoto = await _shrinkDataUrl(_kycCheck.kyc.selfiePhoto, 420, 150000);
-          }
+
+          const pinHash = await _hashUserPin(phone, pin);
+          const verifyCode = String(Math.floor(1000 + Math.random() * 9000));
           const _myDevTok = (typeof window.mjGetOrCreateDeviceToken === "function") ? window.mjGetOrCreateDeviceToken() : "";
           const _myDevLbl = (typeof window.mjGetShortDeviceLabel === "function") ? window.mjGetShortDeviceLabel() : "";
+
           await docRef.set({
             isFriendUserProfile: true,
             name: name,
             displayName: name,
-            dob: dobVal,
             phone: phone,
+            pinHash: pinHash,
             verifyCode: verifyCode,
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
@@ -20101,38 +20073,24 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             activeDeviceLabel: _myDevLbl,
             termsAccepted: true,
             termsVersion: "v1.0",
-            termsAcceptedAt: new Date().toISOString(),
-            kyc: _kycCheck.kyc || null
+            termsAcceptedAt: new Date().toISOString()
           }, { merge: true });
 
+          window._mjUserPaidCharts = {};
+          window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
           window._mjUserVerifyCode = verifyCode;
           forceLogoutNotice = "";
-          const user = { name: name, displayName: name, dob: dobVal, phone: phone, profilePhoto: (_kycCheck.kyc && _kycCheck.kyc.selfiePhoto) ? _kycCheck.kyc.selfiePhoto : "", verifyCode: verifyCode, loggedInAt: new Date().toISOString() };
+          const user = { name: name, displayName: name, phone: phone, verifyCode: verifyCode, loggedInAt: new Date().toISOString() };
           saveLocalUser(user);
-          if (typeof window.mjKycClearSignupDraft === "function") window.mjKycClearSignupDraft();
           justLoggedIn = true;
           attachUserSnapshotListener(phone);
           renderHubContent();
           if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
-          if (typeof showToast === "function") {
-            showToast("✅ உள்நுழைவு வெற்றி! (Login Successful)", "success");
-          }
-          setTimeout(function () { if (typeof window.mjTriggerSmartAutoKyc === "function") window.mjTriggerSmartAutoKyc(); }, 900);
+          if (typeof showToast === "function") showToast("🎉 கணக்கு வெற்றிகரமாகத் தொடங்கப்பட்டது!", "success");
         } catch (e) {
           const eCode = (e && e.code) ? String(e.code) : "";
-          const eMsg = (e && e.message) ? String(e.message) : "";
-          let errTa = "⚠️ பதிவு செய்ய முடியவில்லை: " + (eCode || eMsg || "மீண்டும் முயற்சிக்கவும்.");
-          if (typeof navigator !== "undefined" && navigator.onLine === false) {
-            errTa = "📶 இணைய இணைப்பு (Internet) இல்லை! Internet ON செய்து மீண்டும் முயற்சிக்கவும்.";
-          } else if (eCode === "unavailable") {
-            errTa = "📶 Cloud Server-உடன் இணைக்க முடியவில்லை! சற்று கழித்து மீண்டும் முயற்சிக்கவும்.";
-          } else if (eCode === "permission-denied") {
-            errTa = "🔒 Cloud அனுமதி (Firestore Rules) பிழை! நிர்வாகியைத் தொடர்பு கொள்ளவும். (" + eCode + ")";
-          } else if (eCode === "invalid-argument" || eCode === "resource-exhausted" || /size|bytes|1048576/i.test(eMsg)) {
-            errTa = "🖼️ பதிவேற்றிய படங்களின் அளவு பெரியதாக உள்ளது! சிறிய/தெளிவான படத்தைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.";
-          }
-          showErr(errTa);
-          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ உள்நுழை (Login & Save)"; }
+          showErr("⚠️ பதிவு செய்ய முடியவில்லை (" + (eCode || (e && e.message) || "error") + "). மீண்டும் முயற்சிக்கவும்.");
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
         }
       };
 
@@ -20143,7 +20101,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
       window.mjSubmitExistingLogin = async function () {
         const phoneEl = document.getElementById("inpMjExistingLoginPhone");
-        const dobEl = document.getElementById("inpMjExistingLoginDob");
+        const pinEl = document.getElementById("inpMjExistingLoginPin");
         const tcEl = document.getElementById("chkMjTermsAccept");
         const errEl = document.getElementById("mjFriendLoginErr");
         const btnEl = document.getElementById("btnMjExistingLoginSubmit");
@@ -20157,33 +20115,33 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           return;
         }
         const phone = (phoneEl ? phoneEl.value : "").replace(/\D/g, "").slice(-10);
-        const dobVal = (dobEl ? dobEl.value : "").trim();
+        const pin = (pinEl ? pinEl.value : "").replace(/\D/g, "").trim();
         if (!/^[6-9][0-9]{9}$/.test(phone)) {
           showErr("⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.");
           return;
         }
-        if (!dobVal) {
-          showErr("⚠️ உங்கள் பிறந்த தேதியை (DOB) உள்ளிடவும்.");
+        if (!/^[0-9]{4}$/.test(pin)) {
+          showErr("🔐 உங்கள் 4-இலக்க ரகசிய PIN உள்ளிடவும்.");
           return;
         }
         if (tcEl && !tcEl.checked) {
-          showErr("📜 தயவுசெய்து விதிமுறைகள் மற்றும் நிபந்தனைகளை (Terms & Conditions) படித்து டிக் (✓) செய்யவும்.");
+          showErr("📜 தயவுசெய்து விதிமுறைகள் & நிபந்தனைகளை டிக் (✓) செய்யவும்.");
           return;
         }
 
-        if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ கணக்கைச் சரிபார்க்கிறது..."; }
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ பாதுகாப்புச் சரிபார்ப்பு..."; }
         try {
           const db = await waitForMjDb(6000);
           if (!db) {
             showErr("📶 Cloud இணைப்பு கிடைக்கவில்லை! மீண்டும் முயற்சிக்கவும்.");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 உள்நுழை (Login)"; }
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 பாதுகாப்பாக உள்நுழை (Secure Login)"; }
             return;
           }
           const docRef = db.collection("panchangam_years").doc("friend_user_" + phone);
           const snap = await docRef.get();
           if (!snap || !snap.exists || !snap.data()) {
-            showErr("❌ இந்த மொபைல் எண்ணில் (" + phone + ") கணக்கு இல்லை!\nபுதிய பயனர் என்றால் '📝 புதிய கணக்கு (Sign Up)' பிரிவில் பதிவு செய்யவும்.");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 உள்நுழை (Login)"; }
+            showErr("❌ இந்த எண்ணில் (" + phone + ") கணக்கு இல்லை!\n'✨ புதிய கணக்கு (Sign Up)' பிரிவில் 30 வினாடிகளில் பதிவு செய்யவும்.");
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 பாதுகாப்பாக உள்நுழை (Secure Login)"; }
             return;
           }
           const d = snap.data();
@@ -20192,17 +20150,20 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               ? window.mjBuildBlockedOrDeletedNotice("blocked", d.blockReason || "")
               : "🚫 இந்த மொபைல் எண் தடை செய்யப்பட்டுள்ளது.";
             showErr(blkMsg + "\nதொடர்புக்கு: ஜெ. கரண் BE, DA. (7418609681)");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 உள்நுழை (Login)"; }
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 பாதுகாப்பாக உள்நுழை (Secure Login)"; }
             return;
           }
-          if (d.dob && String(d.dob).trim() !== dobVal) {
-            showErr("⚠️ பிறந்த தேதி (DOB) பதிவு செய்த விவரத்துடன் பொருந்தவில்லை! சரியான பிறந்த தேதியை உள்ளிடவும்.");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 உள்நுழை (Login)"; }
+
+          const enteredHash = await _hashUserPin(phone, pin);
+          if (d.pinHash && String(d.pinHash) !== String(enteredHash)) {
+            showErr("🔒 தவறான 4-இலக்க PIN! சரியான PIN உள்ளிடவும் (மறந்துவிட்டால் நிர்வாகி 7418609681-ஐத் தொடர்பு கொள்ளவும்).");
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 பாதுகாப்பாக உள்நுழை (Secure Login)"; }
             return;
           }
+
           const _myDevTok = (typeof window.mjGetOrCreateDeviceToken === "function") ? window.mjGetOrCreateDeviceToken() : "";
           const _myDevLbl = (typeof window.mjGetShortDeviceLabel === "function") ? window.mjGetShortDeviceLabel() : "";
-          await docRef.set({
+          const updateObj = {
             lastLoginAt: new Date().toISOString(),
             lastApp: APP_CODE,
             apps: { [APP_CODE]: true },
@@ -20211,18 +20172,26 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             termsAccepted: true,
             termsVersion: "v1.0",
             termsAcceptedAt: new Date().toISOString()
-          }, { merge: true });
+          };
+          if (!d.pinHash) updateObj.pinHash = enteredHash;
+          await docRef.set(updateObj, { merge: true });
 
           window._mjUserDocSnapshot = d;
+          window._mjUserPaidCharts = d.paidCharts || {};
+          window._mjUserDirectPerms = {
+            jathagam: !!(d.permissions && d.permissions.jathagam),
+            porutham: !!(d.permissions && d.permissions.porutham),
+            vasthu: !!(d.permissions && d.permissions.vasthu)
+          };
           window._mjUserVerifyCode = d.verifyCode || "";
           forceLogoutNotice = "";
           const user = {
             name: d.name || "",
             displayName: d.displayName || d.name || "",
-            dob: d.dob || dobVal,
+            dob: d.dob || "",
             city: d.city || "",
             phone: phone,
-            profilePhoto: d.profilePhoto || (d.kyc && d.kyc.selfiePhoto) || "",
+            profilePhoto: d.profilePhoto || "",
             verifyCode: d.verifyCode || "",
             loggedInAt: new Date().toISOString()
           };
@@ -20235,7 +20204,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         } catch (e) {
           const eCode = (e && e.code) ? String(e.code) : "";
           showErr("⚠️ உள்நுழைய முடியவில்லை (" + (eCode || (e && e.message) || "error") + "). மீண்டும் முயற்சிக்கவும்.");
-          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 உள்நுழை (Login)"; }
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "🔑 பாதுகாப்பாக உள்நுழை (Secure Login)"; }
         }
       };
 
@@ -22971,7 +22940,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v27.08 owner settings if present
+      // Migrate legacy v27.09 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";

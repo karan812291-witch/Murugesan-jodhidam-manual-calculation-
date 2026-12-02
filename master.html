@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.08: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -790,7 +790,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.08</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.09</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -23139,7 +23139,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v27.08 owner settings if present
+      // Migrate legacy v27.09 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -24103,8 +24103,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '      </div>'
       + '    </div>'
       + '    <button id="btnMjMasterDetailSaveAll" type="button" onclick="window.mjSaveMasterUserDetailChanges()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-sm shadow-lg cursor-pointer">💾 மாற்றங்களை சேமி (Save Changes)</button>'
-      + '    <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200">'
+      + '    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-200">'
       + '      <button type="button" onclick="window.mjForceLogoutFriendDevice(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-black text-xs cursor-pointer">🔌 Logout</button>'
+      + '      <button type="button" onclick="window.mjResetFriendUserPin(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 font-black text-xs cursor-pointer">🔑 Reset PIN</button>'
       + '      <button type="button" onclick="window.mjCloseMasterUserDetail(true); window.mjToggleBlockFriendPhone(\'' + _esc(u.phone) + '\',' + (u.blocked ? 'false' : 'true') + ',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl ' + (u.blocked ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-rose-600 text-white border-rose-700') + ' border font-black text-xs cursor-pointer">' + (u.blocked ? '✅ Unblock' : '🚫 Block') + '</button>'
       + '      <button type="button" onclick="window.mjCloseMasterUserDetail(true); window.mjDeleteFriendUserRecord(\'' + _esc(u.phone) + '\',\'' + _esc(u.name) + '\')" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-black text-xs cursor-pointer">🗑️ நீக்கு</button>'
       + '    </div>'
@@ -24142,6 +24143,28 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   window.mjCloseMasterKycZoom = function () {
     const zm = document.getElementById("mjMasterKycZoomModal");
     if (zm) { zm.classList.add("hidden"); zm.style.display = "none"; }
+  };
+
+  window.mjResetFriendUserPin = function (phone, name) {
+    const doReset = async function () {
+      if (typeof mjDb === "undefined" || !mjDb) return;
+      if (typeof window.mjEnsureMasterCloudAuth === "function") {
+        const ok = await window.mjEnsureMasterCloudAuth(false);
+        if (!ok) return;
+      }
+      try {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+          pinHash: "",
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        if (typeof showToast === "function") showToast("🔑 " + (name || phone) + " PIN மீட்டமைக்கப்பட்டது! அடுத்த Login-இல் புதிய PIN அமைக்கலாம்.", "success");
+      } catch (e) {
+        if (typeof showToast === "function") showToast("⚠️ PIN மீட்டமைக்க முடியவில்லை: " + (e.code || ""), "error");
+      }
+    };
+    if (typeof window.mjConfirmAction === "function") {
+      window.mjConfirmAction("🔑 PIN மீட்டமைக்கவா?", (name || phone) + " (" + phone + ") பயனரின் PIN-ஐ அழித்து புதிய PIN அமைக்க அனுமதிக்கவா?", doReset);
+    } else { doReset(); }
   };
 
   window.mjCloseMasterUserDetail = function (forceDiscard) {
