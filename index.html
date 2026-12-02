@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.06: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v27.08: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -869,7 +869,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.06</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.08</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -17347,17 +17347,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           : '<div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-400 font-extrabold text-[11px]">💳 கட்டணம் செலுத்திய பிறகு தானியங்கி திறப்பு / OTP</div>';
         const upiUrl = "upi://pay?pa=karan812291%40okaxis&pn=Karan%20J&cu=INR" + (amt > 0 ? ("&am=" + amt) : "") + "&tn=" + encodeURIComponent("Murugesan Jodhidam - " + labelTa);
 
-        const gatewayBtnHtml = gwUrl
-          ? `<a href="${gwUrl}" target="_blank" rel="noopener" onclick="window.mjPrepareGatewayPayment('${serviceKey}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 border border-emerald-300">
-               <span>💳</span>
-               <span>Pay Now &amp; Auto-Unlock (${gwName})</span>
-             </a>
+        const _autoCfg = window._mjLiveAutoCfg || {};
+        const _canAutoRzp = !!(_autoCfg.workerUrl && _autoCfg.autoPayEnabled && !_autoCfg.playStoreSafeMode && amt > 0);
+        const gatewayBtnHtml = _canAutoRzp
+          ? `<button type="button" onclick="window.mjStartCashfreeAutoPay('${serviceKey}', ${amt})" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 border border-emerald-300 cursor-pointer">
+               <span>⚡</span>
+               <span>₹${amt} உடனடி Auto-Unlock (Razorpay UPI / Card)</span>
+             </button>
              <div class="text-[10px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">
-               ⚡ பணம் செலுத்தியதும் தானாகவே ஆப்பிற்குத் திரும்பி ஜாதகம் திறக்கப்படும்
+               ⚡ மேலே உள்ள பிறந்த தேதி & நேர ஜாதகத்திற்கு மட்டும் 2 வினாடிகளில் தானாகத் திறக்கும் (1 ஜாதகம் = 1 கட்டணம் • OTP தேவையில்லை!)
              </div>`
-          : `<div class="p-2 rounded-xl bg-sky-50 border border-sky-300 text-[10px] font-bold text-slate-700">
-               💡 <b>Auto-Unlock (${gwName}):</b> Payment Form URL அமைத்ததும் இங்கே <b>"Pay Now &amp; Auto-Unlock"</b> பொத்தான் நேரடியாக இயங்கும்.
-             </div>`;
+          : ``;
 
         return `
           <div class="p-3 rounded-2xl bg-white text-slate-900 border-2 border-amber-400 shadow-sm space-y-2 text-center">
@@ -17373,7 +17373,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             </div>
             <div class="text-[11px] font-bold text-slate-700">📞 GPay / PhonePe எண்: <b>7418609681</b></div>
             <div class="text-[11px] font-black text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1">
-              ✅ UPI-இல் பணம் அனுப்பிய பிறகு கீழே உள்ள குறியீட்டை அனுப்பி 6-இலக்க OTP கேட்கவும்
+              ✅ நேரடியாக UPI QR / UPI ID மூலம் பணம் அனுப்பினால் மட்டும், கீழே உள்ள 6-இலக்க குறியீட்டை ஆப் உரிமையாளர் (ஜெ. கரண் BE, DA. — 7418609681) அவர்களிடம் அனுப்பி OTP கேட்டுப் பெற்றுக்கொள்ளவும்
             </div>
             <a href="${upiUrl}" class="inline-block px-4 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs shadow">📲 UPI App-இல் நேரடியாகச் செலுத்து</a>
           </div>
@@ -19672,6 +19672,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 porutham: !!perms.porutham,
                 vasthu: !!perms.vasthu
               };
+              window._mjUserPaidCharts = d.paidCharts || {};
+              if (typeof window.mjSyncCurrentChartPaidUnlock === "function") {
+                window.mjSyncCurrentChartPaidUnlock();
+              }
               window._mjUserNotebookAccess = d.notebookAccess || "both";
               if (typeof window.mjApplyNotebookAccessUI === "function") window.mjApplyNotebookAccessUI();
               window.mjRefreshServiceGateFees();
@@ -22967,7 +22971,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v27.06 owner settings if present
+      // Migrate legacy v27.08 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23923,6 +23927,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const cfg = window._mjLiveAutoCfg || {};
     if (!cfg.workerUrl || !cfg.autoPayEnabled || cfg.playStoreSafeMode) return "";
     if (!fee || fee <= 0) return "";
+    if (serviceKey === "jathagam") return "";
     return '<button type="button" onclick="event.stopPropagation(); window.mjStartCashfreeAutoPay(\'' + serviceKey + '\',' + Number(fee) + ')" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-xs shadow cursor-pointer">⚡ ₹' + Number(fee) + ' உடனடி Auto-Unlock (UPI / Razorpay)</button>';
   };
 
@@ -23956,12 +23961,61 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
   };
 
+  window.mjGetSafeChartKey = function (dob, tob) {
+    const d = String(dob || "").trim();
+    const t = String(tob || "").trim().slice(0, 5);
+    if (!d || !t) return "";
+    return (d + "_" + t).replace(/[^a-zA-Z0-9_]/g, "_");
+  };
+
+  window.mjHasPaidChartAccess = function (serviceKey, dob, tob) {
+    const p = window._mjUserDirectPerms || {};
+    if (p[serviceKey]) return true;
+    const pc = (window._mjUserPaidCharts && window._mjUserPaidCharts[serviceKey]) ? window._mjUserPaidCharts[serviceKey] : {};
+    const sk = window.mjGetSafeChartKey(dob, tob);
+    return !!(sk && pc[sk] === true);
+  };
+
+  window.mjSyncCurrentChartPaidUnlock = function () {
+    try {
+      const dob = (document.getElementById("inpModalDob")?.value || document.getElementById("inpDob")?.value || "").trim();
+      const tob = (document.getElementById("inpModalTob")?.value || document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+      if (!dob || !tob) return false;
+      if (window.mjHasPaidChartAccess("jathagam", dob, tob)) {
+        if (typeof isFriendOtpUnlockedCurrent !== "undefined") isFriendOtpUnlockedCurrent = true;
+        if (typeof unlockedForDobTob !== "undefined") unlockedForDobTob = dob + "_" + tob;
+        if (typeof setBookContainerLockedState === "function") setBookContainerLockedState(false);
+        const m = document.getElementById("friendOtpLockModal");
+        if (m) { m.classList.add("hidden"); m.style.display = "none"; }
+        if (typeof calculateAndFillBook === "function") calculateAndFillBook();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  };
+
   window.mjStartCashfreeAutoPay = async function (serviceKey, fee) {
     const cfg = window._mjLiveAutoCfg || {};
     const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
     if (!cfg.workerUrl || !cfg.autoPayEnabled || cfg.playStoreSafeMode || !prof.phone) {
       if (typeof showToast === "function") showToast("⚠️ Auto-Payment தற்போது இயக்கப்படவில்லை.", "error");
       return;
+    }
+    let chartKey = "";
+    if (serviceKey === "jathagam") {
+      const dob = (document.getElementById("inpModalDob")?.value || document.getElementById("inpDob")?.value || "").trim();
+      const tob = (document.getElementById("inpModalTob")?.value || document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+      if (!dob || !tob) {
+        if (typeof showToast === "function") showToast("⚠️ முதலில் பிறந்த தேதி & பிறந்த நேரத்தைத் தேர்ந்தெடுத்து பிறகு கட்டணம் செலுத்தவும்!", "error");
+        return;
+      }
+      if (window.mjHasPaidChartAccess("jathagam", dob, tob)) {
+        window.mjSyncCurrentChartPaidUnlock();
+        if (typeof showToast === "function") showToast("✅ இந்த ஜாதகத்திற்கு ஏற்கனவே கட்டணம் செலுத்தப்பட்டுள்ளது!", "success");
+        return;
+      }
+      chartKey = window.mjGetSafeChartKey(dob, tob);
+      try { sessionStorage.setItem("MJ_LAST_PAID_CHART_DOB_TOB", JSON.stringify({ dob: dob, tob: tob, chartKey: chartKey })); } catch (e) {}
     }
     if (typeof showToast === "function") showToast("⏳ Razorpay UPI பக்கம் தயாராகிறது...", "info");
     try {
@@ -23973,6 +24027,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           phone: prof.phone,
           name: prof.idName || prof.displayName || "User",
           serviceKey: serviceKey,
+          chartKey: chartKey,
           amount: Number(fee),
           returnUrl: cleanUrl
         })
@@ -24011,8 +24066,34 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     } catch (e) {}
   }
 
+  function _handleReturnedRazorpay() {
+    try {
+      const sp = new URLSearchParams(window.location.search || "");
+      if (sp.get("mj_pay_status") === "returned") {
+        const svc = (sp.get("service") || "jathagam").toLowerCase();
+        if (typeof showToast === "function") {
+          showToast("⏳ Razorpay பணம் உறுதி செய்யப்படுகிறது... 2 வினாடிகளில் தானாகத் திறக்கும்!", "success");
+        }
+        try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("MJ_LAST_PAID_CHART_DOB_TOB") || "null");
+          if (saved && saved.dob && saved.tob) {
+            const d1 = document.getElementById("inpDob"); const t1 = document.getElementById("inpTob");
+            const d2 = document.getElementById("inpModalDob"); const t2 = document.getElementById("inpModalTob");
+            if (d1) d1.value = saved.dob; if (t1) t1.value = saved.tob;
+            if (d2) d2.value = saved.dob; if (t2) t2.value = saved.tob;
+          }
+        } catch (e) {}
+        setTimeout(function () {
+          if (typeof window.mjSelectGateService === "function") window.mjSelectGateService(svc);
+          if (typeof window.mjSyncCurrentChartPaidUnlock === "function") window.mjSyncCurrentChartPaidUnlock();
+        }, 1800);
+      }
+    } catch (e) {}
+  }
+
   if (typeof document !== "undefined") {
-    const _boot = function () { _attachAutoCfgListener(15); };
+    const _boot = function () { _attachAutoCfgListener(15); _handleReturnedRazorpay(); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _boot);
     else _boot();
   }
