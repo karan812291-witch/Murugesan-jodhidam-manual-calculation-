@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.04: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
+  - v27.06: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
   - v26.72: Populated all missing Note 2 Panchangam/Dasa/Nakshatra/Lagna-Palan fields (pan, pe.salivahanaYear, pe.tamilYearName, pe.varaDetails, pe.aathiStarDot/selStarDot/iruppuStarDot, EXCEL_NAKSHATRA_GUNANGAL, LAGNA_PALAN_DB, RASI_PALAN_DB), fixed bottom ribbon box alignment across all 16 pages, and updated Page 2 labels for Jathagar & Astrologer Name/Town/District.
@@ -869,7 +869,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.04</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.06</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -19911,7 +19911,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '</div>'
             + '</div>'
             + '<div class="shrink-0">' + badgeHtml + '</div>'
-            + '</button>';
+            + '</button>'
+            + (!directOpen && fee > 0 && typeof window.mjGetFriendAutoPayBtnHtml === "function" ? window.mjGetFriendAutoPayBtnHtml(svc.key, fee) : '');
         }).join("");
 
         const _vCode = window._mjUserVerifyCode || user.verifyCode || "";
@@ -19922,6 +19923,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               ? '<div class="p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black text-center shadow">🎉 உள்நுழைவு வெற்றி! (Login Successful)</div>'
               : '')
           + (typeof window.mjKycGetFriendHubBannerHtml === "function" ? window.mjKycGetFriendHubBannerHtml(user) : "")
+          + (typeof window.mjGetFriendAutoBannerHtml === "function" ? window.mjGetFriendAutoBannerHtml(user) : "")
           + '<div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 text-center space-y-1 shadow-xs">'
           + '  <div class="text-sm sm:text-base font-black text-[#7f1d1d]">🙏 வணக்கம் ' + escapeHtml(user.name) + ',</div>'
           + '  <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது!</div>'
@@ -20111,6 +20113,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (typeof showToast === "function") {
             showToast("✅ உள்நுழைவு வெற்றி! (Login Successful)", "success");
           }
+          setTimeout(function () { if (typeof window.mjTriggerSmartAutoKyc === "function") window.mjTriggerSmartAutoKyc(); }, 900);
         } catch (e) {
           const eCode = (e && e.code) ? String(e.code) : "";
           const eMsg = (e && e.message) ? String(e.message) : "";
@@ -22964,7 +22967,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") return Object.assign({}, def, parsed);
       }
-      // Migrate legacy v27.04 owner settings if present
+      // Migrate legacy v27.06 owner settings if present
       if (!IS_FRIEND) {
         const legEmail = localStorage.getItem(LEGACY_EMAIL_KEY) || "";
         const legLocked = localStorage.getItem(LEGACY_LOCK_KEY) === "1";
@@ -23839,5 +23842,182 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   }
 })();
 </script>
+
+<script id="mjFriendAutoKycPayScript">
+(function () {
+  if (window._mjFriendAutoKycPayLoaded) return;
+  window._mjFriendAutoKycPayLoaded = true;
+
+  window._mjLiveAutoCfg = {
+    workerUrl: "",
+    autoKycEnabled: false,
+    autoPayEnabled: false,
+    playStoreSafeMode: false
+  };
+
+  function _attachAutoCfgListener(tries) {
+    if (typeof mjDb === "undefined" || !mjDb) {
+      if (tries > 0) setTimeout(function () { _attachAutoCfgListener(tries - 1); }, 800);
+      return;
+    }
+    try {
+      mjDb.collection("panchangam_years").doc("app_automation_config").onSnapshot(function (doc) {
+        if (doc && doc.exists && doc.data()) {
+          const d = doc.data();
+          window._mjLiveAutoCfg = {
+            workerUrl: String(d.workerUrl || "").trim().replace(/\/+$/, ""),
+            autoKycEnabled: !!d.autoKycEnabled,
+            autoPayEnabled: !!d.autoPayEnabled,
+            playStoreSafeMode: !!d.playStoreSafeMode
+          };
+          if (typeof window.mjRefreshServiceGateFees === "function") window.mjRefreshServiceGateFees();
+          _checkReturnedDigiLockerKyc();
+        }
+      }, function () {});
+    } catch (e) {}
+  }
+
+  window.mjGetFriendAutoBannerHtml = function (user) {
+    const cfg = window._mjLiveAutoCfg || {};
+    if (!cfg.workerUrl || !user || !user.phone) return "";
+    let html = "";
+    if (cfg.autoKycEnabled && !window._mjUserVerified) {
+      html += '<div class="p-3 rounded-2xl bg-gradient-to-r from-indigo-900 to-slate-900 text-white border-2 border-amber-400 shadow space-y-2 text-center">'
+        + '  <div class="text-xs font-black text-amber-300">⚡ உடனடி Smart Auto-KYC சரிபார்ப்பு (இலவசம்)</div>'
+        + '  <div class="text-[11px] font-bold text-indigo-100">உங்கள் Masked ID &amp; Selfie தரம் சரியாக இருந்தால் உடனே Verified ஆகலாம்!</div>'
+        + '  <button id="btnMjStartSmartAutoKyc" type="button" onclick="window.mjTriggerSmartAutoKyc()" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">⚡ உடனடி Auto-KYC Verify செய்</button>'
+        + '</div>';
+    }
+    return html;
+  };
+
+  window.mjTriggerSmartAutoKyc = async function () {
+    const cfg = window._mjLiveAutoCfg || {};
+    const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
+    if (!cfg.workerUrl || !cfg.autoKycEnabled || !prof.phone) return false;
+    const btn = document.getElementById("btnMjStartSmartAutoKyc");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ சரிபார்க்கிறது..."; }
+    try {
+      const r = await fetch(cfg.workerUrl + "/kyc/smart-approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: prof.phone })
+      });
+      const j = await r.json();
+      if (r.ok && j.ok && j.approved) {
+        if (typeof showToast === "function") showToast("🎉 Smart Auto-KYC வெற்றி! உங்கள் கணக்கு Verified ஆனது!", "success");
+        return true;
+      } else {
+        if (typeof showToast === "function") showToast("⏳ நிர்வாகி நேரடி சரிபார்ப்பு தேவை (Pending Master Review).", "info");
+        return false;
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ Auto-KYC இணைப்புப் பிழை.", "error");
+      return false;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "⚡ உடனடி Auto-KYC Verify செய்"; }
+    }
+  };
+
+  window.mjGetFriendAutoPayBtnHtml = function (serviceKey, fee) {
+    const cfg = window._mjLiveAutoCfg || {};
+    if (!cfg.workerUrl || !cfg.autoPayEnabled || cfg.playStoreSafeMode) return "";
+    if (!fee || fee <= 0) return "";
+    return '<button type="button" onclick="event.stopPropagation(); window.mjStartCashfreeAutoPay(\'' + serviceKey + '\',' + Number(fee) + ')" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-xs shadow cursor-pointer">⚡ ₹' + Number(fee) + ' உடனடி Auto-Unlock (UPI / Razorpay)</button>';
+  };
+
+  window.mjStartDigiLockerAutoKyc = async function () {
+    const cfg = window._mjLiveAutoCfg || {};
+    const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
+    if (!cfg.workerUrl || !prof.phone) {
+      if (typeof showToast === "function") showToast("⚠️ Auto-KYC இன்னும் இணைக்கப்படவில்லை.", "error");
+      return;
+    }
+    const btn = document.getElementById("btnMjStartDigiLockerKyc");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ DigiLocker இணைகிறது..."; }
+    try {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const r = await fetch(cfg.workerUrl + "/kyc/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: prof.phone, returnUrl: cleanUrl })
+      });
+      const j = await r.json();
+      if (r.ok && j.ok && j.consent_url) {
+        try { sessionStorage.setItem("MJ_PENDING_KYC_VID", j.verification_id || ""); } catch (e) {}
+        window.location.href = j.consent_url;
+      } else {
+        if (typeof showToast === "function") showToast("❌ DigiLocker பிழை: " + (j.error || r.status), "error");
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("❌ DigiLocker இணைப்புப் பிழை.", "error");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "🏛️ DigiLocker மூலம் உடனே Verify செய்"; }
+    }
+  };
+
+  window.mjStartCashfreeAutoPay = async function (serviceKey, fee) {
+    const cfg = window._mjLiveAutoCfg || {};
+    const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
+    if (!cfg.workerUrl || !cfg.autoPayEnabled || cfg.playStoreSafeMode || !prof.phone) {
+      if (typeof showToast === "function") showToast("⚠️ Auto-Payment தற்போது இயக்கப்படவில்லை.", "error");
+      return;
+    }
+    if (typeof showToast === "function") showToast("⏳ Razorpay UPI பக்கம் தயாராகிறது...", "info");
+    try {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const r = await fetch(cfg.workerUrl + "/pay/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: prof.phone,
+          name: prof.idName || prof.displayName || "User",
+          serviceKey: serviceKey,
+          amount: Number(fee),
+          returnUrl: cleanUrl
+        })
+      });
+      const j = await r.json();
+      if (r.ok && j.ok && j.paymentUrl) {
+        window.location.href = j.paymentUrl;
+      } else {
+        if (typeof showToast === "function") showToast("❌ Payment Link பிழை: " + (j.error || r.status), "error");
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("❌ Payment இணைப்புப் பிழை.", "error");
+    }
+  };
+
+  let _kycCheckedOnce = false;
+  async function _checkReturnedDigiLockerKyc() {
+    if (_kycCheckedOnce) return;
+    const cfg = window._mjLiveAutoCfg || {};
+    if (!cfg.workerUrl) return;
+    const params = new URLSearchParams(window.location.search || "");
+    const vid = params.get("mj_kyc_vid") || "";
+    const phone = params.get("mj_kyc_phone") || "";
+    if (!vid || !phone) return;
+    _kycCheckedOnce = true;
+    if (typeof showToast === "function") showToast("⏳ DigiLocker சரிபார்ப்பை உறுதி செய்கிறது...", "info");
+    try {
+      const r = await fetch(cfg.workerUrl + "/kyc/status?verification_id=" + encodeURIComponent(vid) + "&phone=" + encodeURIComponent(phone));
+      const j = await r.json();
+      if (r.ok && j.ok && j.verified) {
+        if (typeof showToast === "function") showToast("🎉 DigiLocker அரசு சரிபார்ப்பு வெற்றி! உங்கள் கணக்கு Verified ஆனது!", "success");
+      } else {
+        if (typeof showToast === "function") showToast("⏳ DigiLocker நிலை: " + (j.status || "Pending"), "info");
+      }
+      try { window.history.replaceState({}, "", window.location.pathname); } catch (e) {}
+    } catch (e) {}
+  }
+
+  if (typeof document !== "undefined") {
+    const _boot = function () { _attachAutoCfgListener(15); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _boot);
+    else _boot();
+  }
+})();
+</script>
+
 </body>
 </html>
