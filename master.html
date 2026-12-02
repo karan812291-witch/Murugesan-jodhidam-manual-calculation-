@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.12: Version synced to v27.12 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.13: Version synced to v27.13 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.12</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.13</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1525,7 +1525,7 @@
       if (selEl) selEl.value = "auto";
       if (_byId("chkUseManualOverride")) _byId("chkUseManualOverride").checked = false;
       if (IS_FRIEND_APP_MODE) {
-        lockFriendAppNow("✨ புதிய ஜாதகம் கணிக்க புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்!");
+        lockFriendAppNow("✨ புதிய ஜாதகம் கணிக்க புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்!");
         return;
       }
       calculateAndFillBook();
@@ -1698,7 +1698,7 @@
       if (typeof autoSyncSunriseInput === "function") autoSyncSunriseInput();
       if (IS_FRIEND_APP_MODE) {
         unlockedForDobTob = "";
-        lockFriendAppNow(reasonText || "🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow(reasonText || "🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
       } else {
         calculateAndFillBook();
       }
@@ -5343,7 +5343,7 @@
       const tobRaw = rawTobVal;
       const cleanTob5 = tobRaw.trim().slice(0, 5);
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent && unlockedForDobTob && unlockedForDobTob !== (dob.trim() + "_" + cleanTob5)) {
-        lockFriendAppNow("🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow("🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
         return;
       }
       const tob = tobRaw.length === 5 ? tobRaw + ":00" : tobRaw;
@@ -7102,7 +7102,7 @@
       }
       currentDeityIndex = (currentDeityIndex + 1) % PAGE0_DEITIES.length;
       if (IS_FRIEND_APP_MODE) {
-        lockFriendAppNow("🔐 மாதிரி ஜாதகத் தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்.");
+        lockFriendAppNow("🔐 மாதிரி ஜாதகத் தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்.");
         return;
       }
       calculateAndFillBook();
@@ -9489,7 +9489,7 @@
       }
 
       if (IS_FRIEND_APP_MODE && !isFriendOtpUnlockedCurrent) {
-        lockFriendAppNow("📖 08-10-2024 07:28 PM ஜாதகம் ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow("📖 08-10-2024 07:28 PM ஜாதகம் ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
         return;
       }
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent) {
@@ -9549,7 +9549,7 @@
       if (_byId("manDasaBalD")) _byId("manDasaBalD").value = "26";
 
       if (IS_FRIEND_APP_MODE && !isFriendOtpUnlockedCurrent) {
-        lockFriendAppNow("📖 19-12-2015 10:29 AM கைக்கணக்கு ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow("📖 19-12-2015 10:29 AM கைக்கணக்கு ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
         return;
       }
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent) {
