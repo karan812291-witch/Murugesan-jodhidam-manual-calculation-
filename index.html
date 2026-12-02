@@ -2,6 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
+  - v27.13: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -869,7 +870,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.09</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.13</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -1508,7 +1509,7 @@
       if (selEl) selEl.value = "auto";
       if (_byId("chkUseManualOverride")) _byId("chkUseManualOverride").checked = false;
       if (IS_FRIEND_APP_MODE) {
-        lockFriendAppNow("✨ புதிய ஜாதகம் கணிக்க புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்!");
+        lockFriendAppNow("✨ புதிய ஜாதகம் கணிக்க புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்!");
         return;
       }
       calculateAndFillBook();
@@ -1631,6 +1632,13 @@
     function onModalDateTimeChanged(reasonText) {
       syncModalDateTimeToForm();
       if (typeof autoSyncSunriseInput === "function") autoSyncSunriseInput();
+      const _mDob = (_byId("inpModalDob")?.value || _byId("inpDob")?.value || "").trim();
+      const _mTob = (_byId("inpModalTob")?.value || _byId("inpTob")?.value || "").trim().slice(0, 5);
+      if (typeof window.mjHasPaidChartAccess === "function" && _mDob && _mTob && window.mjHasPaidChartAccess("jathagam", _mDob, _mTob)) {
+        if (typeof window.mjSyncCurrentChartPaidUnlock === "function") window.mjSyncCurrentChartPaidUnlock();
+        if (typeof showToast === "function") showToast("✅ இந்த ஜாதகம் ஏற்கனவே திறக்கப்பட்டுள்ளது!", "success");
+        return;
+      }
       isFriendOtpUnlockedCurrent = false;
       unlockedForDobTob = "";
       generateNewFriendRequestCode();
@@ -1696,8 +1704,17 @@
     function onFriendDateTimeInputChanged(reasonText) {
       if (typeof autoSyncSunriseInput === "function") autoSyncSunriseInput();
       if (IS_FRIEND_APP_MODE) {
+        const _cDob = (_byId("inpDob")?.value || "").trim();
+        const _cTob = (_byId("inpTob")?.value || "").trim().slice(0, 5);
+        if (typeof window.mjHasPaidChartAccess === "function" && _cDob && _cTob && window.mjHasPaidChartAccess("jathagam", _cDob, _cTob)) {
+          isFriendOtpUnlockedCurrent = true;
+          unlockedForDobTob = _cDob + "_" + _cTob;
+          setBookContainerLockedState(false);
+          calculateAndFillBook();
+          return;
+        }
         unlockedForDobTob = "";
-        lockFriendAppNow(reasonText || "🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow(reasonText || "🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
       } else {
         calculateAndFillBook();
       }
@@ -1787,7 +1804,7 @@
       }
       setBookContainerLockedState(true);
       const modal = _byId("friendOtpLockModal");
-      if (modal) modal.classList.remove("hidden");
+      if (modal) { modal.style.display = ""; modal.classList.remove("hidden"); }
       if (reasonMsg) showToast(reasonMsg, "success");
     }
 
@@ -5342,8 +5359,12 @@
       const tobRaw = rawTobVal;
       const cleanTob5 = tobRaw.trim().slice(0, 5);
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent && unlockedForDobTob && unlockedForDobTob !== (dob.trim() + "_" + cleanTob5)) {
-        lockFriendAppNow("🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
-        return;
+        if (typeof window.mjHasPaidChartAccess === "function" && window.mjHasPaidChartAccess("jathagam", dob.trim(), cleanTob5)) {
+          unlockedForDobTob = dob.trim() + "_" + cleanTob5;
+        } else {
+          lockFriendAppNow("🔄 பிறந்த தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+          return;
+        }
       }
       const tob = tobRaw.length === 5 ? tobRaw + ":00" : tobRaw;
       const cityId = _byId("inpCity")?.value || "sankarapuram";
@@ -7101,7 +7122,7 @@
       }
       currentDeityIndex = (currentDeityIndex + 1) % PAGE0_DEITIES.length;
       if (IS_FRIEND_APP_MODE) {
-        lockFriendAppNow("🔐 மாதிரி ஜாதகத் தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்.");
+        lockFriendAppNow("🔐 மாதிரி ஜாதகத் தேதி / நேரம் மாற்றப்பட்டது! புதிய குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி 6-இலக்க ரகசிய எண் உள்ளிடவும்.");
         return;
       }
       calculateAndFillBook();
@@ -9490,7 +9511,7 @@
       }
 
       if (IS_FRIEND_APP_MODE && !isFriendOtpUnlockedCurrent) {
-        lockFriendAppNow("📖 08-10-2024 07:28 PM ஜாதகம் ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow("📖 08-10-2024 07:28 PM ஜாதகம் ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
         return;
       }
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent) {
@@ -9550,7 +9571,7 @@
       if (_byId("manDasaBalD")) _byId("manDasaBalD").value = "26";
 
       if (IS_FRIEND_APP_MODE && !isFriendOtpUnlockedCurrent) {
-        lockFriendAppNow("📖 19-12-2015 10:29 AM கைக்கணக்கு ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
+        lockFriendAppNow("📖 19-12-2015 10:29 AM கைக்கணக்கு ஏற்றப்பட்டது! குறியீட்டை ஜெ. கரண் BE, DA. அவர்களுக்கு அனுப்பி ரகசிய எண் பெறவும்.");
         return;
       }
       if (IS_FRIEND_APP_MODE && isFriendOtpUnlockedCurrent) {
@@ -23897,7 +23918,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!cfg.workerUrl || !cfg.autoPayEnabled || cfg.playStoreSafeMode) return "";
     if (!fee || fee <= 0) return "";
     if (serviceKey === "jathagam") return "";
-    return '<button type="button" onclick="event.stopPropagation(); window.mjStartCashfreeAutoPay(\'' + serviceKey + '\',' + Number(fee) + ')" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-xs shadow cursor-pointer">⚡ ₹' + Number(fee) + ' உடனடி Auto-Unlock (UPI / Razorpay)</button>';
+    return '<button type="button" onclick="event.stopPropagation(); window.mjStartCashfreeAutoPay(\'' + serviceKey + '\',' + Number(fee) + ')" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-xs shadow cursor-pointer">⚡ ₹' + Number(fee) + ' செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</button>';
   };
 
   window.mjStartDigiLockerAutoKyc = async function () {
@@ -23945,17 +23966,31 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     return !!(sk && pc[sk] === true);
   };
 
+  function _mjGetActiveDobTob() {
+    const m = document.getElementById("friendOtpLockModal");
+    const modalVisible = !!(m && !m.classList.contains("hidden") && m.style.display !== "none");
+    const dob = modalVisible
+      ? (document.getElementById("inpModalDob")?.value || document.getElementById("inpDob")?.value || "").trim()
+      : (document.getElementById("inpDob")?.value || document.getElementById("inpModalDob")?.value || "").trim();
+    const tob = (modalVisible
+      ? (document.getElementById("inpModalTob")?.value || document.getElementById("inpTob")?.value || "")
+      : (document.getElementById("inpTob")?.value || document.getElementById("inpModalTob")?.value || "")
+    ).trim().slice(0, 5);
+    return { dob: dob, tob: tob };
+  }
+
   window.mjSyncCurrentChartPaidUnlock = function () {
     try {
-      const dob = (document.getElementById("inpModalDob")?.value || document.getElementById("inpDob")?.value || "").trim();
-      const tob = (document.getElementById("inpModalTob")?.value || document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+      const dt = _mjGetActiveDobTob();
+      const dob = dt.dob;
+      const tob = dt.tob;
       if (!dob || !tob) return false;
       if (window.mjHasPaidChartAccess("jathagam", dob, tob)) {
         if (typeof isFriendOtpUnlockedCurrent !== "undefined") isFriendOtpUnlockedCurrent = true;
         if (typeof unlockedForDobTob !== "undefined") unlockedForDobTob = dob + "_" + tob;
         if (typeof setBookContainerLockedState === "function") setBookContainerLockedState(false);
         const m = document.getElementById("friendOtpLockModal");
-        if (m) { m.classList.add("hidden"); m.style.display = "none"; }
+        if (m) { m.classList.add("hidden"); m.style.display = ""; }
         if (typeof calculateAndFillBook === "function") calculateAndFillBook();
         return true;
       }
@@ -23972,8 +24007,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
     let chartKey = "";
     if (serviceKey === "jathagam") {
-      const dob = (document.getElementById("inpModalDob")?.value || document.getElementById("inpDob")?.value || "").trim();
-      const tob = (document.getElementById("inpModalTob")?.value || document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+      const _dt = _mjGetActiveDobTob();
+      const dob = _dt.dob;
+      const tob = _dt.tob;
       if (!dob || !tob) {
         if (typeof showToast === "function") showToast("⚠️ முதலில் பிறந்த தேதி & பிறந்த நேரத்தைத் தேர்ந்தெடுத்து பிறகு கட்டணம் செலுத்தவும்!", "error");
         return;
@@ -24065,6 +24101,520 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const _boot = function () { _attachAutoCfgListener(15); _handleReturnedRazorpay(); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _boot);
     else _boot();
+  }
+})();
+</script>
+
+
+<script id="mjGoogleAndOtpAutoKycScript">
+(function () {
+  if (window._mjGoogleAndOtpAutoKycLoaded) return;
+  window._mjGoogleAndOtpAutoKycLoaded = true;
+
+  // Only active in Kai-Kanakku Friend App (index.html)
+  if (typeof IS_FRIEND_APP_MODE === "undefined" || !IS_FRIEND_APP_MODE) return;
+
+  const AUTO_KYC_STORE_KEY = "MJ_AUTO_KYC_RESULT_V2";
+  const GOOGLE_REDIRECT_PENDING_KEY = "MJ_GOOGLE_KYC_REDIRECT_PENDING_V1";
+  let _confirmResult = null;
+  let _pendingPhone = "";
+  let _pendingMode = "signup";
+  let _recaptchaVerifier = null;
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  window.mjGetAutoKycResult = function (matchPhone) {
+    try {
+      const raw = localStorage.getItem(AUTO_KYC_STORE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || obj.status !== "approved") return null;
+      if (matchPhone && obj.phone && obj.phone !== matchPhone) return null;
+      return obj;
+    } catch (e) { return null; }
+  };
+
+  window.mjClearAutoKycResult = function () {
+    try { localStorage.removeItem(AUTO_KYC_STORE_KEY); } catch (e) {}
+    _confirmResult = null;
+    _pendingPhone = "";
+  };
+
+  function _resolveActivePhone(phoneOverride) {
+    const p1 = String(phoneOverride || "").replace(/\D/g, "");
+    if (/^[6-9]\d{9}$/.test(p1)) return p1;
+    const inp = document.getElementById("inpMjFriendLoginPhone") || document.getElementById("inpMjExistingLoginPhone");
+    if (inp) {
+      const p2 = String(inp.value || "").replace(/\D/g, "");
+      if (/^[6-9]\d{9}$/.test(p2)) return p2;
+    }
+    try {
+      const u = JSON.parse(localStorage.getItem("MJ_FRIEND_USER_PROFILE_V1") || "null");
+      if (u && /^[6-9]\d{9}$/.test(String(u.phone || ""))) return String(u.phone);
+    } catch (e) {}
+    return "";
+  }
+
+  function _setUiMsg(prefix, text, isErr) {
+    const el = document.getElementById(prefix + "StatusMsg");
+    if (!el) return;
+    if (!text) {
+      el.classList.add("hidden");
+      el.textContent = "";
+      return;
+    }
+    el.textContent = text;
+    el.className = "text-[11px] font-bold text-center px-2.5 py-1.5 rounded-xl " + (isErr ? "bg-rose-50 text-rose-800 border border-rose-200" : "bg-sky-50 text-sky-900 border border-sky-200");
+    el.classList.remove("hidden");
+  }
+
+  function _renderVerifiedCardHtml(resObj) {
+    const isGoogle = resObj && resObj.method === "google_signin_auto";
+    const title = isGoogle ? "✅ 1-Tap Google Auto-KYC சரிபார்க்கப்பட்டது!" : "✅ மொபைல் SMS OTP KYC சரிபார்க்கப்பட்டது!";
+    const badge = isGoogle ? "Google Verified" : "SMS OTP Verified";
+    const detail = isGoogle
+      ? ((resObj.verifiedName ? ('பெயர்: <b>' + _esc(resObj.verifiedName) + '</b> • ') : '') + '<b>' + _esc(resObj.verifiedEmail || "") + '</b>')
+      : ('சரிபார்க்கப்பட்ட எண்: <b>' + _esc(resObj.verifiedPhone || ("+91 " + (resObj.phone || ""))) + '</b>');
+    return ''
+      + '<div class="flex items-center justify-between gap-2">'
+      + '  <div class="text-xs font-black text-emerald-950">' + title + '</div>'
+      + '  <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[10px] font-black">' + badge + '</span>'
+      + '</div>'
+      + '<div class="text-[11px] font-bold text-emerald-900">' + detail + '</div>'
+      + '<div class="text-[10px] font-bold text-emerald-800">இப்போது கீழே உள்ள பதிவு / சேமி பொத்தானை நேரடியாக அழுத்தலாம் (புகைப்படம் தேவையில்லை).</div>';
+  }
+
+  async function _applyVerifiedAutoKyc(verifiedObj, mode) {
+    try { localStorage.setItem(AUTO_KYC_STORE_KEY, JSON.stringify(verifiedObj)); } catch (e) {}
+
+    // If verifying from Hub modal (existing logged-in user), save directly to Firestore
+    if (mode === "modal" && verifiedObj.phone) {
+      const kycPayload = (verifiedObj.method === "google_signin_auto")
+        ? {
+            idType: "Google Sign-In (1-Tap)",
+            method: "google_signin_auto",
+            idLast4: verifiedObj.phone.slice(-4),
+            verifiedEmail: verifiedObj.verifiedEmail || "",
+            verifiedName: verifiedObj.verifiedName || "",
+            firebaseUid: verifiedObj.firebaseUid || "",
+            emailVerified: true,
+            consent: true,
+            status: "approved",
+            verifiedAt: verifiedObj.verifiedAt,
+            submittedAt: verifiedObj.verifiedAt
+          }
+        : {
+            idType: "Mobile SMS OTP (Firebase)",
+            method: "firebase_phone_otp",
+            idLast4: verifiedObj.phone.slice(-4),
+            verifiedPhone: verifiedObj.verifiedPhone || ("+91" + verifiedObj.phone),
+            firebaseUid: verifiedObj.firebaseUid || "",
+            phoneVerified: true,
+            consent: true,
+            status: "approved",
+            verifiedAt: verifiedObj.verifiedAt,
+            submittedAt: verifiedObj.verifiedAt
+          };
+
+      if (typeof mjDb !== "undefined" && mjDb) {
+        await mjDb.collection("panchangam_years").doc("friend_user_" + verifiedObj.phone).set({
+          isFriendUser: true,
+          phone: verifiedObj.phone,
+          kyc: kycPayload,
+          kycUpdatedAt: verifiedObj.verifiedAt
+        }, { merge: true });
+      }
+      const modal = document.getElementById("mjAutoKycHubModal");
+      if (modal) modal.classList.add("hidden");
+      alert(verifiedObj.method === "google_signin_auto"
+        ? ("✅ Google 1-Tap Auto-KYC வெற்றிகரமாக அங்கீகரிக்கப்பட்டது! (" + (verifiedObj.verifiedEmail || "") + ")")
+        : ("✅ +91 " + verifiedObj.phone + " மொபைல் SMS OTP KYC வெற்றிகரமாக அங்கீகரிக்கப்பட்டது!"));
+      try { window.location.reload(); } catch (e) {}
+      return;
+    }
+
+    // Signup form mode: auto-fill name if Google provided one and swap card to green verified state
+    if (verifiedObj.verifiedName) {
+      const nInp = document.getElementById("inpMjFriendLoginName");
+      if (nInp && !nInp.value.trim()) nInp.value = verifiedObj.verifiedName;
+    }
+    const card = document.getElementById("mjAutoKycSignupCard");
+    if (card) {
+      card.className = "p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-1.5 mb-2.5";
+      card.innerHTML = _renderVerifiedCardHtml(verifiedObj);
+    }
+    const fallbackWrap = document.getElementById("mjManualKycFallbackWrap");
+    if (fallbackWrap) fallbackWrap.classList.add("hidden");
+  }
+
+  // ---------------- 1-TAP GOOGLE SIGN-IN AUTO-KYC ----------------
+  window.mjStartGoogleAutoKyc = async function (phoneOverride, mode) {
+    const m = mode || "signup";
+    const prefix = (m === "modal") ? "mjModalAutoKyc" : "mjSignupAutoKyc";
+    const phone = _resolveActivePhone(phoneOverride);
+    if (!phone) {
+      _setUiMsg(prefix, "📱 முதலில் சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும், பின்னர் 1-Tap Google Sign-In அழுத்தவும்.", true);
+      const inp = document.getElementById("inpMjFriendLoginPhone");
+      if (inp) inp.focus();
+      return;
+    }
+    if (typeof firebase === "undefined" || !firebase.auth) {
+      _setUiMsg(prefix, "⚠️ Firebase Auth கிடைக்கவில்லை. Internet இணைப்பைச் சரிபார்க்கவும்.", true);
+      return;
+    }
+
+    const gBtn = document.getElementById(prefix + "GoogleBtn");
+    if (gBtn) { gBtn.disabled = true; gBtn.textContent = "⏳ Google கணக்கு சரிபார்க்கிறது..."; }
+    _setUiMsg(prefix, "🔵 Google 1-Tap Sign-In திறக்கிறது...", false);
+
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const cred = await firebase.auth().signInWithPopup(provider);
+      const u = cred && cred.user;
+      if (!u || !u.email) throw new Error("Google email கிடைக்கவில்லை.");
+      const nowIso = new Date().toISOString();
+      const verifiedObj = {
+        status: "approved",
+        method: "google_signin_auto",
+        phone: phone,
+        verifiedEmail: u.email,
+        verifiedName: u.displayName || "",
+        verifiedPhoto: u.photoURL || "",
+        firebaseUid: u.uid || "",
+        verifiedAt: nowIso
+      };
+      await _applyVerifiedAutoKyc(verifiedObj, m);
+    } catch (err) {
+      const code = (err && err.code) ? String(err.code) : "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        // Fallback cleanly to redirect flow for strict mobile WebViews
+        try {
+          if (typeof window.mjKycSaveSignupDraft === "function") window.mjKycSaveSignupDraft();
+          sessionStorage.setItem(GOOGLE_REDIRECT_PENDING_KEY, JSON.stringify({ phone: phone, mode: m }));
+          const provider = new firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
+          await firebase.auth().signInWithRedirect(provider);
+          return;
+        } catch (reErr) {
+          _setUiMsg(prefix, "⚠️ Google Sign-In பிழை: " + (reErr.code || reErr.message || "மீண்டும் முயற்சிக்கவும்."), true);
+        }
+      } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        _setUiMsg(prefix, "ℹ️ Google Sign-In ரத்து செய்யப்பட்டது. மீண்டும் முயற்சிக்கலாம் அல்லது SMS OTP / ID+Selfie பயன்படுத்தலாம்.", true);
+      } else if (code === "auth/unauthorized-domain") {
+        _setUiMsg(prefix, "⚠️ Firebase Console → Authentication → Settings → Authorized domains-ல் karan812291-witch.github.io சேர்க்கவும்.", true);
+      } else {
+        _setUiMsg(prefix, "⚠️ Google Sign-In பிழை: " + (code || (err && err.message) || "மீண்டும் முயற்சிக்கவும்."), true);
+      }
+      if (gBtn) { gBtn.disabled = false; gBtn.textContent = "🔵 1-Tap Google Sign-In (உடனடி Verify)"; }
+    }
+  };
+
+  // Handle Google Redirect return (if mobile browser used redirect fallback)
+  (function _checkGoogleRedirectReturn() {
+    setTimeout(async function () {
+      try {
+        const pendRaw = sessionStorage.getItem(GOOGLE_REDIRECT_PENDING_KEY);
+        if (!pendRaw || typeof firebase === "undefined" || !firebase.auth) return;
+        const pend = JSON.parse(pendRaw);
+        const res = await firebase.auth().getRedirectResult();
+        sessionStorage.removeItem(GOOGLE_REDIRECT_PENDING_KEY);
+        if (res && res.user && res.user.email) {
+          const nowIso = new Date().toISOString();
+          await _applyVerifiedAutoKyc({
+            status: "approved",
+            method: "google_signin_auto",
+            phone: pend.phone || "",
+            verifiedEmail: res.user.email,
+            verifiedName: res.user.displayName || "",
+            verifiedPhoto: res.user.photoURL || "",
+            firebaseUid: res.user.uid || "",
+            verifiedAt: nowIso
+          }, pend.mode || "signup");
+        }
+      } catch (e) {}
+    }, 800);
+  })();
+
+  // ---------------- FIREBASE PHONE SMS OTP AUTO-KYC ----------------
+  function _resetRecaptcha() {
+    try {
+      if (_recaptchaVerifier && typeof _recaptchaVerifier.clear === "function") {
+        _recaptchaVerifier.clear();
+      }
+    } catch (e) {}
+    _recaptchaVerifier = null;
+    let host = document.getElementById("mjPhoneOtpRecaptchaHost");
+    if (host) host.remove();
+    host = document.createElement("div");
+    host.id = "mjPhoneOtpRecaptchaHost";
+    host.style.display = "none";
+    document.body.appendChild(host);
+    return host;
+  }
+
+  function _friendlyOtpError(err) {
+    const code = (err && err.code) ? String(err.code) : "";
+    const msg = (err && err.message) ? String(err.message) : "";
+    if (code === "auth/billing-not-enabled") {
+      return "SMS OTP சேவைக்கு Firebase Blaze Plan தேவை. இப்போது மேலே உள்ள 1-Tap Google Sign-In அல்லது கீழே உள்ள Masked ID + Selfie மூலம் உடனே சரிபார்க்கலாம்!";
+    }
+    if (code === "auth/operation-not-allowed") {
+      return "SMS OTP இன்னும் Firebase-ல் Enable ஆகவில்லை. இப்போது 1-Tap Google Sign-In மூலம் உடனே Verify செய்யலாம்!";
+    }
+    if (code === "auth/unauthorized-domain") {
+      return "இந்த Domain-க்கு Firebase Auth அனுமதி இல்லை (Authorized domains-ல் சேர்க்கவும்).";
+    }
+    if (code === "auth/invalid-phone-number") {
+      return "தவறான மொபைல் எண்! சரியான 10 இலக்க இந்திய மொபைல் எண்ணை உள்ளிடவும்.";
+    }
+    if (code === "auth/too-many-requests") {
+      return "அதிக முறை OTP முயற்சி செய்யப்பட்டது. 1-Tap Google Sign-In பயன்படுத்தவும்.";
+    }
+    if (code === "auth/invalid-verification-code") {
+      return "தவறான 6 இலக்க OTP எண்! SMS-ல் வந்த சரியான OTP-ஐ உள்ளிடவும்.";
+    }
+    if (code === "auth/code-expired") {
+      return "OTP நேரம் முடிந்துவிட்டது. மீண்டும் OTP அனுப்பு பொத்தானை அழுத்தவும்.";
+    }
+    return "OTP பிழை: " + (code || msg || "மீண்டும் முயற்சிக்கவும்.");
+  }
+
+  window.mjSendFirebasePhoneOtp = async function (phoneOverride, mode) {
+    const m = mode || "signup";
+    const prefix = (m === "modal") ? "mjModalAutoKyc" : "mjSignupAutoKyc";
+    const phone = _resolveActivePhone(phoneOverride);
+    if (!phone) {
+      _setUiMsg(prefix, "📱 முதலில் சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.", true);
+      const inp = document.getElementById("inpMjFriendLoginPhone");
+      if (inp) inp.focus();
+      return;
+    }
+    if (typeof firebase === "undefined" || !firebase.auth) {
+      _setUiMsg(prefix, "⚠️ Firebase Auth கிடைக்கவில்லை. Internet இணைப்பைச் சரிபார்க்கவும்.", true);
+      return;
+    }
+
+    const sendBtn = document.getElementById(prefix + "OtpSendBtn");
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "⏳ SMS OTP அனுப்புகிறது..."; }
+    _setUiMsg(prefix, "📡 +91 " + phone + " எண்ணுக்கு SMS OTP அனுப்பப்படுகிறது...", false);
+
+    try {
+      _resetRecaptcha();
+      _recaptchaVerifier = new firebase.auth.RecaptchaVerifier("mjPhoneOtpRecaptchaHost", {
+        size: "invisible"
+      });
+      _confirmResult = await firebase.auth().signInWithPhoneNumber("+91" + phone, _recaptchaVerifier);
+      _pendingPhone = phone;
+      _pendingMode = m;
+
+      const box = document.getElementById(prefix + "OtpVerifyBox");
+      if (box) box.classList.remove("hidden");
+      const codeInp = document.getElementById(prefix + "OtpCodeInp");
+      if (codeInp) { codeInp.value = ""; codeInp.focus(); }
+      _setUiMsg(prefix, "✅ +91 " + phone + " எண்ணுக்கு 6 இலக்க SMS OTP அனுப்பப்பட்டது! கீழே உள்ளிட்டு சரிபார்க்கவும்.", false);
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "🔄 மீண்டும் OTP அனுப்பு"; }
+    } catch (err) {
+      _resetRecaptcha();
+      _setUiMsg(prefix, "⚠️ " + _friendlyOtpError(err), true);
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "📱 மொபைல் SMS OTP அனுப்பு"; }
+    }
+  };
+
+  window.mjVerifyFirebasePhoneOtp = async function (mode) {
+    const m = mode || _pendingMode || "signup";
+    const prefix = (m === "modal") ? "mjModalAutoKyc" : "mjSignupAutoKyc";
+    const codeInp = document.getElementById(prefix + "OtpCodeInp");
+    const code = String(codeInp ? codeInp.value : "").replace(/\D/g, "");
+    if (code.length !== 6) {
+      _setUiMsg(prefix, "🔢 SMS-ல் வந்த சரியான 6 இலக்க OTP எண்ணை உள்ளிடவும்.", true);
+      if (codeInp) codeInp.focus();
+      return;
+    }
+    if (!_confirmResult || !_pendingPhone) {
+      _setUiMsg(prefix, "⚠️ முதலில் 'மொபைல் SMS OTP அனுப்பு' பொத்தானை அழுத்தவும்.", true);
+      return;
+    }
+
+    const verBtn = document.getElementById(prefix + "OtpVerifyBtn");
+    if (verBtn) { verBtn.disabled = true; verBtn.textContent = "⏳ சரிபார்க்கிறது..."; }
+
+    try {
+      const cred = await _confirmResult.confirm(code);
+      const nowIso = new Date().toISOString();
+      await _applyVerifiedAutoKyc({
+        status: "approved",
+        method: "firebase_phone_otp",
+        phone: _pendingPhone,
+        verifiedPhone: "+91" + _pendingPhone,
+        firebaseUid: (cred && cred.user && cred.user.uid) ? cred.user.uid : "",
+        verifiedAt: nowIso
+      }, m);
+    } catch (err) {
+      _setUiMsg(prefix, "⚠️ " + _friendlyOtpError(err), true);
+      if (verBtn) { verBtn.disabled = false; verBtn.textContent = "✅ OTP சரிபார்"; }
+    }
+  };
+
+  // ---------------- HUB MODAL (FOR EXISTING USERS) ----------------
+  window.mjOpenHubAutoKycModal = function (phone) {
+    const cleanPhone = _resolveActivePhone(phone);
+    let modal = document.getElementById("mjAutoKycHubModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "mjAutoKycHubModal";
+      modal.className = "fixed inset-0 z-[100115] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      document.body.appendChild(modal);
+    }
+    modal.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-sky-400 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-sky-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">⚡ உடனடி Auto-KYC (Google / SMS OTP)</div>'
+      + '    <button type="button" onclick="document.getElementById(\'mjAutoKycHubModal\')?.classList.add(\'hidden\')" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3">'
+      + '    <div class="text-xs font-bold text-slate-700">உங்கள் மொபைல் எண்: <b class="text-sky-950">+91 ' + _esc(cleanPhone) + '</b></div>'
+      + '    <button id="mjModalAutoKycGoogleBtn" type="button" onclick="window.mjStartGoogleAutoKyc(\'' + _esc(cleanPhone) + '\', \'modal\')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow cursor-pointer">🔵 1-Tap Google Sign-In (உடனடி Verify)</button>'
+      + '    <div class="flex items-center gap-2 text-[10px] font-black text-slate-400"><span class="flex-1 h-px bg-slate-200"></span><span>அல்லது (OR)</span><span class="flex-1 h-px bg-slate-200"></span></div>'
+      + '    <button id="mjModalAutoKycOtpSendBtn" type="button" onclick="window.mjSendFirebasePhoneOtp(\'' + _esc(cleanPhone) + '\', \'modal\')" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-xs shadow cursor-pointer">📱 மொபைல் SMS OTP அனுப்பு</button>'
+      + '    <div id="mjModalAutoKycOtpVerifyBox" class="hidden space-y-2 pt-1">'
+      + '      <input id="mjModalAutoKycOtpCodeInp" type="tel" inputmode="numeric" maxlength="6" placeholder="6 இலக்க SMS OTP உள்ளிடவும்" class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-300 text-center font-black tracking-widest text-base focus:outline-none focus:border-sky-600" />'
+      + '      <button id="mjModalAutoKycOtpVerifyBtn" type="button" onclick="window.mjVerifyFirebasePhoneOtp(\'modal\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">✅ OTP சரிபார் &amp; KYC முடி</button>'
+      + '    </div>'
+      + '    <div id="mjModalAutoKycStatusMsg" class="hidden"></div>'
+      + '    <div class="pt-2 border-t border-slate-200 text-center">'
+      + '      <button type="button" onclick="document.getElementById(\'mjAutoKycHubModal\')?.classList.add(\'hidden\'); window.mjOpenFriendKycReuploadModal(\'' + _esc(cleanPhone) + '\')" class="text-[11px] font-black text-indigo-700 underline cursor-pointer">🪪 மாற்று வழி: Masked ID + Selfie பதிவேற்று</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    modal.classList.remove("hidden");
+  };
+
+  window.mjToggleManualKycFallback = function () {
+    const box = document.getElementById("mjManualKycFallbackWrap");
+    if (!box) return;
+    box.classList.toggle("hidden");
+  };
+
+  // ---------------- WRAP SIGNUP KYC BLOCK ----------------
+  const _origSignupHtml = window.mjKycGetFriendSignupHtml;
+  if (typeof _origSignupHtml === "function") {
+    window.mjKycGetFriendSignupHtml = function () {
+      const autoRes = window.mjGetAutoKycResult();
+      const origHtml = _origSignupHtml();
+      let topCard = "";
+
+      if (autoRes && autoRes.status === "approved") {
+        topCard = '<div id="mjAutoKycSignupCard" class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-1.5 mb-2.5">'
+          + _renderVerifiedCardHtml(autoRes)
+          + '</div>';
+      } else {
+        topCard = ''
+          + '<div id="mjAutoKycSignupCard" class="p-3 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-400 space-y-2 mb-2.5">'
+          + '  <div class="flex items-center justify-between gap-2">'
+          + '    <div class="text-xs font-black text-sky-950">⚡ உடனடி Auto-KYC (Google / SMS OTP)</div>'
+          + '    <span class="px-2 py-0.5 rounded-full bg-sky-200 text-sky-950 text-[10px] font-black">1-Tap Verify</span>'
+          + '  </div>'
+          + '  <div class="text-[11px] font-bold text-sky-900/90 leading-snug">Google Sign-In அல்லது மொபைல் SMS OTP இரண்டில் ஒன்றின் மூலம் உடனே சரிபார்க்கவும் — போட்டோ / Selfie தேவையில்லை.</div>'
+          + '  <button id="mjSignupAutoKycGoogleBtn" type="button" onclick="window.mjStartGoogleAutoKyc(\'\', \'signup\')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow cursor-pointer">🔵 1-Tap Google Sign-In (உடனடி Verify)</button>'
+          + '  <div class="flex items-center gap-2 text-[10px] font-black text-slate-400"><span class="flex-1 h-px bg-sky-200"></span><span>அல்லது (OR)</span><span class="flex-1 h-px bg-sky-200"></span></div>'
+          + '  <button id="mjSignupAutoKycOtpSendBtn" type="button" onclick="window.mjSendFirebasePhoneOtp(\'\', \'signup\')" class="w-full py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-xs shadow cursor-pointer">📱 மொபைல் SMS OTP அனுப்பு</button>'
+          + '  <div id="mjSignupAutoKycOtpVerifyBox" class="hidden space-y-2">'
+          + '    <input id="mjSignupAutoKycOtpCodeInp" type="tel" inputmode="numeric" maxlength="6" placeholder="6 இலக்க SMS OTP உள்ளிடவும்" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 text-center font-black tracking-widest text-sm focus:outline-none focus:border-sky-600" />'
+          + '    <button id="mjSignupAutoKycOtpVerifyBtn" type="button" onclick="window.mjVerifyFirebasePhoneOtp(\'signup\')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow cursor-pointer">✅ OTP சரிபார்</button>'
+          + '  </div>'
+          + '  <div id="mjSignupAutoKycStatusMsg" class="hidden"></div>'
+          + '  <div class="pt-1 border-t border-sky-200 flex items-center justify-between">'
+          + '    <span class="text-[10px] font-bold text-slate-600">பழைய பயனர்கள் / மாற்று வழிக்கு:</span>'
+          + '    <button type="button" onclick="window.mjToggleManualKycFallback()" class="text-[11px] font-black text-indigo-700 underline cursor-pointer">🪪 Masked ID + Selfie காட்டு</button>'
+          + '  </div>'
+          + '</div>';
+      }
+
+      return topCard
+        + '<div id="mjManualKycFallbackWrap" class="' + (autoRes ? 'hidden' : '') + '">'
+        + origHtml
+        + '</div>';
+    };
+  }
+
+  // ---------------- WRAP KYC PAYLOAD VALIDATION ----------------
+  const _origValidate = window.mjKycValidateAndBuildFriendPayload;
+  if (typeof _origValidate === "function") {
+    window.mjKycValidateAndBuildFriendPayload = function () {
+      const currentPhone = _resolveActivePhone();
+      const autoRes = window.mjGetAutoKycResult(currentPhone || undefined);
+      if (autoRes && autoRes.status === "approved") {
+        if (autoRes.method === "google_signin_auto") {
+          return {
+            ok: true,
+            kyc: {
+              idType: "Google Sign-In (1-Tap)",
+              method: "google_signin_auto",
+              idLast4: (autoRes.phone || currentPhone || "").slice(-4),
+              verifiedEmail: autoRes.verifiedEmail || "",
+              verifiedName: autoRes.verifiedName || "",
+              firebaseUid: autoRes.firebaseUid || "",
+              emailVerified: true,
+              consent: true,
+              status: "approved",
+              verifiedAt: autoRes.verifiedAt || new Date().toISOString(),
+              submittedAt: autoRes.verifiedAt || new Date().toISOString()
+            }
+          };
+        }
+        return {
+          ok: true,
+          kyc: {
+            idType: "Mobile SMS OTP (Firebase)",
+            method: "firebase_phone_otp",
+            idLast4: (autoRes.phone || currentPhone || "").slice(-4),
+            verifiedPhone: autoRes.verifiedPhone || ("+91" + (autoRes.phone || currentPhone)),
+            firebaseUid: autoRes.firebaseUid || "",
+            phoneVerified: true,
+            consent: true,
+            status: "approved",
+            verifiedAt: autoRes.verifiedAt || new Date().toISOString(),
+            submittedAt: autoRes.verifiedAt || new Date().toISOString()
+          }
+        };
+      }
+      return _origValidate();
+    };
+  }
+
+  // ---------------- WRAP HUB KYC BANNER ----------------
+  const _origHubBanner = window.mjKycGetFriendHubBannerHtml;
+  if (typeof _origHubBanner === "function") {
+    window.mjKycGetFriendHubBannerHtml = function (user) {
+      const k = (user && user.kyc) || null;
+      if (k && k.status === "approved" && k.method === "google_signin_auto") {
+        return '<div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2">'
+          + '<span class="text-[11px] font-black text-emerald-950">✅ 1-Tap Google Auto-KYC அங்கீகரிக்கப்பட்டது'
+          + (k.verifiedEmail ? (' (' + _esc(k.verifiedEmail) + ')') : '') + '</span>'
+          + '<span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[10px] font-black">Google Verified</span>'
+          + '</div>';
+      }
+      if (k && k.status === "approved" && k.method === "firebase_phone_otp") {
+        return '<div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2">'
+          + '<span class="text-[11px] font-black text-emerald-950">✅ மொபைல் SMS OTP KYC அங்கீகரிக்கப்பட்டது'
+          + (k.verifiedPhone ? (' (' + _esc(k.verifiedPhone) + ')') : '') + '</span>'
+          + '<span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-950 text-[10px] font-black">SMS OTP Verified</span>'
+          + '</div>';
+      }
+      const origBanner = _origHubBanner(user);
+      if (k && k.status === "approved") return origBanner;
+      const ph = (user && user.phone) ? _esc(user.phone) : "";
+      return '<div class="space-y-2">'
+        + '<div class="p-2.5 rounded-2xl bg-sky-50 border-2 border-sky-300 flex flex-wrap items-center justify-between gap-2">'
+        + '  <span class="text-[11px] font-black text-sky-950">⚡ 1-Tap Google Sign-In அல்லது SMS OTP மூலம் உடனே KYC முடிக்கலாம்</span>'
+        + '  <button type="button" onclick="window.mjOpenHubAutoKycModal(\'' + ph + '\')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer">⚡ Google / OTP Auto-KYC</button>'
+        + '</div>'
+        + origBanner
+        + '</div>';
+    };
   }
 })();
 </script>
