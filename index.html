@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.17: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.18: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -870,7 +870,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.17</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.18</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -12177,13 +12177,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.18) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
-            <div class="space-y-3">
-              <div class="text-center border-b-2 border-[#8b1c1c] pb-2.5">
+            <div class="space-y-2.5">
+              <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம்
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.18)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -12191,54 +12191,48 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 </p>
               </div>
 
-              <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-300 space-y-1.5">
-                <h3 class="text-xs font-extrabold text-[#8b1c1c]">🚀 1. ஆப்பைப் பயன்படுத்தும் எளிய 5 படிகள் (How to Use This App)</h3>
-                <ol class="list-decimal pl-5 space-y-1.5 text-[11.5px] font-semibold text-slate-800 leading-relaxed">
-                  <li><strong>ஜாதக விவரங்கள் உள்ளீடு:</strong> ஆப் திறந்தவுடன் ஜாதகர் பெயர், தந்தை பெயர், தாய் பெயர், பாலினம், <strong>ஆங்கிலப் பிறந்த தேதி</strong> மற்றும் <strong>பிறந்த நேரம்</strong> உள்ளிடவும். தேதி &amp; நேரம் உள்ளிட்ட உடனே <strong>26-பக்க பாரம்பரிய ஜாதகப் புத்தகம்</strong> மற்றும் <strong>100-வயது தசா புத்தி அட்டவணை</strong> தானாகக் கணிக்கப்படும்.</li>
-                  <li><strong>மாவட்டம் &amp; ஊர் தேர்வு:</strong> தமிழ்நாட்டின் 38 மாவட்டங்கள் (+ புதுச்சேரி) பட்டியலில் மாவட்டத்தைத் தேர்ந்தெடுத்தவுடன் அந்த மாவட்டத்தின் ஊர்கள் தானாக வரும். பட்டியலில் இல்லாத சிறிய கிராமங்களுக்கு <strong>"✏️ பிற ஊர்"</strong> தேர்ந்தெடுத்து நேரடியாக எழுதலாம்.</li>
-                  <li><strong>பஞ்சாங்க கணித முறை தேர்வு:</strong> <strong>பாரம்பரிய வாக்கியப் பஞ்சாங்கம் (சுத்த வாக்கியம்)</strong> முதன்மை முறையாக இருக்கும்; தேவைக்கேற்ப <strong>பாரம்பரிய வாக்கிய முறை 2</strong> அல்லது <strong>சுத்த திருக்கணிதம்</strong> முறைக்கு உடனே மாற்றிக் கொள்ளலாம்.</li>
-                  <li><strong>Firebase Cloud சேமிப்பு &amp; போன் தேடல்:</strong> வாடிக்கையாளர் 10-இலக்க கைபேசி எண்ணை உள்ளிட்டு <strong>💾 சேமிக்க</strong> அழுத்தினால் <strong>Firebase Cloud Database</strong>-ல் நிரந்தரமாகச் சேமிக்கப்படும். பிற்காலத்தில் <strong>🔍 தேடு</strong> பெட்டியில் கைபேசி எண் அல்லது பெயர் போட்டு ஒரே கிளிக்கில் பழைய ஜாதகத்தை மீண்டும் எடுக்கலாம்.</li>
-                  <li><strong>PDF பதிவிறக்கம் &amp; நேரடி அச்சு:</strong> மேலே உள்ள <strong>📥 ஜாதகப் புத்தகம் பதிவிறக்கம்</strong> பொத்தானை அழுத்தினால் ஜாதகர் பெயரிலேயே முழு 26-பக்க A4 PDF பதிவிறக்கம் ஆகும்; <strong>🖨️ நேரடி அச்சு</strong> மூலம் உடனே பிரிண்ட் எடுக்கலாம்.</li>
+              <div class="p-2.5 rounded-xl bg-amber-50/90 border border-amber-300 space-y-1">
+                <h3 class="text-xs font-extrabold text-[#8b1c1c]">🔐 1. எளிய கணக்குப் பதிவு &amp; பாதுகாப்பான உள்நுழைவு (Sign Up &amp; Login)</h3>
+                <ol class="list-decimal pl-5 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
+                  <li><strong>30-வினாடி Sign Up (முதல் முறை மட்டும்):</strong> உங்கள் <strong>பெயர் + 10-இலக்க மொபைல் எண் + 4-இலக்க ரகசிய PIN</strong> உள்ளிட்டு விதிமுறைகளை டிக் (✓) செய்து <strong>📲 OTP அனுப்பு</strong> அழுத்தவும். <strong>MiniMoth</strong> வழியாக வரும் 6-இலக்க SMS OTP-ஐ உள்ளிடவுடன் கணக்கு தானாக <strong>✅ OTP Verified</strong> ஆகி திறக்கும்.</li>
+                  <li><strong>விரைவு Login &amp; 1-Device பாதுகாப்பு:</strong> ஒருமுறை உள்நுழைந்தால் App-ஐ மூடித் திறந்தாலும் Login-லேயே இருக்கும். மறுபடி Login செய்ய வெறும் <strong>மொபைல் எண் + 4-இலக்க PIN</strong> போதும் (OTP தேவையில்லை). PIN மறந்துவிட்டால் நிர்வாகியைத் (7418609681) தொடர்பு கொண்டு <strong>Reset PIN</strong> செய்து கொள்ளலாம்.</li>
                 </ol>
               </div>
 
-              <div class="p-3 rounded-xl bg-sky-50/90 border border-sky-300 space-y-1.5">
-                <h3 class="text-xs font-extrabold text-sky-900">🌐 Online &amp; Offline பயன்பாட்டு வழிமுறை (Internet Guide)</h3>
-                <ul class="list-disc pl-5 space-y-1 text-[11.5px] font-semibold text-slate-800 leading-relaxed">
-                  <li><strong>முதல் முறை (Internet அவசியம்):</strong> ஆப்பை Install செய்த பிறகு முதல் முறை Internet-உடன் open செய்யும்போது ஆப்பின் முக்கிய files போனில் Offline Cache செய்யப்படும்.</li>
-                  <li><strong>Offline-ல் (Internet இல்லாமல்):</strong> அடிப்படை ஜாதகக் கணிப்பு, Built-in பஞ்சாங்க/கைக்கணக்கு விவரங்கள், 10 திருமணப் பொருத்தம், வாஸ்து சாஸ்திரம் மற்றும் போனில் உள்ள Local Client தரவுகள் வேலை செய்யும்.</li>
-                  <li><strong>Online-ல் (Internet தேவை):</strong> Cloud பஞ்சாங்கம் (<code>panchangam_years</code>), Cloud Client Save/Search, Friend OTP &amp; Fee Sync, மற்றும் Gemini PDF → JSON மாற்றம் ஆகியவற்றுக்கு Internet கட்டாயம் தேவை.</li>
+              <div class="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-300 space-y-1">
+                <h3 class="text-xs font-extrabold text-emerald-950">⚡ 2. கட்டணம், உடனடி Auto-Unlock &amp; 3 சேவைகள்</h3>
+                <ul class="list-disc pl-5 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
+                  <li><strong>ஜாதகம் கணிக்க (1 ஜாதகம் = 1 கட்டணம்):</strong> முதலில் பிறந்த தேதி &amp; நேரத்தைத் தேர்ந்தெடுத்து <strong>⚡ செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</strong> அழுத்தினால் 2 வினாடியில் அந்த ஜாதகம் தானாகத் திறக்கும் (OTP தேவையில்லை). ஏற்கனவே பணம் கட்டிய தேதி/நேரத்திற்கு மறுபடி கட்டணம் கேட்காது.</li>
+                  <li><strong>திருமணப் பொருத்தம் &amp; வாஸ்து சாஸ்திரம்:</strong> 10 பொருத்தம் + நாடி/ரஜ்ஜு ஆய்வு மற்றும் மனை ஆயாதி வாஸ்து ஆகியவற்றுக்கும் இதே உடனடி Auto-Unlock / OTP வசதி உள்ளது.</li>
+                  <li><strong>நேரடி UPI / Owner OTP &amp; Open to All:</strong> நேரடி UPI QR மூலம் பணம் அனுப்பினால் 6-இலக்கக் குறியீட்டை ஆப் உரிமையாளருக்கு அனுப்பி OTP பெறலாம். நிர்வாகி <strong>🌐 Open to All</strong> இயக்கியிருந்தால் அந்தச் சேவை அனைவருக்கும் இலவசமாகத் திறக்கும்.</li>
                 </ul>
               </div>
 
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-1">
-                  <h3 class="text-xs font-extrabold text-emerald-950">👑 முதன்மை ஆப் &amp; 🔐 நண்பர் ஆப் (Live OTP)</h3>
-                  <ul class="list-disc pl-4 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
-                    <li><strong>நண்பர் ஆப்:</strong> ஒவ்வொரு முறை பிறந்த தேதி / நேரம் மாற்றும்போதும் 6-இலக்கக் குறியீடு உருவாகும். <strong>☁️ ஆன்லைன் OTP கோரிக்கை</strong> (அல்லது வாட்ஸ்அப்/SMS) அனுப்பலாம்.</li>
-                    <li><strong>முதன்மை ஆப்:</strong> வந்த கோரிக்கையை <strong>✅ உடனே அனுமதி</strong> அழுத்தியவுடன் நண்பர் ஆப் தானாகவே திறந்து ஜாதகம் கணிக்கப்படும்.</li>
-                    <li><strong>புதிய பஞ்சாங்கம் (Tab 5):</strong> முதன்மை ஆப்பில் சேர்க்கும் புதிய வருடப் பஞ்சாங்கம் (2027, 2028...) Firebase Cloud வழியாக அனைத்து நண்பர் ஆப்களிலும் தானாகப் புதுப்பிக்கப்படும்.</li>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-sky-50/90 border border-sky-300 space-y-1">
+                  <h3 class="text-xs font-extrabold text-sky-950">📚 ஜாதகப் புத்தகம் &amp; PDF</h3>
+                  <ul class="list-disc pl-4 space-y-1 text-[10.5px] font-semibold text-slate-800 leading-snug">
+                    <li><strong>2 நோட்டு வகைகள்:</strong> 28-பக்க பாரம்பரிய ஜாதகப் புத்தகம் அல்லது 16-பக்க திருவள்ளுவர் ஜாதக நோட்டு.</li>
+                    <li><strong>100-வயது தசா புத்தி:</strong> பிறந்தது முதல் 100+ வயது வரை துல்லிய தேதி &amp; வயதுடன் முழு அட்டவணை.</li>
+                    <li><strong>📥 PDF / 🖨️ அச்சு:</strong> ஜாதகர் பெயரிலேயே முழு A4 PDF பதிவிறக்கம் &amp; நேரடி அச்சு.</li>
                   </ul>
                 </div>
 
-                <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-300 space-y-1">
-                  <h3 class="text-xs font-extrabold text-sky-950">📑 ஆப்பில் உள்ள முக்கியப் பிரிவுகள்</h3>
-                  <ul class="list-disc pl-4 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
-                    <li><strong>Tab 1:</strong> 26-பக்க பாரம்பரிய A4 ஜாதகப் புத்தகம் (தெய்வப் படம், திருக்குறள், ராசி/நவாம்ச கட்டம், பலன்கள்).</li>
-                    <li><strong>Tab 2:</strong> பிறந்தது முதல் 100+ வயது வரை தேதி &amp; வயதுடன் முழு விம்சோத்தரி தசா புத்தி அட்டவணை.</li>
-                    <li><strong>Tab 3:</strong> பயனர் கையேடு, கிரக பாகை சூத்திரங்கள் &amp; ஒவ்வொரு கிரக கட்ட விளக்கம் (PDF வசதியுடன்).</li>
-                    <li><strong>Tab 4:</strong> 1987–2027 பாம்பு பஞ்சாங்க கிரகபாத சார அட்டவணை &amp; விரைவு சரிபார்ப்பு.</li>
+                <div class="p-2.5 rounded-xl bg-indigo-50/90 border border-indigo-300 space-y-1">
+                  <h3 class="text-xs font-extrabold text-indigo-950">☀️ துல்லிய ஜோதிட விதிகள்</h3>
+                  <ul class="list-disc pl-4 space-y-1 text-[10.5px] font-semibold text-slate-800 leading-snug">
+                    <li><strong>சூரிய உதய நாள்:</strong> விடியற்காலை 12:00 AM – சூரிய உதயம் பிறப்புகளுக்கு கிழமை, தமிழ் தேதி, ஓரை &amp; சூரிய இருப்பு தானாக முந்தைய ஜோதிட நாளுக்கு மாறும்.</li>
+                    <li><strong>2-நட்சத்திரம் &amp; அவம நாள்:</strong> பிறந்த நிமிடத்திற்குச் சரியான நட்சத்திரம், பாதம் &amp; Auto-Avama தசா பாதுகாப்பு.</li>
                   </ul>
                 </div>
               </div>
 
-              <div class="p-3 rounded-xl bg-rose-50/80 border-2 border-[#8b1c1c]/40 space-y-1">
-                <h3 class="text-xs font-extrabold text-[#8b1c1c]">🏆 ஏன் முருகேசன் ஜோதிடம் ஆப் 100% துல்லியமானது?</h3>
-                <ul class="list-disc pl-4 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
-                  <li><strong>அசல் 28 நம்பர் பாம்பு பஞ்சாங்க PDF தரவுகள்:</strong> வெறும் தோராய கணிப்பு அல்ல — அசல் 28 நம்பர் பாம்பு பஞ்சாங்க கிரகபாத சார புள்ளிகள் (Exact PDF Pins) நேரடியாக உள்ளே இணைக்கப்பட்டுள்ளன.</li>
-                  <li><strong>வாக்கியம் + திருக்கணிதம் இரட்டை ஆதரவு:</strong> தமிழ்நாட்டின் பாரம்பரிய வாக்கிய ஜோதிடர்கள் மற்றும் திருக்கணித ஜோதிடர்கள் இருவருக்கும் பொருந்தும் 3 கணித முறைகள் ஒரே ஆப்பில் உள்ளன.</li>
-                  <li><strong>கைக்கணக்கு சரிபார்ப்பு (Manual Override):</strong> பழைய ஓலைச்சுவடி அல்லது கைக்கணக்கு குறிப்புகளுடன் ஒப்பிட்டுத் திருத்த விரும்பினால் கிரகப் பாதம், நட்சத்திர இருப்பு, தசா இருப்பு ஆகியவற்றை நேரடியாகவும் சரிசெய்யலாம்.</li>
-                  <li><strong>ஆஃப்லைன் + கிளவுட் பாதுகாப்பு:</strong> இணையம் இல்லாதபோதும் ஜாதகம் கணிக்கலாம்; இணையம் இருக்கும்போது வாடிக்கையாளர்கள், OTP மற்றும் புதிய பஞ்சாங்கங்கள் Firebase Cloud-ல் பாதுகாப்பாகச் சேமிக்கப்படும்.</li>
+              <div class="p-2.5 rounded-xl bg-rose-50/80 border border-[#8b1c1c]/40 space-y-1">
+                <h3 class="text-xs font-extrabold text-[#8b1c1c]">🌐 Online / Offline &amp; 👑 முதன்மை ஆப் கட்டுப்பாடு</h3>
+                <ul class="list-disc pl-4 space-y-0.5 text-[10.5px] font-semibold text-slate-800 leading-snug">
+                  <li><strong>Offline:</strong> ஜாதகக் கணிப்பு, பொருத்தம், வாஸ்து மற்றும் போனில் சேமித்த Local தரவுகள் இணையம் இன்றியும் இயங்கும்.</li>
+                  <li><strong>Online:</strong> SMS OTP பதிவு, Razorpay Auto-Unlock, Cloud Save/Search, Open-to-All &amp; Master கட்டுப்பாடுகளுக்கு இணையம் அவசியம்.</li>
+                  <li><strong>கணக்கு நீக்கம்:</strong> <b>எனது சுயவிவரம் → கணக்கு அமைப்புகள் → Sign Out</b> வழியாக எப்போது வேண்டுமானாலும் கணக்கை நீக்கலாம்.</li>
                 </ul>
               </div>
             </div>
@@ -12818,11 +12812,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             <span>📅</span>
             <span>2. தசா புத்தி விபரம் (பிறந்தது முதல் 100 வயது வரை)</span>
           </button>
-          <button id="btnTabUserManualView" type="button" onclick="switchMainAppTab('manual')" class="px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
+          <button id="btnTabUserManualView" type="button" onclick="switchMainAppTab('manual')" class="hidden px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>📘</span>
             <span>3. கிரக பாகை, கட்ட விளக்கம் & பயனர் கையேடு (User Manual PDF)</span>
           </button>
-          <button id="btnTabPadasaramView" type="button" onclick="switchMainAppTab('padasaram')" class="px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
+          <button id="btnTabPadasaramView" type="button" onclick="switchMainAppTab('padasaram')" class="hidden px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>🐍</span>
             <span>4. 1987–2027 கிரகபாத சார அட்டவணை (பாம்பு பஞ்சாங்கம்)</span>
           </button>
@@ -24018,9 +24012,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '  <div class="p-4 space-y-3 max-h-[72vh] overflow-y-auto text-left text-xs text-slate-800 leading-relaxed">'
       + '    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 font-bold text-amber-950">இந்த <b>முருகேசன் ஜோதிடம்</b> செயலியைப் பயன்படுத்துவதன் மூலம் கீழ்க்காணும் அனைத்து விதிமுறைகளையும் முழுமையாக ஏற்றுக்கொள்கிறீர்கள்.</div>'
       + '    <div class="space-y-1"><div class="font-black text-indigo-950">1. பாரம்பரிய ஜோதிட வழிகாட்டுதல் (Disclaimer)</div><p>இந்த செயலியில் வழங்கப்படும் ஜாதகம், பொருத்தம், வாஸ்து மற்றும் பஞ்சாங்கக் கணக்கீடுகள் பாரம்பரிய ஜோதிட நம்பிக்கை மற்றும் பொதுவான வழிகாட்டுதலுக்காக மட்டுமே. இது மருத்துவ, சட்ட, நிதி அல்லது தொழில்முறை ஆலோசனைக்கு மாற்று அல்ல. இதன் அடிப்படையில் நீங்கள் எடுக்கும் தனிப்பட்ட முடிவுகளுக்கு நீங்களே முழுப் பொறுப்பு; எந்தவொரு இழப்புக்கும் செயலி உரிமையாளர் பொறுப்பேற்க மாட்டார்.</p></div>'
-      + '    <div class="space-y-1"><div class="font-black text-indigo-950">2. பயனர் சரிபார்ப்பு &amp; 100% தனியுரிமை (KYC &amp; Privacy)</div><p>பதிவு செய்யும் போது வழங்கப்படும் பெயர், பிறந்த தேதி, WhatsApp எண், முதல் 8 இலக்கங்கள் மறைக்கப்பட்ட Masked ID மற்றும் Selfie ஆகியவை <b>100% பயனர் சரிபார்ப்பு (User Verification) மற்றும் பாதுகாப்புக்காக மட்டுமே</b> பயன்படுத்தப்படும்; வேறு எங்கும் பகிரப்படவோ விற்கப்படவோ மாட்டாது. முழு 12-இலக்க ஆதார் எண்ணை ஒருபோதும் பதிவேற்ற வேண்டாம்.</p></div>'
-      + '    <div class="space-y-1"><div class="font-black text-indigo-950">3. உண்மையான தகவல் &amp; தவறான பயன்பாடு தடை</div><p>பயனர்கள் தங்கள் சொந்த, உண்மையான விவரங்களை மட்டுமே வழங்க வேண்டும். போலிப் பெயர், தவறான பிறந்த தேதி, ஆள்மாறாட்டம், அல்லது ஒரே கணக்கை பல சாதனங்களில் அனுமதியின்றிப் பயன்படுத்துவது கண்டறியப்பட்டால், முன்னறிவிப்பின்றி கணக்கு <b>தடை (Block) அல்லது நிரந்தரமாக நீக்கப்படும் (Remove)</b>.</p></div>'
-      + '    <div class="space-y-1"><div class="font-black text-indigo-950">4. சேவை அணுகல் &amp; கட்டண விதிகள்</div><p>ஜாதகம், பொருத்தம், வாஸ்து சேவை அணுகல் மற்றும் OTP/கட்டண விவரங்கள் நிர்வாகியின் ஒப்புதலுக்கு உட்பட்டவை. இணைய இணைப்பு, மூன்றாம் தரப்பு Cloud சேவை அல்லது சாதனக் கோளாறுகளால் ஏற்படும் தற்காலிகத் தடங்கல்களுக்கு நிர்வாகி பொறுப்பல்ல.</p></div>'
+      + '    <div class="space-y-1"><div class="font-black text-indigo-950">2. மொபைல் OTP சரிபார்ப்பு, PIN பாதுகாப்பு &amp; 100% தனியுரிமை (Privacy)</div><p>பதிவு செய்யும் போது வழங்கப்படும் பெயர், 10-இலக்க மொபைல் எண் மற்றும் 4-இலக்க ரகசிய PIN (SHA-256 மறையாக்கம்) ஆகியவை <b>MiniMoth SMS OTP மூலம் பயனர் சரிபார்ப்பு மற்றும் கணக்கு பாதுகாப்புக்காக மட்டுமே</b> பயன்படுத்தப்படும்; வேறு எங்கும் பகிரப்படவோ விற்கப்படவோ மாட்டாது. எந்தவொரு அரசு அடையாள அட்டை (Aadhaar/PAN) அல்லது Selfie-யும் கோரப்படுவதில்லை.</p></div>'
+      + '    <div class="space-y-1"><div class="font-black text-indigo-950">3. உண்மையான தகவல் &amp; 1-சாதன பாதுகாப்பு (1-Device Lock)</div><p>பயனர்கள் தங்கள் சொந்த, உண்மையான மொபைல் எண்ணை மட்டுமே பயன்படுத்த வேண்டும். ஒரு கணக்கு ஒரே நேரத்தில் <b>ஒரு சாதனத்தில் (1-Device Lock)</b> மட்டுமே இயங்கும்; வேறொரு சாதனத்தில் உள்நுழைந்தால் பழைய சாதனம் தானாக வெளியேறும். தவறான பயன்பாடு கண்டறியப்பட்டால் முன்னறிவிப்பின்றி கணக்கு <b>தடை (Block) அல்லது நீக்கப்படும் (Remove)</b>.</p></div>'
+      + '    <div class="space-y-1"><div class="font-black text-indigo-950">4. சேவை அணுகல் &amp; கட்டண விதிகள் (Auto-Unlock &amp; OTP)</div><p>ஜாதகம் கணிக்க (<b>1 ஜாதகம் = 1 கட்டணம்</b> — குறிப்பிட்ட பிறந்த தேதி &amp; நேரத்திற்கு மட்டும்), திருமணப் பொருத்தம் மற்றும் வாஸ்து சாஸ்திரம் சேவைகளுக்கு Razorpay (GPay / PhonePe / Paytm / UPI) வழியாக உடனடி Auto-Unlock அல்லது நேரடி UPI + நிர்வாகி OTP மூலம் அணுகல் வழங்கப்படும். நிர்வாகி தேவைக்கேற்ப <b>Open to All</b> இலவச அணுகலையும் இயக்கலாம்/நிறுத்தலாம். இணையம் அல்லது மூன்றாம் தரப்பு Cloud/Payment சேவைத் தடங்கல்களுக்கு நிர்வாகி பொறுப்பல்ல.</p></div>'
       + '    <div class="space-y-1"><div class="font-black text-indigo-950">5. அறிவுசார் சொத்துரிமை &amp; 100% அசல் உரிமை (Copyright &amp; Originality)</div><p>பாரம்பரிய தமிழ் ஜோதிட நோட்டு அமைப்புகள் மற்றும் பொதுவான பாரம்பரிய ஜோதிட முறைகளை வழிகாட்டியாக (Reference) மட்டுமே கொண்டு, இந்த செயலியின் மென்பொருள், கணிப்பு அமைப்பு, அசல் தெய்வ ஓவியங்கள் மற்றும் 2 வகை ஜாதகப் புத்தக வடிவமைப்புகள் <b>100% முருகேசன் ஜோதிடம் (ஜெ. கரண் BE, DA.)</b> சொந்த உருவாக்கமும் உரிமையும் ஆகும். எழுத்துப்பூர்வ அனுமதியின்றி நகலெடுத்தல், மாற்றியமைத்தல் அல்லது மறுவிநியோகம் செய்தல் தடைசெய்யப்பட்டுள்ளது.</p></div>'
       + '    <div class="space-y-1"><div class="font-black text-indigo-950">6. கணக்கு நீக்கம் &amp; தொடர்பு</div><p>பயனர்கள் எப்போது வேண்டுமானாலும் <b>எனது சுயவிவரம் → கணக்கு அமைப்புகள் → Sign Out</b> மூலம் தங்கள் கணக்கை நீக்கிக் கொள்ளலாம். சந்தேகங்கள் மற்றும் உதவிக்கு: <b>ஜெ. கரண் BE, DA. — 📱 7418609681</b> (Phone / WhatsApp).</p></div>'
       + '  </div>'
