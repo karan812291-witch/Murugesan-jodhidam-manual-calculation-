@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.15: Version synced to v27.15 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.17: Version synced to v27.17 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -769,7 +769,7 @@
 
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[999999] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Master App Mode (Unlocked by Default for Owner) -->
   <div id="friendOtpLockModal" class="hidden no-print"></div>
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.15</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.17</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -12656,6 +12656,32 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       <button type="button" onclick="mjCloseSideMenu()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#2e050d] font-extrabold text-xs cursor-pointer">✕ மூடு</button>
     </div>
     <div class="flex-1 overflow-y-auto p-3.5 space-y-3">
+      <!-- 🌐 Top-of-Menu: Open to All (3 Services Free Toggle) -->
+      <div id="mjMasterOpenToAllPanel" class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-900 to-emerald-950 text-white border-2 border-amber-400 shadow-lg space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🌐</span>
+            <div>
+              <div class="text-xs sm:text-sm font-black text-amber-300">Open to All (அனைவருக்கும் இலவசம்)</div>
+              <div class="text-[10px] font-bold text-emerald-100/90">தேவைப்பட்டால் எந்த சேவையையும் அனைவருக்கும் இலவசமாகத் திறக்கலாம்</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button id="btnMjOpenAll_jathagam" type="button" onclick="window.mjToggleMasterOpenToAll('jathagam')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
+            <span>🪐 ஜாதகம் கணிக்க</span>
+            <span id="lblMjOpenAll_jathagam" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+          </button>
+          <button id="btnMjOpenAll_porutham" type="button" onclick="window.mjToggleMasterOpenToAll('porutham')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
+            <span>💍 திருமணப் பொருத்தம்</span>
+            <span id="lblMjOpenAll_porutham" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+          </button>
+          <button id="btnMjOpenAll_vasthu" type="button" onclick="window.mjToggleMasterOpenToAll('vasthu')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition">
+            <span>🏠 வாஸ்து சாஸ்திரம்</span>
+            <span id="lblMjOpenAll_vasthu" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black">🔒 OFF (கட்டணம் / OTP)</span>
+          </button>
+        </div>
+      </div>
             <div class="mt-3 p-3 rounded-xl bg-gradient-to-r from-emerald-50 via-amber-50 to-emerald-50 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="text-xl">📒</span>
@@ -21249,7 +21275,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
   window.mjKycStatusBadgeHtml = function (kyc) {
     if (!kyc || (!kyc.idPhoto && !kyc.selfiePhoto && !kyc.idLast4)) {
-      return '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 text-[10px] font-black">🪪 KYC இல்லை</span>';
+      return '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 text-[10px] font-black">✅ OTP User</span>';
     }
     const st = String(kyc.status || "pending").toLowerCase();
     if (st === "verified") {
@@ -24070,44 +24096,15 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           : '<div class="w-16 h-16 rounded-full bg-amber-300 text-slate-950 font-black text-xl flex items-center justify-center shrink-0">' + _esc((u.name || "U").slice(0, 1).toUpperCase()) + '</div>')
       + '      <div class="flex-1 min-w-[180px] space-y-1">'
       + '        <div class="font-black text-base text-slate-900">' + _esc(u.name) + (u.displayName && u.displayName !== u.name ? (' <span class="text-xs font-bold text-indigo-700">(' + _esc(u.displayName) + ')</span>') : '') + '</div>'
-      + '        <div class="text-xs font-extrabold text-slate-700">📱 ' + _esc(u.phone) + ' • 🎂 பிறந்த தேதி: <b class="text-indigo-900">' + _esc(_fmtDob(u.dob)) + '</b>' + (u.city ? (' • 📍 ' + _esc(u.city)) : '') + '</div>'
+      + '        <div class="text-xs font-extrabold text-slate-700">📱 ' + _esc(u.phone) + (u.dob ? (' • 🎂 <b class="text-indigo-900">' + _esc(_fmtDob(u.dob)) + '</b>') : '') + (u.city ? (' • 📍 ' + _esc(u.city)) : '') + '</div>'
       + '        <div class="flex flex-wrap gap-1.5">'
-      + (d.verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">✅ Verified</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black">⏳ Unverified</span>')
-      + '          ' + kycBadge
+      + ((d.verified || u.phoneVerified) ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">✅ OTP Verified</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black">⏳ Unverified</span>')
       + (u.termsAccepted
           ? '<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-300 text-[10px] font-black">📜 T&amp;C Accepted' + (u.termsAcceptedAt ? (' (' + _esc(new Date(u.termsAcceptedAt).toLocaleDateString("en-IN")) + ')') : '') + '</span>'
           : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 text-[10px] font-bold">📜 T&amp;C Pending</span>')
       + (u.blocked ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">🚫 Blocked</span>' : '')
       + '        </div>'
       + '        <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + _esc(dt) + (u.activeDeviceLabel ? (' • ' + _esc(u.activeDeviceLabel)) : '') + '</div>'
-      + '      </div>'
-      + '    </div>'
-      + (ac
-          ? '<div class="p-2.5 rounded-2xl border ' + (ac.level === "suspicious" ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-emerald-50 border-emerald-300 text-emerald-900") + ' text-[11px] font-black">🤖 Auto ID Check (தகவல் மட்டும் — முழு கட்டுப்பாடு உங்களிடம்): ' + _esc(ac.summaryTa || "") + '</div>'
-          : '')
-      + '    <div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">'
-      + '      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-indigo-950">'
-      + '        <span>🪪 ID &amp; முகம் சரிபார்ப்பு (பெயர்: ' + _esc(u.name) + ' | DOB: ' + _esc(_fmtDob(u.dob)) + ')</span>'
-      + '        <span class="text-amber-800">' + _esc(k.idType || "—") + (k.idLast4 ? (' • XXXX-XXXX-' + _esc(k.idLast4)) : '') + '</span>'
-      + '      </div>'
-      + '      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">'
-      + '        <div class="p-2 rounded-xl bg-white border border-indigo-200">'
-      + '          <div class="flex items-center justify-between text-[10px] font-black text-indigo-900 mb-1"><span>🪪 Masked ID ஆவணம்</span>' + (k.idPhoto ? '<span class="text-indigo-600">🔍 Zoom</span>' : '') + '</div>'
-      + (k.idPhoto ? '<img src="' + k.idPhoto + '" onclick="window.mjZoomMasterKycImg(\'id\')" title="பெரிதாக்கிப் பார்க்க தொடவும்" class="w-full max-h-52 object-contain rounded-lg cursor-zoom-in hover:opacity-90 transition" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">படம் இல்லை</div>')
-      + '        </div>'
-      + '        <div class="p-2 rounded-xl bg-white border border-emerald-200">'
-      + '          <div class="flex items-center justify-between text-[10px] font-black text-emerald-900 mb-1"><span>🤳 KYC Selfie (மாற்ற முடியாதது)</span>' + (k.selfiePhoto ? '<span class="text-emerald-600">🔍 Zoom</span>' : '') + '</div>'
-      + (k.selfiePhoto ? '<img src="' + k.selfiePhoto + '" onclick="window.mjZoomMasterKycImg(\'selfie\')" title="பெரிதாக்கிப் பார்க்க தொடவும்" class="w-full max-h-52 object-contain rounded-lg cursor-zoom-in hover:opacity-90 transition" />' : '<div class="p-5 text-center text-xs text-slate-400 font-bold">Selfie இல்லை</div>')
-      + '        </div>'
-      + '      </div>'
-      + '      <div class="space-y-1.5 pt-1">'
-      + '        <input id="inpMjMasterKycRejectReason" type="text" value="' + _esc(d.rejectReason) + '" placeholder="KYC நிராகரித்தால் காரணம் (விருப்பம்)..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />'
-      + '        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">'
-      + '          <button type="button" onclick="window.mjDraftSetDetailKycStatus(\'verified\')" class="py-2 rounded-xl ' + (d.kycStatus === "verified" ? "bg-emerald-700 ring-2 ring-emerald-900" : "bg-emerald-600") + ' text-white font-black text-[11px] cursor-pointer">✅ KYC OK</button>'
-      + '          <button type="button" onclick="window.mjDraftSetDetailKycStatus(\'rejected\')" class="py-2 rounded-xl ' + (d.kycStatus === "rejected" ? "bg-rose-700 ring-2 ring-rose-900" : "bg-rose-600") + ' text-white font-black text-[11px] cursor-pointer">❌ Reject KYC</button>'
-      + '          <a href="' + waOk + '" target="_blank" rel="noopener" class="py-2 rounded-xl bg-green-100 text-green-900 border border-green-400 font-black text-[11px] text-center">💬 Approved WA</a>'
-      + '          <a href="' + waRej + '" target="_blank" rel="noopener" class="py-2 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 font-black text-[11px] text-center">📤 Re-upload WA</a>'
-      + '        </div>'
       + '      </div>'
       + '    </div>'
       + '    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">'
@@ -24513,6 +24510,81 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       if (btn) { btn.disabled = false; btn.textContent = "💾 அமைப்புகளை சேமி (Save Auto Settings)"; }
     }
   };
+})();
+</script>
+
+<script>
+(function () {
+  if (window._mjMasterOpenToAllLoaded) return;
+  window._mjMasterOpenToAllLoaded = true;
+  window._mjMasterOpenToAllState = { jathagam: false, porutham: false, vasthu: false };
+
+  function _renderOpenAllUi() {
+    const st = window._mjMasterOpenToAllState || {};
+    ["jathagam", "porutham", "vasthu"].forEach(function (k) {
+      const on = !!st[k];
+      const btn = document.getElementById("btnMjOpenAll_" + k);
+      const lbl = document.getElementById("lblMjOpenAll_" + k);
+      if (btn) {
+        btn.className = on
+          ? "w-full px-3 py-2 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 border-2 border-amber-300 flex items-center justify-between text-xs font-black cursor-pointer transition"
+          : "w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-between text-xs font-black cursor-pointer transition";
+      }
+      if (lbl) {
+        lbl.className = on
+          ? "px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow"
+          : "px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] font-black";
+        lbl.textContent = on ? "🌐 ON — Open to All" : "🔒 OFF (கட்டணம் / OTP)";
+      }
+    });
+  }
+
+  function _attachMasterOpenAllListener(tries) {
+    if (typeof mjDb === "undefined" || !mjDb) {
+      if (tries > 0) setTimeout(function () { _attachMasterOpenAllListener(tries - 1); }, 800);
+      return;
+    }
+    try {
+      mjDb.collection("panchangam_years").doc("app_open_to_all_config").onSnapshot(function (doc) {
+        const d = (doc && doc.exists && doc.data()) ? doc.data() : {};
+        window._mjMasterOpenToAllState = {
+          jathagam: !!d.jathagam,
+          porutham: !!d.porutham,
+          vasthu: !!d.vasthu
+        };
+        _renderOpenAllUi();
+      }, function () {});
+    } catch (e) {}
+  }
+
+  window.mjToggleMasterOpenToAll = async function (serviceKey) {
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    const nextVal = !(window._mjMasterOpenToAllState && window._mjMasterOpenToAllState[serviceKey]);
+    const names = { jathagam: "ஜாதகம் கணிக்க", porutham: "திருமணப் பொருத்தம்", vasthu: "வாஸ்து சாஸ்திரம்" };
+    try {
+      await mjDb.collection("panchangam_years").doc("app_open_to_all_config").set({
+        [serviceKey]: nextVal,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") {
+        showToast(nextVal
+          ? ("🌐 " + (names[serviceKey] || serviceKey) + " — அனைவருக்கும் இலவசமாகத் திறக்கப்பட்டது (Open to All ON)!")
+          : ("🔒 " + (names[serviceKey] || serviceKey) + " — Open to All நிறுத்தப்பட்டது (வழக்கமான கட்டணம் / OTP)."), "success");
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ மாற்ற முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { _attachMasterOpenAllListener(15); });
+  } else {
+    _attachMasterOpenAllListener(15);
+  }
 })();
 </script>
 </body>
