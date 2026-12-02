@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.13: Version synced to v27.13 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.15: Version synced to v27.15 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.13</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.15</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -4134,6 +4134,12 @@
       return dt.getUTCDay();
     }
 
+    function shiftIsoDateDays(isoDateStr, deltaDays) {
+      const parts = String(isoDateStr || "2019-09-24").split("-").map(Number);
+      const dt = new Date(Date.UTC(parts[0] || 2019, (parts[1] || 9) - 1, (parts[2] || 24) + (deltaDays || 0)));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+
     function computePaambuSolarMonthAndDate(dateStr, sunriseHHMM, tzOffsetHours, birthTimeStr, maybeMode) {
       const cleanDate = (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) ? dateStr : "2019-09-24";
       let srTime = "06:05";
@@ -4150,9 +4156,15 @@
         bTime = (birthTimeStr && /^\d{2}:\d{2}/.test(String(birthTimeStr))) ? String(birthTimeStr) : "12:00:00";
       }
 
-      // Tamil Nadu Solar Sankranti rule: Sunset cutoff (~18:12 IST) determines civil Day 1 of the Tamil month
-      const jdCutoff = computeJulianDay(cleanDate, "18:12:00", tz);
-      const jdSunrise = computeJulianDay(cleanDate, srTime + ":00", tz);
+      // Vedic Sunrise-to-Sunrise Day rule: births between 00:00 AM and Sunrise belong to the previous Vedic day
+      const _bTimeParts = String(bTime || "12:00:00").split(":").map(Number);
+      const _sTimeParts = String(srTime || "06:05").split(":").map(Number);
+      const isBeforeSunrise = ((_bTimeParts[0] || 0) * 60 + (_bTimeParts[1] || 0)) < ((_sTimeParts[0] || 6) * 60 + (_sTimeParts[1] || 5));
+      const vedicDate = isBeforeSunrise ? shiftIsoDateDays(cleanDate, -1) : cleanDate;
+
+      // Tamil Nadu Solar Sankranti rule: Sunset cutoff (~18:12 IST) determines Day 1 of the Tamil month
+      const jdCutoff = computeJulianDay(vedicDate, "18:12:00", tz);
+      const jdSunrise = computeJulianDay(vedicDate, srTime + ":00", tz);
       const jdBirth = computeJulianDay(cleanDate, bTime, tz);
 
       const yearsSince2026 = Math.floor((jdCutoff - PAAMBU_MESHA_2026_JD) / PAAMBU_SIDEREAL_YEAR_DAYS);
@@ -4227,8 +4239,8 @@
         "2024-10-08": 93,  // கன்னி 01.33 (குரோதி புரட்டாசி 22 செவ்வாய்)
         "2026-10-20": 289  // துலாம் 04.49
       };
-      const sunRemVinAtSunrise = (exactSunRemMap[cleanDate] !== undefined)
-        ? exactSunRemMap[cleanDate]
+      const sunRemVinAtSunrise = (exactSunRemMap[vedicDate] !== undefined)
+        ? exactSunRemMap[vedicDate]
         : Math.max(1, Math.min(sunRasiFullVin, Math.round(remFractionAtSunrise * sunRasiFullVin)));
 
       // Exact Sun Sidereal Longitude inside the current Tamil month Rasi [monthIdx*30, (monthIdx+1)*30)
@@ -4236,7 +4248,7 @@
       const vakyaSunSiderealLon = norm360(monthIdx * 30.0 + fracInMonthAtBirth * 30.0);
       const syncSunLon = vakyaSunSiderealLon;
 
-      const varaIdx = getWeekdayIdxFromIso(cleanDate);
+      const varaIdx = getWeekdayIdxFromIso(vedicDate);
       const varaObj = VARA_NAMES[varaIdx] || VARA_NAMES[0];
       const tamilMonthObj = TAMIL_MONTHS[monthIdx];
 
@@ -4254,7 +4266,9 @@
         vakyaSunSiderealLon,
         syncSunLon,
         varaIdx,
-        varaObj
+        varaObj,
+        vedicDate,
+        isBeforeSunrise
       };
     }
 
@@ -4320,6 +4334,8 @@
         udayathiShort: `${nazhigai} நா • ${vinazhigai} வி`,
         amirthathiYoga,
         amirthathiColor,
+        varaIdx: solarInfo.varaIdx,
+        vedicDate: solarInfo.vedicDate,
         varaDetails: varaObj
       };
     }
@@ -4629,10 +4645,10 @@
       else if (karanaHalf >= 57) karanaName = KARANA_NAMES[karanaHalf - 50];
       else karanaName = KARANA_NAMES[(karanaHalf - 1) % 7];
 
-      const varaIdx = getWeekdayIdxFromIso(profile.dob);
-      const varaObj = VARA_NAMES[varaIdx] || VARA_NAMES[0];
-
-      const paambuExtras = computePaambuAlmanacExtras(profile, sunLon, planets.Moon.nakIdx, varaIdx);
+      const _rawVaraIdx = getWeekdayIdxFromIso(profile.dob);
+      const paambuExtras = computePaambuAlmanacExtras(profile, sunLon, planets.Moon.nakIdx, _rawVaraIdx);
+      const varaIdx = (paambuExtras && paambuExtras.varaIdx !== undefined) ? paambuExtras.varaIdx : _rawVaraIdx;
+      const varaObj = (paambuExtras && paambuExtras.varaDetails) ? paambuExtras.varaDetails : (VARA_NAMES[varaIdx] || VARA_NAMES[0]);
       const chandrashtamaRasi = RASIS[(planets.Moon.rasiIdx + 7) % 12];
 
       const nakSpan = 360.0 / 27.0;
@@ -5286,9 +5302,10 @@
       const [bH, bM] = (tobStr || "12:00").split(":").map(Number);
       const [sH, sM] = (sunriseStr || "06:00").split(":").map(Number);
       let diffMin = (bH * 60 + bM) - (sH * 60 + sM);
-      if (diffMin < 0) diffMin += 1440;
+      let effWIdx = wIdx;
+      if (diffMin < 0) { diffMin += 1440; effWIdx = (wIdx + 6) % 7; }
       const horaStep = Math.floor(diffMin / 60);
-      const startIdx = weekdayStartIdx[wIdx] || 0;
+      const startIdx = weekdayStartIdx[effWIdx] || 0;
       return horaOrder[(startIdx + horaStep) % 7];
     }
 

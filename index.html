@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.13: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.15: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -870,7 +870,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.13</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.15</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -4150,6 +4150,12 @@
       return dt.getUTCDay();
     }
 
+    function shiftIsoDateDays(isoDateStr, deltaDays) {
+      const parts = String(isoDateStr || "2019-09-24").split("-").map(Number);
+      const dt = new Date(Date.UTC(parts[0] || 2019, (parts[1] || 9) - 1, (parts[2] || 24) + (deltaDays || 0)));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+
     function computePaambuSolarMonthAndDate(dateStr, sunriseHHMM, tzOffsetHours, birthTimeStr, maybeMode) {
       const cleanDate = (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) ? dateStr : "2019-09-24";
       let srTime = "06:05";
@@ -4166,9 +4172,15 @@
         bTime = (birthTimeStr && /^\d{2}:\d{2}/.test(String(birthTimeStr))) ? String(birthTimeStr) : "12:00:00";
       }
 
-      // Tamil Nadu Solar Sankranti rule: Sunset cutoff (~18:12 IST) determines civil Day 1 of the Tamil month
-      const jdCutoff = computeJulianDay(cleanDate, "18:12:00", tz);
-      const jdSunrise = computeJulianDay(cleanDate, srTime + ":00", tz);
+      // Vedic Sunrise-to-Sunrise Day rule: births between 00:00 AM and Sunrise belong to the previous Vedic day
+      const _bTimeParts = String(bTime || "12:00:00").split(":").map(Number);
+      const _sTimeParts = String(srTime || "06:05").split(":").map(Number);
+      const isBeforeSunrise = ((_bTimeParts[0] || 0) * 60 + (_bTimeParts[1] || 0)) < ((_sTimeParts[0] || 6) * 60 + (_sTimeParts[1] || 5));
+      const vedicDate = isBeforeSunrise ? shiftIsoDateDays(cleanDate, -1) : cleanDate;
+
+      // Tamil Nadu Solar Sankranti rule: Sunset cutoff (~18:12 IST) determines Day 1 of the Tamil month
+      const jdCutoff = computeJulianDay(vedicDate, "18:12:00", tz);
+      const jdSunrise = computeJulianDay(vedicDate, srTime + ":00", tz);
       const jdBirth = computeJulianDay(cleanDate, bTime, tz);
 
       const yearsSince2026 = Math.floor((jdCutoff - PAAMBU_MESHA_2026_JD) / PAAMBU_SIDEREAL_YEAR_DAYS);
@@ -4243,8 +4255,8 @@
         "2024-10-08": 93,  // கன்னி 01.33 (குரோதி புரட்டாசி 22 செவ்வாய்)
         "2026-10-20": 289  // துலாம் 04.49
       };
-      const sunRemVinAtSunrise = (exactSunRemMap[cleanDate] !== undefined)
-        ? exactSunRemMap[cleanDate]
+      const sunRemVinAtSunrise = (exactSunRemMap[vedicDate] !== undefined)
+        ? exactSunRemMap[vedicDate]
         : Math.max(1, Math.min(sunRasiFullVin, Math.round(remFractionAtSunrise * sunRasiFullVin)));
 
       // Exact Sun Sidereal Longitude inside the current Tamil month Rasi [monthIdx*30, (monthIdx+1)*30)
@@ -4252,7 +4264,7 @@
       const vakyaSunSiderealLon = norm360(monthIdx * 30.0 + fracInMonthAtBirth * 30.0);
       const syncSunLon = vakyaSunSiderealLon;
 
-      const varaIdx = getWeekdayIdxFromIso(cleanDate);
+      const varaIdx = getWeekdayIdxFromIso(vedicDate);
       const varaObj = VARA_NAMES[varaIdx] || VARA_NAMES[0];
       const tamilMonthObj = TAMIL_MONTHS[monthIdx];
 
@@ -4270,7 +4282,9 @@
         vakyaSunSiderealLon,
         syncSunLon,
         varaIdx,
-        varaObj
+        varaObj,
+        vedicDate,
+        isBeforeSunrise
       };
     }
 
@@ -4336,6 +4350,8 @@
         udayathiShort: `${nazhigai} நா • ${vinazhigai} வி`,
         amirthathiYoga,
         amirthathiColor,
+        varaIdx: solarInfo.varaIdx,
+        vedicDate: solarInfo.vedicDate,
         varaDetails: varaObj
       };
     }
@@ -4645,10 +4661,10 @@
       else if (karanaHalf >= 57) karanaName = KARANA_NAMES[karanaHalf - 50];
       else karanaName = KARANA_NAMES[(karanaHalf - 1) % 7];
 
-      const varaIdx = getWeekdayIdxFromIso(profile.dob);
-      const varaObj = VARA_NAMES[varaIdx] || VARA_NAMES[0];
-
-      const paambuExtras = computePaambuAlmanacExtras(profile, sunLon, planets.Moon.nakIdx, varaIdx);
+      const _rawVaraIdx = getWeekdayIdxFromIso(profile.dob);
+      const paambuExtras = computePaambuAlmanacExtras(profile, sunLon, planets.Moon.nakIdx, _rawVaraIdx);
+      const varaIdx = (paambuExtras && paambuExtras.varaIdx !== undefined) ? paambuExtras.varaIdx : _rawVaraIdx;
+      const varaObj = (paambuExtras && paambuExtras.varaDetails) ? paambuExtras.varaDetails : (VARA_NAMES[varaIdx] || VARA_NAMES[0]);
       const chandrashtamaRasi = RASIS[(planets.Moon.rasiIdx + 7) % 12];
 
       const nakSpan = 360.0 / 27.0;
@@ -5302,9 +5318,10 @@
       const [bH, bM] = (tobStr || "12:00").split(":").map(Number);
       const [sH, sM] = (sunriseStr || "06:00").split(":").map(Number);
       let diffMin = (bH * 60 + bM) - (sH * 60 + sM);
-      if (diffMin < 0) diffMin += 1440;
+      let effWIdx = wIdx;
+      if (diffMin < 0) { diffMin += 1440; effWIdx = (wIdx + 6) % 7; }
       const horaStep = Math.floor(diffMin / 60);
-      const startIdx = weekdayStartIdx[wIdx] || 0;
+      const startIdx = weekdayStartIdx[effWIdx] || 0;
       return horaOrder[(startIdx + horaStep) % 7];
     }
 
@@ -19911,8 +19928,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '    </div>'
             + '  </div>'
             + tcHtml
+            + '  <div id="mjSignupOtpStepBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2.5 text-center">'
+            + '    <div id="mjSignupOtpSentInfo" class="text-xs font-black text-emerald-950">📩 உங்கள் மொபைல் எண்ணுக்கு 6-இலக்க SMS OTP அனுப்பப்பட்டுள்ளது!</div>'
+            + '    <input id="inpMjSignupOtpCode" type="tel" maxlength="6" inputmode="numeric" placeholder="6-இலக்க OTP உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 bg-white text-center text-base font-black tracking-[0.35em] text-slate-900 focus:outline-none" />'
+            + '    <div class="flex items-center justify-between gap-2 text-[11px] font-bold">'
+            + '      <button id="btnMjSignupResendOtp" type="button" onclick="window.mjResendSignupOtp()" class="text-emerald-800 underline font-black cursor-pointer">🔄 OTP மீண்டும் அனுப்பு</button>'
+            + '      <button type="button" onclick="window.mjResetSignupOtpStep()" class="text-slate-600 underline font-bold cursor-pointer">✏️ எண் மாற்று</button>'
+            + '    </div>'
+            + '    <div class="text-[10px] font-bold text-emerald-900/80">🔒 Powered by <b>MiniMoth</b> • SMS Sender: MiniMoth</div>'
+            + '  </div>'
             + '  <div id="mjFriendLoginErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center whitespace-pre-line"></div>'
-            + '  <button id="btnMjFriendLoginSubmit" type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg cursor-pointer transition">✨ கணக்கு தொடங்கு &amp; உள்நுழை (Sign Up)</button>'
+            + '  <button id="btnMjFriendLoginSubmit" type="button" onclick="window.mjSubmitFriendLogin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg cursor-pointer transition">📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)</button>'
             + '  <div class="text-center text-[11px] font-bold text-slate-600">ஏற்கனவே கணக்கு உள்ளதா? <button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="text-emerald-700 underline font-black cursor-pointer">இங்கே உள்நுழை (Login)</button></div>'
             + '</div>';
           return;
@@ -20014,11 +20040,59 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         return "fnv_" + (h >>> 0).toString(16);
       }
 
+      let _mjSignupOtpPendingPhone = "";
+      let _mjSignupOtpCooldownTimer = null;
+
+      window.mjResetSignupOtpStep = function () {
+        _mjSignupOtpPendingPhone = "";
+        if (_mjSignupOtpCooldownTimer) { clearInterval(_mjSignupOtpCooldownTimer); _mjSignupOtpCooldownTimer = null; }
+        const box = document.getElementById("mjSignupOtpStepBox");
+        const phoneEl = document.getElementById("inpMjFriendLoginPhone");
+        const otpEl = document.getElementById("inpMjSignupOtpCode");
+        const btnEl = document.getElementById("btnMjFriendLoginSubmit");
+        if (box) box.classList.add("hidden");
+        if (phoneEl) { phoneEl.readOnly = false; phoneEl.classList.remove("opacity-70"); }
+        if (otpEl) otpEl.value = "";
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+      };
+
+      function _startSignupOtpResendTimer(sec) {
+        if (_mjSignupOtpCooldownTimer) clearInterval(_mjSignupOtpCooldownTimer);
+        let left = Number(sec) || 60;
+        const rBtn = document.getElementById("btnMjSignupResendOtp");
+        const tick = function () {
+          if (!rBtn) return;
+          if (left <= 0) {
+            clearInterval(_mjSignupOtpCooldownTimer);
+            _mjSignupOtpCooldownTimer = null;
+            rBtn.disabled = false;
+            rBtn.textContent = "🔄 OTP மீண்டும் அனுப்பு";
+          } else {
+            rBtn.disabled = true;
+            rBtn.textContent = "⏳ மீண்டும் அனுப்ப (" + left + "s)";
+            left -= 1;
+          }
+        };
+        tick();
+        _mjSignupOtpCooldownTimer = setInterval(tick, 1000);
+      }
+
+      window.mjResendSignupOtp = async function () {
+        if (!_mjSignupOtpPendingPhone) return;
+        const savedPhone = _mjSignupOtpPendingPhone;
+        _mjSignupOtpPendingPhone = "";
+        const phoneEl = document.getElementById("inpMjFriendLoginPhone");
+        if (phoneEl) phoneEl.value = savedPhone;
+        await window.mjSubmitFriendLogin();
+      };
+
       window.mjSubmitFriendLogin = async function () {
         const nameEl = document.getElementById("inpMjFriendLoginName");
         const phoneEl = document.getElementById("inpMjFriendLoginPhone");
         const pinEl = document.getElementById("inpMjFriendLoginPin");
         const tcEl = document.getElementById("chkMjTermsAccept");
+        const otpBoxEl = document.getElementById("mjSignupOtpStepBox");
+        const otpEl = document.getElementById("inpMjSignupOtpCode");
         const errEl = document.getElementById("mjFriendLoginErr");
         const btnEl = document.getElementById("btnMjFriendLoginSubmit");
         const showErr = function (msg) {
@@ -20051,12 +20125,123 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           return;
         }
 
+        const _workerUrl = (window._mjLiveAutoCfg && window._mjLiveAutoCfg.workerUrl) ? String(window._mjLiveAutoCfg.workerUrl).trim().replace(/\/+$/, "") : "";
+        const isStep2Verify = !!(_mjSignupOtpPendingPhone && _mjSignupOtpPendingPhone === phone && otpBoxEl && !otpBoxEl.classList.contains("hidden"));
+
+        // --- STEP 1: Send MiniMoth SMS OTP (when Worker is connected) ---
+        if (_workerUrl && !isStep2Verify) {
+          if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ SMS OTP அனுப்பப்படுகிறது..."; }
+          try {
+            const r = await fetch(_workerUrl + "/otp/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ phone: phone })
+            });
+            const j = await r.json().catch(function () { return {}; });
+            if (r.ok && j.ok) {
+              _mjSignupOtpPendingPhone = phone;
+              if (phoneEl) { phoneEl.readOnly = true; phoneEl.classList.add("opacity-70"); }
+              if (otpBoxEl) otpBoxEl.classList.remove("hidden");
+              const infoEl = document.getElementById("mjSignupOtpSentInfo");
+              if (infoEl) infoEl.textContent = "📩 +91 " + phone + " எண்ணுக்கு 6-இலக்க SMS OTP அனுப்பப்பட்டுள்ளது!";
+              if (otpEl) { otpEl.value = ""; otpEl.focus(); }
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ OTP சரிபார்த்து கணக்கு தொடங்கு (Verify & Sign Up)"; }
+              _startSignupOtpResendTimer(60);
+              if (typeof showToast === "function") showToast("📩 உங்கள் மொபைலுக்கு 6-இலக்க SMS OTP அனுப்பப்பட்டது!", "success");
+              return;
+            }
+            if (j.error === "ALREADY_EXISTS") {
+              showErr("⚠️ இந்த எண்ணில் (" + phone + ") ஏற்கனவே கணக்கு உள்ளது!\nமேலே உள்ள '🔑 உள்நுழை (Login)' பிரிவில் உங்கள் எண் & PIN உள்ளிட்டு உள்நுழையவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+              return;
+            }
+            if (j.error === "BLOCKED") {
+              showErr(((typeof window.mjBuildBlockedOrDeletedNotice === "function") ? window.mjBuildBlockedOrDeletedNotice("blocked", j.reason || "") : "🚫 இந்த மொபைல் எண் தடை செய்யப்பட்டுள்ளது.") + "\nதொடர்புக்கு: ஜெ. கரண் BE, DA. (7418609681)");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+              return;
+            }
+            if (j.error === "COOLDOWN") {
+              showErr("⏳ தயவுசெய்து " + (j.waitSec || 60) + " வினாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+              return;
+            }
+            if (j.error !== "OTP_NOT_CONFIGURED") {
+              showErr("❌ OTP அனுப்ப முடியவில்லை (" + (j.error || r.status) + "). மீண்டும் முயற்சிக்கவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+              return;
+            }
+            // If OTP_NOT_CONFIGURED, fall through gracefully to direct Sign Up below
+          } catch (netErr) {
+            showErr("📶 OTP சேவையுடன் இணைக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.");
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+            return;
+          }
+        }
+
+        // --- STEP 2: Verify MiniMoth OTP & Create Verified Account on Server ---
+        if (_workerUrl && isStep2Verify) {
+          const otpCode = (otpEl ? otpEl.value : "").replace(/\D/g, "").trim();
+          if (!/^[0-9]{6}$/.test(otpCode)) {
+            showErr("📩 தயவுசெய்து SMS-இல் வந்த 6-இலக்க OTP-ஐ சரியாக உள்ளிடவும்.");
+            return;
+          }
+          if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ OTP சரிபார்க்கப்படுகிறது..."; }
+          try {
+            const pinHash = await _hashUserPin(phone, pin);
+            const verifyCode = String(Math.floor(1000 + Math.random() * 9000));
+            const _myDevTok = (typeof window.mjGetOrCreateDeviceToken === "function") ? window.mjGetOrCreateDeviceToken() : "";
+            const _myDevLbl = (typeof window.mjGetShortDeviceLabel === "function") ? window.mjGetShortDeviceLabel() : "";
+
+            const vr = await fetch(_workerUrl + "/otp/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                phone: phone,
+                code: otpCode,
+                name: name,
+                pinHash: pinHash,
+                verifyCode: verifyCode,
+                appCode: APP_CODE,
+                deviceToken: _myDevTok,
+                deviceLabel: _myDevLbl
+              })
+            });
+            const vj = await vr.json().catch(function () { return {}; });
+            if (!vr.ok || !vj.ok) {
+              showErr("❌ தவறான அல்லது காலாவதியான OTP! சரியான 6-இலக்க எண்ணை உள்ளிடவும் அல்லது மீண்டும் OTP அனுப்பவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ OTP சரிபார்த்து கணக்கு தொடங்கு (Verify & Sign Up)"; }
+              return;
+            }
+
+            _mjSignupOtpPendingPhone = "";
+            if (_mjSignupOtpCooldownTimer) { clearInterval(_mjSignupOtpCooldownTimer); _mjSignupOtpCooldownTimer = null; }
+            window._mjUserPaidCharts = {};
+            window._mjUserDirectPerms = { jathagam: false, porutham: false, vasthu: false };
+            window._mjUserVerified = true;
+            window._mjUserVerifyCode = vj.verifyCode || verifyCode;
+            forceLogoutNotice = "";
+            const user = { name: name, displayName: name, phone: phone, verifyCode: vj.verifyCode || verifyCode, verified: true, loggedInAt: new Date().toISOString() };
+            saveLocalUser(user);
+            justLoggedIn = true;
+            attachUserSnapshotListener(phone);
+            renderHubContent();
+            if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
+            if (typeof showToast === "function") showToast("🎉 மொபைல் OTP சரிபார்க்கப்பட்டு கணக்கு வெற்றிகரமாகத் தொடங்கப்பட்டது!", "success");
+            return;
+          } catch (ve) {
+            showErr("⚠️ OTP சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ OTP சரிபார்த்து கணக்கு தொடங்கு (Verify & Sign Up)"; }
+            return;
+          }
+        }
+
+        // --- Fallback Direct Sign Up (if Worker/MiniMoth not configured yet) ---
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ கணக்கு உருவாக்கப்படுகிறது..."; }
         try {
           const db = await waitForMjDb(6000);
           if (!db) {
             showErr("📶 Cloud இணைப்பு கிடைக்கவில்லை! மீண்டும் முயற்சிக்கவும்.");
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
             return;
           }
           const docRef = db.collection("panchangam_years").doc("friend_user_" + phone);
@@ -20066,11 +20251,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               if (prevSnap.data().blocked === true) {
                 const _blkR = prevSnap.data().blockReason || "";
                 showErr(((typeof window.mjBuildBlockedOrDeletedNotice === "function") ? window.mjBuildBlockedOrDeletedNotice("blocked", _blkR) : "🚫 இந்த மொபைல் எண் தடை செய்யப்பட்டுள்ளது.") + "\nதொடர்புக்கு: ஜெ. கரண் BE, DA. (7418609681)");
-                if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
                 return;
               }
               showErr("⚠️ இந்த எண்ணில் (" + phone + ") ஏற்கனவே கணக்கு உள்ளது!\nமேலே உள்ள '🔑 உள்நுழை (Login)' பிரிவில் உங்கள் எண் & PIN உள்ளிட்டு உள்நுழையவும்.");
-              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
               return;
             }
           } catch (chkErr) {}
@@ -20107,17 +20292,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           attachUserSnapshotListener(phone);
           renderHubContent();
           if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
-          if (typeof showToast === "function") showToast("🎉 கணக்கு வெற்றிகரமாகத் தொடங்கப்பட்டது!", "success");
+          if (typeof showToast === "function") showToast("🎉 கணக்கு வெற்றிகரமாகத் தொடங்கப்பட்டது, " + name + "!", "success");
         } catch (e) {
           const eCode = (e && e.code) ? String(e.code) : "";
-          showErr("⚠️ பதிவு செய்ய முடியவில்லை (" + (eCode || (e && e.message) || "error") + "). மீண்டும் முயற்சிக்கவும்.");
-          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✨ கணக்கு தொடங்கு & உள்நுழை (Sign Up)"; }
+          showErr("⚠️ கணக்கு உருவாக்க முடியவில்லை (" + (eCode || (e && e.message) || "error") + "). மீண்டும் முயற்சிக்கவும்.");
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
         }
-      };
-
-      window.mjSetAuthTabMode = function (mode) {
-        window._mjAuthTabMode = (mode === "login") ? "login" : "signup";
-        renderHubContent();
       };
 
       window.mjSubmitExistingLogin = async function () {
