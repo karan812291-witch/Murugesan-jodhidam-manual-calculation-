@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.56: Version synced to v27.56 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.60: Version synced to v27.60 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -740,6 +740,331 @@
   </style>
   <link rel="apple-touch-icon" href="./icon-192.png" />
 <style>@media print { #mjUniversalAppLockFloatingBar, #mjFloatNotifWrap, #mjPendingKycAlertPill, #toastContainer, .no-print { display: none !important; } }</style>
+
+<style id="mjProUiPolishCss">
+  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.60) ===== */
+  html, body {
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Never show legacy floating bottom-left lock pills over UI */
+  #mjUniversalAppLockFloatingBar,
+  #mjOwnerSecurityFloatingBar {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* Clean, Zero-Cutoff Side Menu Drawer */
+  #mjSideMenuDrawer {
+    width: min(92vw, 370px) !important;
+    max-width: 370px !important;
+    background: #f8fafc !important;
+  }
+  #mjSideMenuDrawer > div:last-child {
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+
+  /* Fix every button inside the Side Menu so Tamil text NEVER clips on the right */
+  #mjSideMenuDrawer .flex.flex-wrap.items-center.gap-2,
+  #mjSideMenuDrawer .flex.flex-wrap.gap-2 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  #mjSideMenuDrawer button:not([onclick*="mjCloseSideMenu"]):not(#btnMjMenuLockNow):not([onclick*="mjOpenAppLockSettings"]):not([id^="btnMjOpenAll_"]) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 42px !important;
+    padding: 10px 13px !important;
+    border-radius: 12px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    line-height: 1.35 !important;
+    font-size: 12.5px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease !important;
+  }
+  #mjSideMenuDrawer button:active {
+    transform: scale(0.99);
+  }
+
+  /* Keep App Lock card buttons side-by-side neatly inside Menu */
+  #mjMenuAppLockCard .flex.flex-wrap.gap-2 {
+    flex-direction: row !important;
+  }
+  #mjMenuAppLockCard button {
+    width: auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Keep Open-to-All Master toggle pills neat in a column */
+  #mjSideMenuDrawer [id^="btnMjOpenAll_"] {
+    width: 100% !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  /* Page Jump strip stays horizontal scrollable without clipping */
+  #mjSideMenuDrawer #pageJumpButtons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  #mjSideMenuDrawer #pageJumpButtons button {
+    width: auto !important;
+    min-width: 34px !important;
+    min-height: 32px !important;
+    padding: 4px 10px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* Clean Fintech-Grade Card Aesthetics across main app */
+  .mj-pro-pay-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+  }
+  .mj-pro-pack-btn {
+    border-radius: 14px;
+    padding: 10px 8px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .mj-pro-pack-btn-active {
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    box-shadow: 0 4px 12px -2px rgba(217, 119, 6, 0.25);
+  }
+  .mj-pro-pack-btn-idle {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+  }
+  .mj-pro-pack-btn-idle:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+</style>
+
+
+<style id="mjEnterpriseDesignSystemCss">
+  @media screen {
+    /* ===== MASTER APP: EXECUTIVE SLATE & ROYAL MAROON COMMAND CENTER (v27.60) ===== */
+    :root {
+      --mj-canvas: #f1f5f9;
+      --mj-surface: #ffffff;
+      --mj-border: #cbd5e1;
+      --mj-primary: #5c0b1b;
+      --mj-slate: #0f172a;
+      --mj-gold: #d97706;
+    }
+
+    body {
+      background-color: var(--mj-canvas) !important;
+      color: #0f172a !important;
+    }
+
+    body > header {
+      background: linear-gradient(135deg, #0f172a 0%, #3b0711 65%, #5c0b1b 100%) !important;
+      border-bottom: 2px solid #d97706 !important;
+      box-shadow: 0 6px 22px -6px rgba(15, 23, 42, 0.4) !important;
+    }
+
+    /* Executive Owner Command Bar */
+    #mjMasterExecutiveBar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+    }
+    .mj-exec-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .mj-exec-tile:hover {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #5c0b1b;
+      transform: translateY(-1px);
+    }
+    .mj-exec-tile-primary {
+      background: #5c0b1b;
+      border-color: #5c0b1b;
+      color: #ffffff;
+    }
+    .mj-exec-tile-primary:hover {
+      background: #3b0711;
+      border-color: #d97706;
+      color: #fde68a;
+    }
+
+    /* Clean Elevated Surface Cards */
+    section.no-print > div.bg-white,
+    section.no-print .rounded-2xl.bg-white {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Clean Executive Sidebar */
+    #mjSideMenuDrawer {
+      background: #f8fafc !important;
+      border-right: 1px solid #cbd5e1 !important;
+      box-shadow: 12px 0 36px -8px rgba(15, 23, 42, 0.30) !important;
+    }
+    #mjSideMenuDrawer > div:first-child {
+      background: linear-gradient(135deg, #0f172a 0%, #3b0711 100%) !important;
+      border-bottom: 2px solid #d97706 !important;
+    }
+    #mjSideMenuDrawer button[id^="btnTab"],
+    #mjSideMenuDrawer button[id^="btnFilter"],
+    #mjSideMenuDrawer button[id^="btnOpen"],
+    #mjSideMenuDrawer button[id^="btnRotate"],
+    #mjSideMenuDrawer button[id^="btnCreate"] {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+    }
+    #mjSideMenuDrawer button[id^="btnTab"]:hover {
+      background: #fffbeb !important;
+      border-color: #d97706 !important;
+      color: #5c0b1b !important;
+    }
+
+    #mjMobileBottomNav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(12px) !important;
+      border-top: 1px solid #cbd5e1 !important;
+    }
+    #mjMobileBottomNav .mj-bnav-btn.mj-bnav-active {
+      color: #5c0b1b !important;
+      background: #fdf2f4 !important;
+      border-radius: 12px !important;
+    }
+  }
+</style>
+
+
+<style id="mjFlagshipV2760Css">
+  @media screen {
+    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.60) ===== */
+    /* 1. Kill amateur blinking/flashing hint boxes */
+    .mj-blink-hint-box {
+      display: none !important;
+      animation: none !important;
+    }
+
+    /* 2. Transform noisy Reset/Refresh gradient bar into a sleek compact toolbar */
+    #mjTopResetRefreshBar {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 0 8px 0 !important;
+      justify-content: flex-end !important;
+    }
+    #btnTopFormReset {
+      background: #fff1f2 !important;
+      color: #9f1239 !important;
+      border: 1px solid #fecdd3 !important;
+      box-shadow: none !important;
+      font-weight: 800 !important;
+      font-size: 12px !important;
+      padding: 7px 13px !important;
+      border-radius: 10px !important;
+    }
+    #btnTopFormReset:hover {
+      background: #ffe4e6 !important;
+    }
+    #btnTopPageRefresh {
+      background: #f8fafc !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+      font-weight: 800 !important;
+      font-size: 12px !important;
+      padding: 7px 13px !important;
+      border-radius: 10px !important;
+    }
+    #btnTopPageRefresh:hover {
+      background: #f1f5f9 !important;
+    }
+
+    /* 3. Refine Form Container spacing & typography */
+    section.no-print {
+      padding-top: 14px !important;
+    }
+    section.no-print label {
+      color: #334155 !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.01em;
+    }
+
+    /* 4. Clean Header Buttons Hierarchy */
+    #btnDownloadBookPdf {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      color: #1c1917 !important;
+      border: 1px solid #fde68a !important;
+      border-radius: 12px !important;
+      box-shadow: 0 4px 12px -2px rgba(217, 119, 6, 0.4) !important;
+    }
+    #btnPrintBook {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+      backdrop-filter: blur(6px);
+    }
+    #btnPrintBook:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+    }
+
+    /* 5. Clean Bottom Footer styling */
+    #mjCleanPageFooter > div {
+      background: linear-gradient(135deg, #1e1b18 0%, #3b0711 100%) !important;
+      border: 1px solid rgba(217, 119, 6, 0.45) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.22) !important;
+    }
+  }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="mjProSplash" class="no-print" aria-hidden="true">
@@ -801,7 +1126,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.56</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.60</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -822,13 +1147,6 @@
           <span>🖨️</span>
           <span>நேரடி அச்சு</span>
         </button>
-        <button id="btnHeaderUserManual" type="button" onclick="openUserManualTabAndScroll()" class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm shadow flex items-center gap-2 border border-sky-300/50 transition cursor-pointer">
-          <span class="text-base leading-none">📘</span>
-          <span class="flex flex-col text-left leading-tight">
-            <span>பயனர் கையேடு</span>
-            <span class="text-[10px] font-bold text-sky-100">User Manual</span>
-          </span>
-        </button>
         <button id="btnHeaderCopyrightDecl" type="button" onclick="window.mjOpenCopyrightDeclarationModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-extrabold text-xs sm:text-sm shadow flex items-center gap-2 border border-amber-400/60 transition cursor-pointer">
           <span class="text-base leading-none">📜</span>
           <span class="flex flex-col text-left leading-tight">
@@ -847,27 +1165,56 @@
     </div>
   </header>
 
+  <!-- 🏛️ Executive Owner Command Bar (v27.60) -->
+  <div id="mjMasterExecutiveBar" class="no-print w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-black tracking-wide uppercase">👑 Owner Command Center</span>
+          <span class="text-[11px] font-bold text-slate-500">விரைவு நிர்வாகப் பகுதிகள்</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-black">● Razorpay Live</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <button type="button" onclick="var b=document.getElementById('btnTabFriendUsersView'); if(b){b.click();} else if(typeof switchMainAppTab==='function'){switchMainAppTab('friendusers');}" class="mj-exec-tile mj-exec-tile-primary">
+          <span>👥</span>
+          <span>பயனர்கள்</span>
+          <span id="mjExecBarUsersCount" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">0</span>
+        </button>
+        <button type="button" onclick="if(typeof window.mjOpenMasterFinanceModal==='function'){window.mjOpenMasterFinanceModal();} else {var b=document.getElementById('btnTabMasterFinanceView'); if(b) b.click();}" class="mj-exec-tile">
+          <span>💰</span>
+          <span>நிதி &amp; வருமானம்</span>
+        </button>
+        <button type="button" onclick="if(typeof window.mjOpenMasterPerfChartsModal==='function'){window.mjOpenMasterPerfChartsModal();} else {var b=document.getElementById('btnTabMasterPerfCharts'); if(b) b.click();}" class="mj-exec-tile">
+          <span>📊</span>
+          <span>செயல்திறன்</span>
+        </button>
+        <button type="button" onclick="var b=document.getElementById('btnTabMasterSendNotif'); if(b){b.click();} else if(typeof window.mjOpenMasterNotifModal==='function'){window.mjOpenMasterNotifModal();}" class="mj-exec-tile">
+          <span>📣</span>
+          <span>அறிவிப்பு / சலுகை</span>
+        </button>
+        <button type="button" onclick="if(typeof mjOpenPasswordManagerModal==='function') mjOpenPasswordManagerModal();" class="mj-exec-tile">
+          <span>🔑</span>
+          <span>கடவுச்சொல்</span>
+        </button>
+        <button type="button" onclick="if(typeof window.mjOpenAppLockSettings==='function') window.mjOpenAppLockSettings();" class="mj-exec-tile">
+          <span>🔒</span>
+          <span>ஆப் பூட்டு</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- Controls & Input Section -->
   <section class="no-print max-w-7xl w-full mx-auto px-4 pt-5 pb-3 space-y-4">
         <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-300 p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-2">
-            <span>⚡</span>
-            <span>ஜாதகக் கணிப்பு விவரங்கள் உள்ளீடு (தானியங்கி நிரப்புதல்)</span>
-          </h2>
-          <p class="text-xs text-slate-600">பிறந்த தேதி, நேரம் அல்லது கைக்கணக்கு கொடுத்தவுடன் 26-பக்க ஜாதகப் புத்தகம் மற்றும் 100-வயது தசா புத்தி அட்டவணை தானாக நிரப்பப்படும்!</p>
-          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-black">
-            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300">① தேதி &amp; நேரம் போடு</span>
-            <span class="text-amber-700">→</span>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300">② 🔮 ஜாதகம் கணி அழுத்து</span>
-            <span class="text-amber-700">→</span>
-            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-950 border border-sky-300">③ 📥 PDF பதிவிறக்கம் எடு</span>
-          </div>
+          <h2 class="text-base font-black text-slate-900 tracking-tight">ஜாதக விவரங்கள்</h2>
+          <p class="text-xs font-medium text-slate-500 mt-0.5">பிறந்த தேதி &amp; நேரம் உள்ளிட்டு ஜாதகம் கணிக்கவும்</p>
         </div>
-        <div class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-100 text-[#8b1c1c] border border-amber-300">
-          📄 PDF டவுன்லோட் பெயர்: ஜாதகர் பெயரில் தானாகச் சேமிக்கப்படும்
-        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold">பாரம்பரிய வாக்கியப் பஞ்சாங்கம்</span>
       </div>
 
       <!-- 🔔 Blinking Reset Hint + Top Reset & Refresh Buttons -->
@@ -891,19 +1238,19 @@
       <!-- Main Birth Details Form -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
         <div>
-          <label class="block text-xs font-extrabold text-amber-950 mb-1">ஜாதகர் பெயர் (பக்கம் 1, 9, 18)</label>
+          <label class="block text-xs font-extrabold text-amber-950 mb-1">ஜாதகர் பெயர்</label>
           <input id="inpName" type="text" value="" placeholder="ஜாதகர் பெயர் உள்ளிடவும்" oninput="calculateAndFillBook()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-amber-950 mb-1">தந்தை பெயர் (பக்கம் 1, 9 - திருவாளர்)</label>
+          <label class="block text-xs font-extrabold text-amber-950 mb-1">தந்தை பெயர்</label>
           <input id="inpFather" type="text" value="" placeholder="தந்தை பெயர் உள்ளிடவும்" oninput="calculateAndFillBook()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-amber-950 mb-1">தாய் பெயர் (பக்கம் 1, 9 - திருமதி)</label>
+          <label class="block text-xs font-extrabold text-amber-950 mb-1">தாய் பெயர்</label>
           <input id="inpMother" type="text" value="" placeholder="தாய் பெயர் உள்ளிடவும்" oninput="calculateAndFillBook()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-amber-950 mb-1">பாலினம் / குழந்தை (பக்கம் 9)</label>
+          <label class="block text-xs font-extrabold text-amber-950 mb-1">பாலினம்</label>
           <select id="inpGender" onchange="calculateAndFillBook()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900 bg-white">
             <option value="Male">ஆண் (குமாரன் / நிறைநாட்செல்வன்)</option>
             <option value="Female" selected>பெண் (குமாரத்தி / நிறைநாட்செல்வி)</option>
@@ -1314,8 +1661,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.56) -->
-      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.56) -->
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.60) -->
+      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.60) -->
       <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -7615,7 +7962,7 @@
             } catch (ce) {}
           }
         };
-        // PRIMARY ENGINE (v27.56): Chrome Native SVG foreignObject renderer (html-to-image)
+        // PRIMARY ENGINE (v27.60): Chrome Native SVG foreignObject renderer (html-to-image)
         // Uses the browser's REAL HarfBuzz + Skia engine -> 100% pixel-identical Tamil alignment for Note 1 & Note 2!
         if (window.htmlToImage && typeof window.htmlToImage.toCanvas === "function") {
           const h2iBase = {
@@ -12584,13 +12931,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.56) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.60) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.56)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.60)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -13155,7 +13502,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       </div>
 
       <!-- Optional Accordion: Manual Star/Pada & Rasi/Navamsam Box Override -->
-      <details id="manualOverrideAccordion" class="mt-2 bg-amber-50/70 rounded-xl border-2 border-[#8b1c1c]/40 p-3">
+      <details id="manualOverrideAccordion" style="display:none !important;" class="hidden mt-2 bg-amber-50/70 rounded-xl border-2 border-[#8b1c1c]/40 p-3">
         <summary class="text-xs sm:text-sm font-extrabold text-amber-950 cursor-pointer select-none flex items-center justify-between">
           <span>🛠️ கைக்கணக்கு / நட்சத்திர நாழிகை & கிரக பாதசாரம் + ராசி/நவாம்ச கட்டம் நேரடி மாற்றம்</span>
           <span class="text-xs font-semibold text-amber-800 underline">திறக்க / மூட சொடுக்கவும்</span>
@@ -13242,19 +13589,19 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       <button id="btnTabAuditView" type="button" onclick="switchMainAppTab('audit')" class="px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-2 border-indigo-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition"><span>🔍</span><span>நோட்புக் &amp; PDF சரிபார்ப்பு</span></button>
           <button id="btnTabDasa100View" type="button" onclick="switchMainAppTab('dasa100')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>📅</span>
-            <span>2. தசா புத்தி விபரம் (பிறந்தது முதல் 100 வயது வரை)</span>
+            <span>2. தசா புத்தி விபரம் (100 வயது வரை)</span>
           </button>
           <button id="btnTabUserManualView" type="button" onclick="switchMainAppTab('manual')" class="px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>📘</span>
-            <span>3. கிரக பாகை, கட்ட விளக்கம் & பயனர் கையேடு (User Manual PDF)</span>
+            <span>3. கிரக பாகை &amp; பயனர் கையேடு (PDF)</span>
           </button>
           <button id="btnTabPadasaramView" type="button" onclick="switchMainAppTab('padasaram')" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition">
             <span>🐍</span>
-            <span>4. 1987–2027 கிரகபாத சார அட்டவணை (பாம்பு பஞ்சாங்கம்)</span>
+            <span>4. 1987–2027 கிரகபாத சார அட்டவணை</span>
           </button>
           <button id="btnTabFullPanchangamView" type="button" onclick="switchMainAppTab('fullpanchangam')" class="px-4 py-2.5 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-950 border-2 border-teal-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>📖</span>
-            <span>முழு பஞ்சாங்கம் பார்க்க (அனைத்து ஆண்டுகள் &amp; Cloud)</span>
+            <span>முழு பஞ்சாங்கம் (அனைத்து ஆண்டுகள்)</span>
           </button>
           <button id="btnTabKaiKanakkuView" type="button" onclick="switchMainAppTab('kaikanakku')" class="px-4 py-2.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-950 border-2 border-violet-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition">
             <span>🧮</span>
@@ -13274,6 +13621,27 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         </div>
         <div class="text-xs font-extrabold text-[#7f1d1d] bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200">
           ✨ பிறந்தது முதல் 100+ வயது வரை தேதி & நிறைவடையும் வயதுடன் முழு தசா புத்தி!
+        </div>
+      </div>
+
+      
+      <!-- 🔒 App Lock Control inside Menu (v27.60) -->
+      <div id="mjMenuAppLockCard" class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-amber-100 border-2 border-amber-400/70 space-y-2 shadow">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
+            <span>🔒</span>
+            <span>ஆப் பூட்டு (App Lock)</span>
+          </div>
+          <span id="mjMenuAppLockStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-700 text-slate-200">OFF</span>
+        </div>
+        <div id="mjMenuAppLockModeHint" class="text-[11px] font-bold text-amber-100/85">PIN / கைரேகை &amp; தானியங்கி பூட்டு நேரத்தை இங்கே அமைக்கலாம்.</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="if(typeof mjCloseSideMenu==='function') mjCloseSideMenu(); if(typeof window.mjOpenAppLockSettings==='function') window.mjOpenAppLockSettings();" class="flex-1 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">
+            ⚙️ ஆப் பூட்டு அமைப்புகள்
+          </button>
+          <button id="btnMjMenuLockNow" type="button" onclick="if(typeof mjCloseSideMenu==='function') mjCloseSideMenu(); if(typeof window.mjLockAppNow==='function') window.mjLockAppNow('🔒 ஆப் பாதுகாப்பாகப் பூட்டப்பட்டது!');" class="hidden px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow cursor-pointer">
+            🔒 உடனே பூட்டு
+          </button>
         </div>
       </div>
 
@@ -16161,7 +16529,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            // Removed Achu Panchangam quick-dasa button per user request (v27.56)
+            // Removed Achu Panchangam quick-dasa button per user request (v27.60)
           }
         });
       }
@@ -24857,7 +25225,362 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!sheet) return;
     const w = window.open("", "_blank", "width=900,height=1000");
     if (!w) { window.print(); return; }
-    w.document.write('<!DOCTYPE html><html lang="ta"><head><meta charset="utf-8"><title>Murugesan Jodhidam — Copyright & Originality Declaration</title><script src="https://cdn.tailwindcss.com/3.4.17">' + '</scr' + 'ipt>' + '<style>@page{size:A4 portrait;margin:10mm;}body{font-family:system-ui,"Noto Sans Tamil",sans-serif;background:#fff;padding:12px;}</style></head><body>' + sheet.outerHTML + '<script>setTimeout(function(){window.print();},600);' + '</scr' + 'ipt>' + '</body></html>');
+    w.document.write('<!DOCTYPE html><html lang="ta"><head><meta charset="utf-8"><title>Murugesan Jodhidam — Copyright & Originality Declaration</title><script src="https://cdn.tailwindcss.com/3.4.17">' + '</scr' + 'ipt>' + '<style>@page{size:A4 portrait;margin:10mm;}body{font-family:system-ui,"Noto Sans Tamil",sans-serif;background:#fff;padding:12px;}</style></head><body>' + sheet.outerHTML + '<script>setTimeout(function(){window.print();},600);' + '</scr' + 'ipt>' + '
+<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info) (v27.60) -->
+<footer id="mjCleanPageFooter" class="no-print mt-8 mb-20 mx-auto w-full max-w-5xl px-4">
+  <div class="rounded-2xl bg-gradient-to-r from-[#2e050d] via-[#4a0b19] to-[#2e050d] text-amber-100 border-2 border-amber-500/60 p-4 shadow-lg text-center space-y-2.5">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button type="button" onclick="if(typeof openUserManualTabAndScroll==='function') openUserManualTabAndScroll();" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">
+        📖 பயனர் கையேடு (User Manual)
+      </button>
+    </div>
+    <div class="pt-1 border-t border-amber-400/25 space-y-0.5 text-[11px] sm:text-xs font-bold">
+      <div class="text-amber-300 font-black">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் — ஜெ. கரண் BE, DA.</div>
+      <div class="text-amber-100/90">📞 தொடர்புக்கு: 7418609681 • 📍 சங்கராபுரம், கள்ளக்குறிச்சி, தமிழ்நாடு – 606401</div>
+    </div>
+  </div>
+</footer>
+
+
+<script id="mjV2757UpgradesScript">
+(function () {
+  // =========================================================================
+  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.60) — Always Ready & Never Empty!
+  // =========================================================================
+  function _buildDetailedUserManualHtml() {
+    return ''
+      + '<div id="mjV2757DetailedManualCard" class="no-print mb-6 rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-xl overflow-hidden text-left">'
+      + '  <div class="px-5 py-4 bg-gradient-to-r from-[#3b0711] via-[#6b0f22] to-[#3b0711] text-amber-50 flex flex-wrap items-center justify-between gap-2">'
+      + '    <div>'
+      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.60)</div>'
+      + '      <h2 class="text-base sm:text-xl font-black text-white mt-0.5">ஆப்பை எளிமையாகப் பயன்படுத்துவது எப்படி? (படிப்படியான வழிகாட்டி)</h2>'
+      + '    </div>'
+      + '    <button type="button" onclick="if(typeof switchMainAppTab===\'function\') switchMainAppTab(\'book\'); window.scrollTo({top:0,behavior:\'smooth\'});" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">← ஜாதகப் பக்கத்திற்கு திரும்பு</button>'
+      + '  </div>'
+      + '  <div class="p-4 sm:p-6 space-y-4 text-xs sm:text-sm text-slate-800 leading-relaxed">'
+      + '    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-1.5">'
+      + '      <div class="font-black text-amber-950 text-sm">1. உள்நுழைவு &amp; ஜாதகம் கணித்தவர் விவரம் (Login &amp; Default Profile)</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li>உங்கள் கைபேசி எண்ணிற்கு வரும் OTP மூலம் ஒருமுறை உள்நுழையவும்.</li>'
+      + '        <li>முதல்முறை உள்நுழைந்ததும் <b>ஜாதகம் கணித்தவர் பெயர், மாவட்டம் மற்றும் ஊர்</b> கேட்கப்படும். ஒருமுறை சேமித்தால் இனி அனைத்து ஜாதகப் புத்தகங்களிலும் அதுவே <b>Default</b> ஆக நிரம்பி இருக்கும்.</li>'
+      + '        <li>எப்போது வேண்டுமானாலும் பக்கத்தின் கீழே உள்ள <b>👤 ஜாதகம் கணித்தவர் விவரம்</b> பொத்தானை அழுத்தி மாற்றிக்கொள்ளலாம்.</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-1.5">'
+      + '      <div class="font-black text-emerald-950 text-sm">2. புதிய ஜாதகம் கணித்தல் &amp; உறுதிப்படுத்தல்</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li>ஜாதகர் பெயர், பிறந்த தேதி, பிறந்த நேரம் (AM/PM), பாலினம் மற்றும் பிறந்த ஊரை உள்ளிட்டு <b>ஜாதகம் கணி</b> பொத்தானை அழுத்தவும்.</li>'
+      + '        <li>கணிப்பதற்கு முன் <b>விவர உறுதிப்படுத்தல் திரை</b> தோன்றும் — தேதி, நேரம் சரியாக உள்ளதா என சரிபார்த்து <b>ஆம்</b> அழுத்தினால் 1 ஜாதக வரவு பயன்படுத்தப்பட்டு முழுப் புத்தகம் திறக்கும்.</li>'
+      + '        <li><b>இரு நோட்டு இலவச மாற்றம்:</b> ஒருமுறை வரவு/கட்டணம் செலுத்திய அதே பிறந்த தேதி + நேரத்திற்கு <b>நோட்டு 1 (27/28 பக்கம்)</b> மற்றும் <b>நோட்டு 2 (16 பக்க திருவள்ளுவர் நோட்டு)</b> இடையே கூடுதல் கட்டணமின்றி இலவசமாக மாற்றிப் பார்க்கலாம்.</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-300 space-y-1.5">'
+      + '      <div class="font-black text-sky-950 text-sm">3. ஜாதக வரவு வாலெட் (Wallet), சலுகைகள் &amp; இலவச வரவு விதி</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li><b>வரவு வாங்குதல் (Recharge):</b> 1, 5, 10, 20 அல்லது விருப்ப எண்ணிக்கையில் ஜாதக வரவுகளை UPI / Razorpay மூலம் மொத்தமாக வாங்கிக்கொள்ளலாம்.</li>'
+      + '        <li><b>போனஸ் சலுகை:</b> 10 வரவுகள் வாங்கினால் +1 இலவசம், 20 வரவுகள் வாங்கினால் +2 இலவசம் — சிறப்பு சலுகை (Flash Offer) இருக்கும்போது கூடுதல் இலவச வரவுகளும் தானாகக் கணக்கில் சேரும்.</li>'
+      + '        <li><b>காலாவதி விதி:</b> நீங்கள் பணம் கொடுத்து வாங்கிய வரவுகள் மற்றும் போனஸ் வரவுகளுக்கு <b>காலாவதி இல்லை (♾️ நிரந்தரம்)</b>. புதிய பயனர் இலவச / பரிசு வரவுகள் மட்டும் 1 ஜாதகத்திற்கு 2 நாட்கள் என்ற கால அவகாசம் கொண்டவை; முதலில் இலவச வரவுகளே பயன்படும்.</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-300 space-y-1.5">'
+      + '      <div class="font-black text-purple-950 text-sm">4. ஜாதகப் புத்தகம் PDF பதிவிறக்கம் &amp; நேரடி அச்சு (Print)</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li>மேலே உள்ள <b>📥 ஜாதகப் புத்தகம் பதிவிறக்கம்</b> பொத்தானை அழுத்தினால் முகப்புத் திரையிலேயே சதவீதம் (%) &amp; பக்க எண்ணிக்கை காட்டும் — தவறுதலாக அழுத்தியிருந்தால் உடனே <b>ரத்து செய் (Cancel)</b> அழுத்தலாம்.</li>'
+      + '        <li>பதிவிறக்கம் முடிந்ததும் அங்கேயே <b>📄 PDF திறந்து பார்</b> மற்றும் <b>📤 பகிர் (Share)</b> பொத்தான்கள் தோன்றும்.</li>'
+      + '        <li><b>🖨️ நேரடி அச்சு:</b> நேரடியாக பிரிண்டரில் அச்சிட இந்தப் பொத்தானைப் பயன்படுத்தவும் (அச்சிடும்போது கூடுதல் பொத்தான்கள் எதுவும் வராது).</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-300 space-y-1.5">'
+      + '      <div class="font-black text-indigo-950 text-sm">5. ஆப் பூட்டு (App Lock) &amp; தானியங்கி பூட்டு நேரம்</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li>பக்கத்தின் மேலே உள்ள <b>☰ மெனு</b>-வைத் திறந்து <b>🔒 ஆப் பூட்டு அமைப்புகள்</b> பகுதியில் 4–6 இலக்க PIN மற்றும் மொபைல் கைரேகை (Fingerprint) அமைக்கலாம்.</li>'
+      + '        <li><b>பூட்டும் நேரம்:</b> ஆப்பை விட்டு வெளியே சென்றவுடன் உடனே பூட்ட வேண்டுமா, அல்லது குறிப்பிட்ட நேரத்திற்கு பிறகு (30 விநாடி / 1 / 2 / 5 / 10 / 15 / 30 நிமிடம்) பூட்ட வேண்டுமா, அல்லது கைமுறையாக மட்டும் பூட்ட வேண்டுமா என்பதை நீங்களே தேர்வு செய்யலாம்.</li>'
+      + '        <li>PIN மறந்துவிட்டால் இணைத்த Recovery Gmail மூலம் உடனே Reset செய்யலாம்.</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 space-y-1.5">'
+      + '      <div class="font-black text-rose-950 text-sm">6. முக்கிய விதி &amp; வாடிக்கையாளர் காப்பு (Backup)</div>'
+      + '      <ul class="list-disc pl-5 space-y-1 font-semibold">'
+      + '        <li><b>தவறான தேதி / நேரம்:</b> தவறான பிறந்த தேதி அல்லது நேரத்தை உள்ளிட்டு ஜாதகம் கணித்தால், அதற்கான கட்டணம் / வரவு திரும்ப வழங்கப்படாது. கணிப்பதற்கு முன் உறுதிப்படுத்தல் திரையில் கட்டாயம் சரிபார்க்கவும்.</li>'
+      + '        <li><b>தரவு பாதுகாப்பு:</b> உங்கள் வாடிக்கையாளர் ஜாதகப் பதிவுகள் உங்கள் மொபைலில் பாதுகாப்பாகச் சேமிக்கப்படும்; <b>Google Drive Backup / Restore</b> மூலம் எப்போது வேண்டுமானாலும் காப்பு எடுத்துக்கொள்ளலாம்.</li>'
+      + '      </ul>'
+      + '    </div>'
+      + '    <div class="p-3.5 rounded-2xl bg-slate-900 text-amber-100 border border-amber-400/60 text-center space-y-1">'
+      + '      <div class="font-black text-amber-300 text-xs sm:text-sm">உதவி &amp; தொடர்புக்கு — © முருகேசன் ஜோதிடம்</div>'
+      + '      <div class="text-xs font-bold">ஜெ. கரண் BE, DA. • 📞 7418609681 • 📍 சங்கராபுரம், கள்ளக்குறிச்சி, தமிழ்நாடு – 606401</div>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+  }
+
+  window.mjInjectDetailedManualCard = function () {
+    const manEl = document.getElementById("userManualTabContainer");
+    if (!manEl) return;
+    if (!manEl.querySelector("#mjV2757DetailedManualCard")) {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = _buildDetailedUserManualHtml();
+      manEl.insertBefore(wrap.firstElementChild, manEl.firstChild);
+    }
+  };
+
+  window.openUserManualTabAndScroll = function () {
+    try {
+      if (typeof window.mjEnsureUserManualReady === "function") {
+        window.mjEnsureUserManualReady();
+      }
+    } catch (e) {}
+    try { window.mjInjectDetailedManualCard(); } catch (e) {}
+    try {
+      if (typeof window.switchMainAppTab === "function") {
+        window.switchMainAppTab("manual");
+      }
+    } catch (e) {}
+    const manEl = document.getElementById("userManualTabContainer");
+    if (manEl) {
+      manEl.classList.remove("hidden");
+      manEl.style.display = "block";
+      manEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // =========================================================================
+  // 2. APP LOCK — MENU-ONLY (NO FLOATING BOTTOM-LEFT ICON) + EXIT / TIMING MODES
+  // =========================================================================
+  function _getLockStateSafe() {
+    const st = (typeof window.mjGetAppLockState === "function") ? window.mjGetAppLockState() : {};
+    if (!st.lockMode) {
+      st.lockMode = "exit"; // 'exit' | 'timer' | 'manual'
+    }
+    if (st.timerSec === undefined || st.timerSec === null || isNaN(Number(st.timerSec))) {
+      st.timerSec = (Number(st.idleMin) > 0 ? Number(st.idleMin) * 60 : 60);
+    }
+    return st;
+  }
+
+  function _formatTimerLabel(sec) {
+    sec = Number(sec) || 60;
+    if (sec < 60) return sec + " விநாடிகள்";
+    const mins = Math.round(sec / 60);
+    return mins === 1 ? "1 நிமிடம்" : (mins + " நிமிடங்கள்");
+  }
+
+  function _syncMenuLockCardUI() {
+    const st = _getLockStateSafe();
+    const hasMethod = !!(st.pinHash || st.fpCredId);
+    const pill = document.getElementById("mjMenuAppLockStatusPill");
+    const hint = document.getElementById("mjMenuAppLockModeHint");
+    const lockNowBtn = document.getElementById("btnMjMenuLockNow");
+    if (pill) {
+      if (st.enabled && hasMethod) {
+        pill.textContent = "ON";
+        pill.className = "px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-400 text-slate-950";
+      } else {
+        pill.textContent = "OFF";
+        pill.className = "px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-700 text-slate-200";
+      }
+    }
+    if (hint) {
+      if (st.enabled && hasMethod) {
+        if (st.lockMode === "exit") {
+          hint.textContent = "✅ ஆப்பை விட்டு வெளியே சென்றவுடன் உடனே பூட்டும்.";
+        } else if (st.lockMode === "timer") {
+          hint.textContent = "⏱️ " + _formatTimerLabel(st.timerSec) + " கழித்து தானாகப் பூட்டும்.";
+        } else {
+          hint.textContent = "🖐️ கைமுறையாக 'உடனே பூட்டு' அழுத்தினால் மட்டும் பூட்டும்.";
+        }
+      } else {
+        hint.textContent = "PIN / கைரேகை & தானியங்கி பூட்டு நேரத்தை இங்கே அமைக்கலாம்.";
+      }
+    }
+    if (lockNowBtn) {
+      if (st.enabled && hasMethod) lockNowBtn.classList.remove("hidden");
+      else lockNowBtn.classList.add("hidden");
+    }
+  }
+
+  // Always suppress floating bottom-left lock button; keep App Lock purely in Menu!
+  window.mjRefreshAppLockFloatingBar = function () {
+    const oldFloat = document.getElementById("mjUniversalAppLockFloatingBar");
+    if (oldFloat) oldFloat.remove();
+    const oldOwner = document.getElementById("mjOwnerSecurityFloatingBar");
+    if (oldOwner) oldOwner.remove();
+    _syncMenuLockCardUI();
+  };
+
+  window.mjToggleLockTimingRow = function () {
+    const modeSel = document.getElementById("selMjAppLockMode");
+    const timingBox = document.getElementById("mjAppLockTimingSelectWrap");
+    if (!modeSel || !timingBox) return;
+    if (modeSel.value === "timer") timingBox.classList.remove("hidden");
+    else timingBox.classList.add("hidden");
+  };
+
+  const _origOpenLockSettings = window.mjOpenAppLockSettings;
+  window.mjOpenAppLockSettings = function () {
+    if (typeof _origOpenLockSettings === "function") _origOpenLockSettings();
+    const st = _getLockStateSafe();
+    const modal = document.getElementById("mjUniversalLockSettingsModal");
+    if (!modal) return;
+
+    // Replace the old idle select inside PIN card with our clear Auto-Lock Mode + Timing selector
+    const oldIdleSel = modal.querySelector("#selMjAppLockIdleMin");
+    if (oldIdleSel) {
+      oldIdleSel.classList.add("hidden");
+      const pinInp = modal.querySelector("#inpMjAppLockNewPin");
+      if (pinInp && pinInp.parentElement) {
+        pinInp.parentElement.className = "grid grid-cols-1 gap-2";
+      }
+    }
+
+    if (!modal.querySelector("#mjAppLockAutoModeCard")) {
+      const saveBtn = modal.querySelector('button[onclick*="mjSaveAppLockSettings"]');
+      const targetContainer = saveBtn ? saveBtn.parentElement : null;
+      if (targetContainer && targetContainer.parentElement) {
+        const modeCard = document.createElement("div");
+        modeCard.id = "mjAppLockAutoModeCard";
+        modeCard.className = "p-3 rounded-2xl bg-sky-50 border border-sky-300 space-y-2";
+        const curMode = st.lockMode || "exit";
+        const curSec = Number(st.timerSec) || 60;
+        const timerOpts = [
+          { sec: 30, lbl: "30 விநாடிகள் (30 sec)" },
+          { sec: 60, lbl: "1 நிமிடம் (1 min)" },
+          { sec: 120, lbl: "2 நிமிடங்கள் (2 min)" },
+          { sec: 300, lbl: "5 நிமிடங்கள் (5 min)" },
+          { sec: 600, lbl: "10 நிமிடங்கள் (10 min)" },
+          { sec: 900, lbl: "15 நிமிடங்கள் (15 min)" },
+          { sec: 1800, lbl: "30 நிமிடங்கள் (30 min)" }
+        ];
+        modeCard.innerHTML = ''
+          + '<div class="text-xs font-black text-sky-950">⏱️ ஆப் எப்போது தானாகப் பூட்ட வேண்டும்?</div>'
+          + '<select id="selMjAppLockMode" onchange="window.mjToggleLockTimingRow()" class="w-full px-2.5 py-2 rounded-xl border border-sky-400 bg-white text-xs font-extrabold text-slate-900">'
+          + '  <option value="exit"' + (curMode === "exit" ? ' selected' : '') + '>🚪 ஆப்பை விட்டு வெளியே சென்றவுடன் உடனே பூட்டு</option>'
+          + '  <option value="timer"' + (curMode === "timer" ? ' selected' : '') + '>⏱️ குறிப்பிட்ட நேரத்திற்கு பிறகு பூட்டு (Timing)</option>'
+          + '  <option value="manual"' + (curMode === "manual" ? ' selected' : '') + '>🖐️ கைமுறையாக மட்டும் (மெனுவில் பூட்டினால் மட்டும்)</option>'
+          + '</select>'
+          + '<div id="mjAppLockTimingSelectWrap" class="' + (curMode === "timer" ? '' : 'hidden ') + 'space-y-1 pt-1">'
+          + '  <label class="block text-[11px] font-extrabold text-sky-900">பூட்டும் நேரத்தைத் தேர்வு செய்:</label>'
+          + '  <select id="selMjAppLockTimerSec" class="w-full px-2.5 py-2 rounded-xl border border-sky-400 bg-white text-xs font-extrabold text-slate-900">'
+          + timerOpts.map(function (o) {
+              return '<option value="' + o.sec + '"' + (curSec === o.sec ? ' selected' : '') + '>' + o.lbl + '</option>';
+            }).join("")
+          + '  </select>'
+          + '</div>';
+        targetContainer.parentElement.insertBefore(modeCard, targetContainer);
+
+        // Also add a quick Lock Now button inside settings modal when enabled
+        const hasMethod = !!(st.pinHash || st.fpCredId);
+        if (st.enabled && hasMethod) {
+          const quickLockBtn = document.createElement("button");
+          quickLockBtn.type = "button";
+          quickLockBtn.className = "w-full py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-xs shadow cursor-pointer";
+          quickLockBtn.textContent = "🔒 ஆப்பை உடனே பூட்டு (Lock Now)";
+          quickLockBtn.onclick = function () {
+            modal.classList.add("hidden");
+            modal.style.display = "none";
+            if (typeof window.mjLockAppNow === "function") window.mjLockAppNow("🔒 ஆப் பாதுகாப்பாகப் பூட்டப்பட்டது!");
+          };
+          targetContainer.parentElement.insertBefore(quickLockBtn, targetContainer.nextSibling);
+        }
+      }
+    }
+  };
+
+  const _origSaveLockSettings = window.mjSaveAppLockSettings;
+  window.mjSaveAppLockSettings = function () {
+    const modeSel = document.getElementById("selMjAppLockMode");
+    const secSel = document.getElementById("selMjAppLockTimerSec");
+    const idleSel = document.getElementById("selMjAppLockIdleMin");
+    const chosenMode = modeSel ? modeSel.value : "exit";
+    const chosenSec = secSel ? (Number(secSel.value) || 60) : 60;
+
+    // Sync legacy idleMin so existing interval never conflicts with exit/manual mode
+    if (idleSel) {
+      idleSel.value = "0";
+    }
+
+    const ok = (typeof _origSaveLockSettings === "function") ? _origSaveLockSettings() : true;
+    if (ok && typeof window.mjGetAppLockState === "function" && typeof window.mjSaveAppLockState === "function") {
+      const st = window.mjGetAppLockState();
+      st.lockMode = chosenMode;
+      st.timerSec = chosenSec;
+      st.idleMin = 0; // Handled cleanly by our v27.60 unified exit/timer controller below
+      window.mjSaveAppLockState(st);
+      _syncMenuLockCardUI();
+    }
+    return ok;
+  };
+
+  // Unified Auto-Lock Controller (Exit vs Timer vs Manual)
+  let _mjLastTouchMs = Date.now();
+  let _mjHiddenAtMs = 0;
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, function () { _mjLastTouchMs = Date.now(); }, { passive: true });
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    try {
+      const st = _getLockStateSafe();
+      const hasMethod = !!(st.pinHash || st.fpCredId);
+      if (!st.enabled || !hasMethod) return;
+
+      if (document.visibilityState === "hidden") {
+        _mjHiddenAtMs = Date.now();
+        if (st.lockMode === "exit" && typeof window.mjLockAppNow === "function") {
+          window.mjLockAppNow("🔒 ஆப்பை விட்டு வெளியே சென்றதால் தானாகப் பூட்டப்பட்டது!");
+        }
+      } else if (document.visibilityState === "visible") {
+        if (st.lockMode === "timer" && _mjHiddenAtMs > 0) {
+          const awaySec = (Date.now() - _mjHiddenAtMs) / 1000;
+          if (awaySec >= (Number(st.timerSec) || 60) && typeof window.mjLockAppNow === "function") {
+            window.mjLockAppNow("⏱️ நிர்ணயிக்கப்பட்ட நேரம் (" + _formatTimerLabel(st.timerSec) + ") முடிந்ததால் ஆப் பூட்டப்பட்டது!");
+          }
+        }
+        _mjHiddenAtMs = 0;
+        _mjLastTouchMs = Date.now();
+      }
+    } catch (e) {}
+  });
+
+  setInterval(function () {
+    try {
+      const st = _getLockStateSafe();
+      const hasMethod = !!(st.pinHash || st.fpCredId);
+      if (!st.enabled || !hasMethod || st.isLocked) return;
+      if (st.lockMode === "timer") {
+        const idleSec = (Date.now() - _mjLastTouchMs) / 1000;
+        if (idleSec >= (Number(st.timerSec) || 60) && typeof window.mjLockAppNow === "function") {
+          window.mjLockAppNow("⏱️ " + _formatTimerLabel(st.timerSec) + " பயன்பாடின்றி இருந்ததால் ஆப் பூட்டப்பட்டது!");
+        }
+      }
+    } catch (e) {}
+  }, 5000);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      window.mjRefreshAppLockFloatingBar();
+    }, 400);
+  });
+})();
+</script>
+
+
+<script id="mjMasterExecBarSyncScript">
+(function () {
+  function syncExecCount() {
+    var src = document.getElementById("mjTopFriendUsersCount");
+    var dst = document.getElementById("mjExecBarUsersCount");
+    if (src && dst && src.textContent) {
+      dst.textContent = src.textContent.trim();
+    }
+  }
+  setInterval(syncExecCount, 2000);
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(syncExecCount, 1200); });
+})();
+</script>
+
+</body></html>');
     w.document.close();
   };
 
@@ -25431,7 +26154,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.56",
+      version: "v27.60",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26559,7 +27282,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.56) -->
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.60) -->
 <div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -27006,7 +27729,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.56) -->
+<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.60) -->
 <div id="mjMasterFinanceModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-[#062920] via-slate-950 to-[#062920] text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -27048,7 +27771,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const rv = Number(rm[k] || 0) || 0;
         const pv = Number(pm[k] || 0) || 0;
         dailyPurch[k] = (dailyPurch[k] || 0) + pv;
-        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.56 records
+        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.60 records
         dailyRev[k] = (dailyRev[k] || 0) + (rv > 0 ? rv : (pv * unitFee));
       });
     });
