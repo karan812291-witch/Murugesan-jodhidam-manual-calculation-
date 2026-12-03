@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.54: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.56: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -17,7 +17,7 @@
 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔐 நண்பர் ஆப் — கைக்கணக்கு பதிப்பு | முருகேசன் ஜோதிடம் (© ஜெ. கரண் BE, DA. 7418609681)</title>
+  <title>🔐 முருகேசன் ஜோதிடம் — கைக்கணக்கு பதிப்பு | முருகேசன் ஜோதிடம் (© ஜெ. கரண் BE, DA. 7418609681)</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
 
@@ -748,7 +748,7 @@
       <img src="./icon-192.png" alt="முருகேசன் ஜோதிடம்" class="mj-sp-logo" />
     </div>
     <h1 class="mj-sp-title">முருகேசன் ஜோதிடம்</h1>
-    <p class="mj-sp-sub">கைக்கணக்கு பதிப்பு • நண்பர் ஆப்</p>
+    <p class="mj-sp-sub">கைக்கணக்கு பதிப்பு</p>
     <div class="mj-sp-welcome">முருகேசன் ஜோதிடம் தங்களை அன்புடன் வரவேற்கிறது</div>
     <div class="mj-sp-sign">இப்படிக்கு, ஜெ. கரண் BE, DA.</div>
     <div class="mj-sp-bar-track"><div class="mj-sp-bar-fill"></div></div>
@@ -781,15 +781,15 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="no-print fixed bottom-20 right-3 z-[999999] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- நண்பர் ஆப் — ஒவ்வொரு முறை தேதி / நேரம் மாற்றும்போதும் மாறும் குறியீடு மற்றும் ரகசிய எண் பாதுகாப்புத் திரை -->
+  <!-- முருகேசன் ஜோதிடம் — ஒவ்வொரு முறை தேதி / நேரம் மாற்றும்போதும் மாறும் குறியீடு மற்றும் ரகசிய எண் பாதுகாப்புத் திரை -->
   <div id="friendOtpLockModal" class="no-print fixed inset-0 z-50 bg-gradient-to-br from-[#091224]/95 via-[#13294b]/95 to-[#070f1e]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-[#f8fbff] border-4 double border-[#1e3a5f] rounded-3xl shadow-2xl p-5 sm:p-6 text-center space-y-3.5 my-auto">
       <div class="w-20 h-20 mx-auto rounded-full bg-sky-100 border-2 border-[#1e3a5f] p-1 shadow-lg overflow-hidden flex items-center justify-center">
-        <img src="./icon-192.png" alt="முருகேசன் ஜோதிடம் கைக்கணக்கு நண்பர் ஆப் சின்னம்" class="w-full h-full object-cover rounded-full" />
+        <img src="./icon-192.png" alt="முருகேசன் ஜோதிடம் கைக்கணக்கு முருகேசன் ஜோதிடம் சின்னம்" class="w-full h-full object-cover rounded-full" />
       </div>
       <div>
         <div class="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-[#0f172a] text-xs font-extrabold border border-sky-300 mb-1">
-          🔐 கைக்கணக்கு நண்பர் ஆப் (தேதி / நேரம் மாற்றும் ஒவ்வொரு முறையும் குறியீடு மாறும்)
+          🔐 கைக்கணக்கு முருகேசன் ஜோதிடம் (தேதி / நேரம் மாற்றும் ஒவ்வொரு முறையும் குறியீடு மாறும்)
         </div>
         <h2 class="text-xl font-extrabold text-[#0f172a] serif-ta">முருகேசன் ஜோதிடம்</h2>
         <p class="text-xs font-bold text-slate-700 mt-0.5">
@@ -873,20 +873,20 @@
         <span class="text-base leading-none">☰</span>
         <span>மெனு</span>
       </button>
-      <span id="mjKaiKanakkuUiBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-300/60 text-sky-100 text-[11px] font-extrabold tracking-wide">🧮 கைக்கணக்கு பதிப்பு</span>
+      
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-full bg-sky-500/20 border-2 border-sky-300 p-0.5 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-          <img src="./icon-192.png" alt="முருகேசன் ஜோதிடம் கைக்கணக்கு நண்பர் ஆப் சின்னம்" class="w-full h-full object-cover rounded-full" />
+          <img src="./icon-192.png" alt="முருகேசன் ஜோதிடம் கைக்கணக்கு முருகேசன் ஜோதிடம் சின்னம்" class="w-full h-full object-cover rounded-full" />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.54</span>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் • கைக்கணக்கு</h1>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.56</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
-            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
-            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
+            
+            
           </div>
-          <p class="text-xs text-amber-200">சங்கராபுரம், கள்ளக்குறிச்சி • 26-பக்க பாரம்பரிய ஜாதகப் புத்தகம் தானியங்கி நிரப்புதல் & பதிவிறக்க ஆப்</p>
+          <p class="text-[11px] font-bold text-amber-200/95 mt-0.5">ℹ️ ஒவ்வொரு புதிய தேதி / நேர மாற்றத்திற்கும் 1 ஜாதக வரவு (அல்லது கட்டணம் / OTP) தேவை — மொத்தமாக வரவு வாங்கி வைத்திருந்தால் 1-Tap-இல் பயன்படுத்தலாம்.</p>
         </div>
       </div>
 
@@ -1026,7 +1026,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-amber-950 mb-1">ஜாதகம் கணித்தவர் பெயர் & கைபேசி எண்</label>
+          <div class="flex items-center justify-between gap-2 mb-1"><label class="block text-xs font-extrabold text-amber-950">ஜாதகம் கணித்தவர் பெயர் & கைபேசி எண்</label><button type="button" onclick="window.mjOpenAstroSelfSetupModal(true)" class="text-[10px] font-black text-emerald-800 hover:underline cursor-pointer">✏️ இயல்பு மாற்று</button></div>
           <input id="inpAstrologer" type="text" value="முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. | 7418609681" oninput="calculateAndFillBook()" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900" />
         </div>
         <div>
@@ -1341,7 +1341,7 @@
         <span class="text-[11px] font-extrabold text-slate-600">© முருகேசன் ஜோதிடம் — ஜெ. கரண் BE, DA. | 7418609681</span>
       </div>
       <ul class="list-disc pl-5 space-y-1 font-semibold text-[11px] sm:text-xs leading-relaxed">
-        <li><b>அனுமதிக்கப்பட்ட பயன்பாடு:</b> இந்த நண்பர் ஆப் (Friend App) உரிமையாளரின் ஒப்புதல் மற்றும் OTP கடவுச்சொல் மூலம் மட்டுமே பயன்படுத்த அனுமதிக்கப்பட்டது.</li>
+        <li><b>அனுமதிக்கப்பட்ட பயன்பாடு:</b> இந்த முருகேசன் ஜோதிடம் (Friend App) உரிமையாளரின் ஒப்புதல் மற்றும் OTP கடவுச்சொல் மூலம் மட்டுமே பயன்படுத்த அனுமதிக்கப்பட்டது.</li>
         <li><b>நகலெடுத்தல் &amp; பகிர்தல் தடை:</b> ஆப்பின் குறியீடு, பஞ்சாங்கத் தரவுகள் அல்லது PDF வடிவமைப்பை அனுமதியின்றி நகலெடுக்கவோ, மாற்றவோ, வணிக ரீதியாக மறுபகிர்வு செய்யவோ கூடாது.</li>
         <li><b>Cloud தரவு ஒத்திசைவு:</b> முதன்மை ஆப்பில் உரிமையாளரால் சேமிக்கப்படும் பஞ்சாங்க JSON மற்றும் பாதசாரத் தரவுகள் நேரடியாக இந்த ஆப்பிலும் தானாகப் பயன்படுத்தப்படும்.</li>
         <li><b>ஜோதிட ஆலோசனைத் தெளிவு:</b> வழங்கப்படும் ஜாதகக் குறிப்புகள் பாரம்பரிய வாக்கியப் பஞ்சாங்க கணிப்புகளை அடிப்படையாகக் கொண்டவை; மருத்துவ, சட்ட அல்லது நிதி முடிவுகளுக்குப் பதிலாகக் கருதக்கூடாது.</li>
@@ -1644,7 +1644,7 @@
 
       const msgLines = [
         "🙏 முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA.",
-        "🔐 நண்பர் ஆப் ரகசிய எண் கோரிக்கை:",
+        "🔐 முருகேசன் ஜோதிடம் ரகசிய எண் கோரிக்கை:",
         "• நண்பர் குறியீடு: " + currentFriendRequestCode,
         "• ஜாதகர் பெயர்: " + name,
         "• பிறந்த தேதி: " + dobDmy,
@@ -7494,7 +7494,7 @@
             } catch (ce) {}
           }
         };
-        // PRIMARY ENGINE (v27.54): Chrome Native SVG foreignObject renderer (html-to-image)
+        // PRIMARY ENGINE (v27.56): Chrome Native SVG foreignObject renderer (html-to-image)
         // Uses the browser's REAL HarfBuzz + Skia engine -> 100% pixel-identical Tamil alignment for Note 1 & Note 2!
         if (window.htmlToImage && typeof window.htmlToImage.toCanvas === "function") {
           const h2iBase = {
@@ -9564,7 +9564,7 @@
                   <ul class="space-y-1 list-disc pl-4">
                     <li><strong>படி 4 (நேரடி எழுத்துத் திருத்தம்):</strong> புத்தகத்தின் உள்ளே பெயர், ஊர், ஜோதிடர் பெயர் மீது கிளிக் செய்து நேரடியாகத் திருத்தலாம்.</li>
                     <li><strong>படி 5 (PDF & அச்சு):</strong> மேலே உள்ள <em>"📥 ஜாதகப் புத்தகம் பதிவிறக்கம்"</em> மூலம் 26-பக்க புத்தகத்தையும், <em>"📄 கையேடு PDF"</em> மூலம் இந்தக் கையேட்டையும் தனித்தனி PDF ஆகப் பதிவிறக்கலாம்.</li>
-                    <li><strong>நண்பர் ஆப் ரகசிய எண்:</strong> நண்பர் ஆப்பில் காட்டும் 6-இலக்க குறியீட்டை முதன்மை ஆப்பில் இட்டால் உடனே திறப்பு ரகசிய எண் கிடைக்கும்.</li>
+                    <li><strong>முருகேசன் ஜோதிடம் ரகசிய எண்:</strong> முருகேசன் ஜோதிடம்பில் காட்டும் 6-இலக்க குறியீட்டை முதன்மை ஆப்பில் இட்டால் உடனே திறப்பு ரகசிய எண் கிடைக்கும்.</li>
                   </ul>
                 </div>
               </div>
@@ -10269,16 +10269,16 @@
     window.downloadKaiKanakkuPDF = downloadKaiKanakkuPDF;
 
     function downloadThisAppHtml() {
-      const isFriendApp = (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE) || document.title.includes("நண்பர் ஆப்");
+      const isFriendApp = (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE) || document.title.includes("முருகேசன் ஜோதிடம்");
       const exactFileName = isFriendApp
-        ? "🔐 நண்பர் ஆப் _ முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - கரண் 7418609681).html"
+        ? "🔐 முருகேசன் ஜோதிடம் _ முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - கரண் 7418609681).html"
         : "👑 முதன்மை ஆப் _ முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - கரண் 7418609681).html";
 
       const clone = document.documentElement.cloneNode(true);
       const titleEl = clone.querySelector("title");
       if (titleEl) {
         titleEl.textContent = isFriendApp
-          ? "🔐 நண்பர் ஆப் | முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681)"
+          ? "🔐 முருகேசன் ஜோதிடம் | முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681)"
           : "👑 முதன்மை ஆப் | முருகேசன் ஜோதிடம் (© முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681)";
       }
       clone.querySelectorAll("details").forEach(function(d) { d.removeAttribute("open"); });
@@ -11982,7 +11982,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           items.sort(function(a, b) { return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
 
           if (!items.length) {
-            listEl.innerHTML = '<div class="text-[11px] text-amber-200/80">✅ தற்போது நிலுவையில் உள்ள நண்பர் ஆப் OTP கோரிக்கைகள் எதுவும் இல்லை.</div>';
+            listEl.innerHTML = '<div class="text-[11px] text-amber-200/80">✅ தற்போது நிலுவையில் உள்ள முருகேசன் ஜோதிடம் OTP கோரிக்கைகள் எதுவும் இல்லை.</div>';
             return;
           }
 
@@ -12031,7 +12031,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             approvedAt: new Date().toISOString()
           });
           if (typeof showToast === "function") {
-            showToast("✅ குறியீடு " + cleanReq + " அனுமதிக்கப்பட்டது! (OTP: " + otp + ") நண்பர் ஆப் தானாகத் திறக்கும்.", "success");
+            showToast("✅ குறியீடு " + cleanReq + " அனுமதிக்கப்பட்டது! (OTP: " + otp + ") முருகேசன் ஜோதிடம் தானாகத் திறக்கும்.", "success");
           }
         } catch (err) {
           console.error("Approve OTP error:", err);
@@ -12393,13 +12393,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.54) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.56) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.54)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.56)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -15676,7 +15676,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            // Removed Achu Panchangam quick-dasa button per user request (v27.54)
+            // Removed Achu Panchangam quick-dasa button per user request (v27.56)
           }
         });
       }
@@ -17845,7 +17845,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             }, { merge: true });
           } catch (e) {}
         }
-        if (typeof showToast === "function") showToast("✅ கட்டணங்கள் Cloud-இல் சேமிக்கப்பட்டு நண்பர் ஆப்பில் ஒத்திசைக்கப்பட்டது!", "success");
+        if (typeof showToast === "function") showToast("✅ கட்டணங்கள் Cloud-இல் சேமிக்கப்பட்டு முருகேசன் ஜோதிடம்பில் ஒத்திசைக்கப்பட்டது!", "success");
       };
 
       document.addEventListener("DOMContentLoaded", function() {
@@ -17986,7 +17986,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         fullpanchangam: "📖 முழு பஞ்சாங்கம் (அனைத்து ஆண்டுகள் & Cloud)",
         addpanchangam: "➕ புதிய பஞ்சாங்கம் சேர்க்க",
         jsonupload: "📦 JSON தரவு சேர்க்க (தசா இருப்பு & பாதசாரம்)",
-        masterotp: "🔐 நண்பர் ஆப் OTP & கட்டண அமைப்பு",
+        masterotp: "🔐 முருகேசன் ஜோதிடம் OTP & கட்டண அமைப்பு",
         calcsteps: "🧮 6. கணக்கீட்டு விளக்கம் (1–12 படிகள் & PDF)"
       };
 
@@ -19004,7 +19004,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         wrapConfirm("saveCurrentYearInAddPanchangamTab", "💾 பஞ்சாங்கம் Update செய்ய வேண்டுமா?", "இந்த வருடப் பஞ்சாங்கத் தரவைச் சேமிக்க / Update செய்ய வேண்டுமா?");
         wrapConfirm("mjSaveCustomPasswords", "💾 கடவுச்சொல் Update செய்ய வேண்டுமா?", "புதிய கடவுச்சொல் மாற்றங்களைச் சேமிக்க வேண்டுமா?");
         wrapConfirm("mjResetAllPasswordsToDefault", "⚠️ கடவுச்சொற்களை Reset செய்ய வேண்டுமா?", "எல்லா கடவுச்சொற்களையும் பழைய Default நிலைக்கு மாற்ற வேண்டுமா?");
-        wrapConfirm("mjSaveMasterPaymentFees", "💾 கட்டண விவரம் Update செய்ய வேண்டுமா?", "நண்பர் ஆப் கட்டண விவரங்களை Cloud-ல் Update செய்ய வேண்டுமா?");
+        wrapConfirm("mjSaveMasterPaymentFees", "💾 கட்டண விவரம் Update செய்ய வேண்டுமா?", "முருகேசன் ஜோதிடம் கட்டண விவரங்களை Cloud-ல் Update செய்ய வேண்டுமா?");
         wrapConfirm("mjResetNewHoroscopeForm", "🔄 படிவத்தை Reset செய்ய வேண்டுமா?", "தற்போது உள்ளிடப்பட்டுள்ள ஜாதக விவரங்களை அழித்துப் புதியதாகத் தொடங்க வேண்டுமா?");
       }
 
@@ -20312,7 +20312,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         }).join("");
 
         const _vCode = window._mjUserVerifyCode || user.verifyCode || "";
-        const waVerifyHref = "https://wa.me/917418609681?text=" + encodeURIComponent("வணக்கம் ஜெ. கரண் ஐயா, முருகேசன் ஜோதிடம் நண்பர் ஆப் சரிபார்ப்பு — பெயர்: " + user.name + ", மொபைல்: " + user.phone + (_vCode ? (", Code: " + _vCode) : ""));
+        const waVerifyHref = "https://wa.me/917418609681?text=" + encodeURIComponent("வணக்கம் ஜெ. கரண் ஐயா, முருகேசன் ஜோதிடம் முருகேசன் ஜோதிடம் சரிபார்ப்பு — பெயர்: " + user.name + ", மொபைல்: " + user.phone + (_vCode ? (", Code: " + _vCode) : ""));
 
         body.innerHTML = ''
           + (justLoggedIn
@@ -23916,15 +23916,34 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "mjUniversalAppLockFloatingBar";
-      bar.className = "no-print fixed bottom-16 left-3 z-[9990] flex items-center gap-1.5";
+      bar.className = "no-print fixed bottom-20 left-3 z-[9990] flex items-center";
       document.body.appendChild(bar);
     }
     const st = window.mjGetAppLockState();
     const hasMethod = !!(st.pinHash || st.fpCredId);
-    bar.innerHTML = ''
-      + '<button type="button" onclick="window.mjOpenAppLockSettings()" class="px-2.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/60 text-[10px] font-black shadow-lg cursor-pointer">🛡️ Lock' + (st.enabled ? (st.fpCredId ? ' (👆+PIN)' : ' (PIN)') : ' (OFF)') + '</button>'
-      + (st.enabled && hasMethod ? '<button type="button" onclick="window.mjLockAppNow()" class="px-2.5 py-1.5 rounded-full bg-rose-700/90 hover:bg-rose-800 text-white border border-rose-300 text-[10px] font-black shadow-lg cursor-pointer">🔒 பூட்டு</button>' : '');
+    if (!st.enabled || !hasMethod) {
+      bar.innerHTML = "";
+      bar.classList.add("hidden");
+      return;
+    }
+    bar.classList.remove("hidden");
+    bar.innerHTML = '<button type="button" onclick="window.mjLockAppNow()" title="ஆப்பை உடனே பூட்டு (Lock Now)" aria-label="Lock App" class="w-11 h-11 rounded-full bg-gradient-to-br from-rose-700 to-rose-900 hover:brightness-110 active:scale-95 text-amber-200 border-2 border-amber-300 shadow-xl flex items-center justify-center text-lg cursor-pointer transition">🔒</button>';
   };
+
+  if (typeof document !== "undefined" && !window._mjAutoLockOnExitWired) {
+    window._mjAutoLockOnExitWired = true;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        try {
+          const st = window.mjGetAppLockState();
+          const hasMethod = !!(st.pinHash || st.fpCredId);
+          if (st.enabled && hasMethod && typeof window.mjLockAppNow === "function") {
+            window.mjLockAppNow();
+          }
+        } catch (e) {}
+      }
+    });
+  }
 
   // Override legacy owner lock functions in master.html so there is ONE unified lock UI without duplicate bars
   window.mjOpenOwnerSecurityModal = window.mjOpenAppLockSettings;
@@ -24204,7 +24223,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       : '<span class="px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-black">⏳ Pending</span>';
     bar.innerHTML = ''
       + '<div class="flex items-center gap-1.5 min-w-0 text-[11px] font-black text-amber-200/90 truncate">'
-      + '  <span>🔐</span><span class="truncate">நண்பர் ஆப் • கைக்கணக்கு பதிப்பு</span>'
+      + '  <span>🔐</span><span class="truncate">முருகேசன் ஜோதிடம் • கைக்கணக்கு பதிப்பு</span>'
       + '</div>'
       + '<button id="mjUserCornerProfileBtn" type="button" onclick="window.mjOpenUserProfileModal()" class="flex items-center gap-2 pl-1 pr-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-amber-400/80 shadow cursor-pointer transition shrink-0">'
       +    avatarHtml
@@ -25348,7 +25367,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.54",
+      version: "v27.56",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25749,14 +25768,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.54) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.56) -->
 <div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
     <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
       <div id="mjFloatNotifPillTitle" class="text-[11px] font-black text-amber-300 leading-tight truncate">🔔 புதிய அறிவிப்பு</div>
       <div id="mjFloatNotifPillTimer" class="text-[10px] font-extrabold text-white leading-tight mt-0.5 hidden"></div>
     </div>
-    <button type="button" onclick="event.stopPropagation(); document.getElementById('mjFloatNotifPill')?.classList.add('hidden');" aria-label="Hide label" class="shrink-0 w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 text-[9px] font-black text-amber-100 flex items-center justify-center cursor-pointer">✕</button>
+    <button type="button" onclick="event.stopPropagation(); if(typeof window.mjDismissFloatNotifForNow==='function') window.mjDismissFloatNotifForNow();" aria-label="Hide label" class="shrink-0 w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 text-[9px] font-black text-amber-100 flex items-center justify-center cursor-pointer">✕</button>
   </div>
   <button id="mjFloatNotifBtn" type="button" onclick="window.mjHandleFloatNotifClick()" aria-label="Master Notification" class="pointer-events-auto relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-white border-[3px] border-white shadow-[0_8px_24px_rgba(225,29,72,0.5)] flex items-center justify-center text-xl sm:text-2xl cursor-pointer hover:scale-105 active:scale-95 transition">
     <span id="mjFloatNotifIcon">🔔</span>
@@ -25813,15 +25832,36 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     return (d > 0 ? (d + "நா ") : "") + pad(h) + "ம " + pad(m) + "நி " + pad(s) + "வி";
   }
 
+  window._mjNotifTempDismissed = false;
+  window.mjDismissFloatNotifForNow = function () {
+    window._mjNotifTempDismissed = true;
+    const wrap = document.getElementById("mjFloatNotifWrap");
+    if (wrap) wrap.classList.add("hidden");
+  };
+
+  if (typeof document !== "undefined" && !window._mjNotifReturnWired) {
+    window._mjNotifReturnWired = true;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        window._mjNotifTempDismissed = false;
+        const pill = document.getElementById("mjFloatNotifPill");
+        if (pill) pill.classList.remove("hidden");
+        if (typeof window.mjRenderFloatNotif === "function") window.mjRenderFloatNotif();
+      }
+    });
+  }
+
   window.mjRenderFloatNotif = function () {
     const wrap = document.getElementById("mjFloatNotifWrap");
     if (!wrap) return;
     const n = window.mjGetActiveFlashOffer ? window.mjGetActiveFlashOffer() : null;
-    if (!n) {
+    if (!n || window._mjNotifTempDismissed) {
       wrap.classList.add("hidden");
       return;
     }
     wrap.classList.remove("hidden");
+    const pill = document.getElementById("mjFloatNotifPill");
+    if (pill) pill.classList.remove("hidden");
     const iconEl = document.getElementById("mjFloatNotifIcon");
     const titleEl = document.getElementById("mjFloatNotifPillTitle");
     const timerEl = document.getElementById("mjFloatNotifPillTimer");
@@ -26169,7 +26209,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- ✅ Pre-Calculation Customer Verification Popup (v27.54) -->
+<!-- ✅ Pre-Calculation Customer Verification Popup (v27.56) -->
 <div id="modalMjCalcConfirm" class="no-print fixed inset-0 z-[99970] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#5b0b1a] via-[#7f1d1d] to-[#5b0b1a] text-amber-100 flex items-center justify-between">
@@ -26456,6 +26496,171 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   };
 
   setInterval(window.mjCheckFreeCreditExpiryAlerts, 60 * 1000);
+})();
+</script>
+
+<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.56) -->
+<footer id="mjCleanPageFooter" class="no-print mt-8 mb-20 mx-auto w-full max-w-5xl px-4">
+  <div class="rounded-2xl bg-gradient-to-r from-[#2e050d] via-[#4a0b19] to-[#2e050d] text-amber-100 border-2 border-amber-500/60 p-4 shadow-lg text-center space-y-2.5">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button type="button" onclick="if(typeof switchMainAppTab==='function') switchMainAppTab('usermanual'); window.scrollTo({top:0,behavior:'smooth'});" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">
+        📖 பயனர் வழிகாட்டி (User Manual)
+      </button>
+      <button type="button" onclick="window.mjOpenAstroSelfSetupModal(true)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-amber-100 border border-amber-300/50 font-black text-xs cursor-pointer">
+        👤 ஜாதகம் கணித்தவர் விவரம்
+      </button>
+      <button type="button" onclick="if(typeof window.mjOpenAppLockSettings==='function') window.mjOpenAppLockSettings();" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-amber-100 border border-amber-300/50 font-black text-xs cursor-pointer">
+        🔒 ஆப் பூட்டு (PIN / கைரேகை)
+      </button>
+    </div>
+    <div class="pt-1 border-t border-amber-400/25 space-y-0.5 text-[11px] sm:text-xs font-bold">
+      <div class="text-amber-300 font-black">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் — ஜெ. கரண் BE, DA.</div>
+      <div class="text-amber-100/90">📞 தொடர்புக்கு: 7418609681 • 📍 சங்கராபுரம், கள்ளக்குறிச்சி, தமிழ்நாடு – 606401</div>
+    </div>
+  </div>
+</footer>
+
+<!-- 👤 First-Login Astrologer Details Setup Popup (Name, District, Town -> Saved as Default!) -->
+<div id="modalMjAstroSelfSetup" class="no-print fixed inset-0 z-[99980] hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
+    <div class="px-4 py-3 bg-gradient-to-r from-[#3b0711] via-[#6b0f22] to-[#3b0711] text-amber-100 flex items-center justify-between">
+      <div class="text-sm sm:text-base font-black text-amber-300">👤 ஜாதகம் கணித்தவர் விவரம் அமைப்பு</div>
+      <button type="button" onclick="document.getElementById('modalMjAstroSelfSetup').classList.add('hidden')" class="w-7 h-7 rounded-full bg-white/15 text-white font-black text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="p-4 space-y-3 text-xs sm:text-sm">
+      <p class="text-[11px] font-bold text-slate-700 leading-snug">
+        ஒருமுறை உங்கள் பெயர், மாவட்டம் மற்றும் ஊரைச் சேமித்தால், இனி ஒவ்வொரு ஜாதகப் புத்தகத்திலும் இதுவே <b>இயல்பாக (Default)</b> நிரம்பி இருக்கும் — எப்போது வேண்டுமானாலும் மாற்றிக்கொள்ளலாம்.
+      </p>
+      <div>
+        <label class="block text-xs font-extrabold text-amber-950 mb-1">👤 ஜாதகம் கணித்தவர் பெயர் &amp; கைபேசி எண்</label>
+        <input id="inpAstroSetupName" type="text" placeholder="உதா: ஸ்ரீ முருகன் ஜோதிடம் - பெயர் | 9876543210" class="w-full px-3 py-2 rounded-xl border-2 border-amber-400 bg-white font-black text-slate-900" />
+      </div>
+      <div>
+        <label class="block text-xs font-extrabold text-amber-950 mb-1">🗺️ மாவட்டம்</label>
+        <select id="selAstroSetupDistrict" class="w-full px-3 py-2 rounded-xl border-2 border-amber-400 bg-white font-black text-slate-900"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-extrabold text-amber-950 mb-1">📍 ஊர் பெயர்</label>
+        <input id="inpAstroSetupTown" type="text" placeholder="உங்கள் ஊர் பெயரை உள்ளிடவும்" class="w-full px-3 py-2 rounded-xl border-2 border-amber-400 bg-white font-black text-slate-900" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="window.mjSkipAstroSelfSetup()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer">பின்னர்</button>
+        <button type="button" onclick="window.mjSaveAstroSelfSetup()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow cursor-pointer">💾 சேமித்து Default ஆக்கு</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ASTRO_SELF_KEY = "MJ_ASTROLOGER_SELF_PROFILE_V1";
+
+  function _readAstroSelf() {
+    try { return JSON.parse(localStorage.getItem(ASTRO_SELF_KEY) || "null"); } catch (e) { return null; }
+  }
+
+  window.mjApplySavedAstroSelfToForm = function () {
+    const saved = _readAstroSelf();
+    if (!saved || !saved.astroName) return;
+    const nEl = document.getElementById("inpAstrologer");
+    if (nEl) nEl.value = saved.astroName;
+    const dEl = document.getElementById("inpAstroDistrict");
+    if (dEl && saved.district) {
+      dEl.value = saved.district;
+      if (typeof mjOnDistrictChanged === "function") {
+        try { mjOnDistrictChanged("astro"); } catch (e) {}
+      }
+    }
+    const tsEl = document.getElementById("inpAstroTownSelect");
+    const tEl = document.getElementById("inpAstroTown");
+    if (saved.town) {
+      let matched = false;
+      if (tsEl) {
+        Array.from(tsEl.options || []).forEach(function (opt) {
+          if (opt.value === saved.town) matched = true;
+        });
+        if (matched) {
+          tsEl.value = saved.town;
+          if (tEl) { tEl.value = saved.town; tEl.classList.add("hidden"); }
+        } else {
+          const otherOpt = Array.from(tsEl.options || []).find(o => o.value === "__OTHER__" || o.value === "பிற ஊர்");
+          if (otherOpt) tsEl.value = otherOpt.value;
+          if (tEl) { tEl.value = saved.town; tEl.classList.remove("hidden"); }
+        }
+      } else if (tEl) {
+        tEl.value = saved.town;
+      }
+    }
+  };
+
+  window.mjOpenAstroSelfSetupModal = function (isManualEdit) {
+    const modal = document.getElementById("modalMjAstroSelfSetup");
+    if (!modal) return;
+    const saved = _readAstroSelf();
+    const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
+    const nameEl = document.getElementById("inpAstroSetupName");
+    const distSel = document.getElementById("selAstroSetupDistrict");
+    const townEl = document.getElementById("inpAstroSetupTown");
+    const srcDist = document.getElementById("inpAstroDistrict");
+
+    if (distSel && srcDist && srcDist.options && srcDist.options.length) {
+      distSel.innerHTML = srcDist.innerHTML;
+    }
+    if (nameEl) {
+      nameEl.value = (saved && saved.astroName)
+        ? saved.astroName
+        : (prof.name ? (prof.name + (prof.phone ? (" | " + prof.phone) : "")) : "");
+    }
+    if (distSel && saved && saved.district) distSel.value = saved.district;
+    if (townEl) townEl.value = (saved && saved.town) ? saved.town : (prof.city || "");
+    modal.classList.remove("hidden");
+  };
+
+  window.mjSkipAstroSelfSetup = function () {
+    try { sessionStorage.setItem("MJ_ASTRO_SETUP_SKIPPED", "1"); } catch (e) {}
+    const m = document.getElementById("modalMjAstroSelfSetup");
+    if (m) m.classList.add("hidden");
+  };
+
+  window.mjSaveAstroSelfSetup = function () {
+    const astroName = (document.getElementById("inpAstroSetupName")?.value || "").trim();
+    const district = (document.getElementById("selAstroSetupDistrict")?.value || "").trim();
+    const town = (document.getElementById("inpAstroSetupTown")?.value || "").trim();
+    if (!astroName) {
+      if (typeof showToast === "function") showToast("⚠️ ஜாதகம் கணித்தவர் பெயரை உள்ளிடவும்!", "error");
+      return;
+    }
+    try {
+      localStorage.setItem(ASTRO_SELF_KEY, JSON.stringify({
+        astroName: astroName,
+        district: district,
+        town: town,
+        savedAt: new Date().toISOString()
+      }));
+    } catch (e) {}
+    window.mjApplySavedAstroSelfToForm();
+    if (typeof calculateAndFillBook === "function") {
+      try { calculateAndFillBook(); } catch (e) {}
+    }
+    const m = document.getElementById("modalMjAstroSelfSetup");
+    if (m) m.classList.add("hidden");
+    if (typeof showToast === "function") showToast("✅ ஜாதகம் கணித்தவர் விவரம் இயல்பாக (Default) சேமிக்கப்பட்டது!", "success");
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      window.mjApplySavedAstroSelfToForm();
+    }, 900);
+    setTimeout(function () {
+      window.mjApplySavedAstroSelfToForm();
+      const saved = _readAstroSelf();
+      const skipped = (function () { try { return sessionStorage.getItem("MJ_ASTRO_SETUP_SKIPPED") === "1"; } catch (e) { return false; } })();
+      const prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : {};
+      if (!saved && !skipped && prof && prof.phone) {
+        window.mjOpenAstroSelfSetupModal(false);
+      }
+    }, 2600);
+  });
 })();
 </script>
 </body>
