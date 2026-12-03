@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.29: Version synced to v27.29 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.34: Version synced to v27.34 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.29</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.34</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1262,6 +1262,147 @@
         </div>
       </div>
       <button type="button" onclick="mjSaveMasterPaymentFees()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm shadow cursor-pointer">💾 கட்டணங்களைச் சேமி (Cloud Sync)</button>
+
+      <!-- 🎁 Master Dynamic Bonus Offer Config (10+1, 20+2) with Confirmation -->
+      <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-400 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-black text-amber-950">🎁 ஜாதக Pack இலவச Bonus சலுகை (10+1, 20+2)</div>
+            <div class="text-[11px] font-bold text-slate-700">இலவச ஜாதக எண்ணிக்கையை எப்போது வேண்டுமானாலும் கூட்டலாம் (+) அல்லது குறைக்கலாம் (-).</div>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border-2 border-emerald-400 cursor-pointer text-xs font-black text-emerald-950">
+            <input id="chkMasterBonusEnabled" type="checkbox" checked onchange="window.mjUpdateMasterBonusPreview()" class="w-4 h-4 accent-emerald-600" />
+            <span>Bonus ON</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-2.5 rounded-xl bg-white border border-amber-300 space-y-1.5">
+            <label class="block font-extrabold text-slate-800">📦 எத்தனை ஜாதகம் வாங்கினால்? (Every Qty)</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="window.mjStepMasterBonus('every', -1)" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-black text-sm border border-rose-300 cursor-pointer">➖</button>
+              <input id="inpMasterBonusEvery" type="number" min="1" max="100" value="10" oninput="window.mjUpdateMasterBonusPreview()" class="w-full px-2 py-1.5 rounded-lg border-2 border-amber-300 font-black text-center text-slate-900" />
+              <button type="button" onclick="window.mjStepMasterBonus('every', 1)" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-black text-sm border border-emerald-300 cursor-pointer">➕</button>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-amber-300 space-y-1.5">
+            <label class="block font-extrabold text-slate-800">🎁 எத்தனை இலவசம்? (Free Bonus)</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="window.mjStepMasterBonus('free', -1)" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-black text-sm border border-rose-300 cursor-pointer">➖</button>
+              <input id="inpMasterBonusFree" type="number" min="0" max="50" value="1" oninput="window.mjUpdateMasterBonusPreview()" class="w-full px-2 py-1.5 rounded-lg border-2 border-amber-300 font-black text-center text-slate-900" />
+              <button type="button" onclick="window.mjStepMasterBonus('free', 1)" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-black text-sm border border-emerald-300 cursor-pointer">➕</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lblMasterBonusPreview" class="p-2.5 rounded-xl bg-emerald-900 text-amber-200 text-xs font-black text-center">
+          ✅ முன்னோட்டம்: 10 வாங்கினால் → 10+1 (11) | 20 வாங்கினால் → 20+2 (22) | 30 வாங்கினால் → 30+3 (33)
+        </div>
+
+        <button type="button" onclick="window.mjOpenMasterBonusConfirm()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs sm:text-sm shadow cursor-pointer">
+          💾 Bonus சலுகையை உறுதி செய்து சேமி (Cloud Sync)
+        </button>
+      </div>
+
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.34) -->
+      <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50 to-white border-2 border-rose-400 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-black text-rose-950">📣 பயனர்களுக்கு அறிவிப்பு &amp; நேரடி Flash சலுகை அனுப்பு</div>
+            <div class="text-[11px] font-bold text-slate-700">நண்பர் ஆப்பில் வலது கீழ் (Right Bottom) வட்ட Notification-ஆகத் தெரியும்; Purchase சலுகை என்றால் தட்டியதும் Purchase பக்கத்திற்குச் செல்லும் + Countdown ஓடும்!</div>
+          </div>
+          <span id="badgeMasterNotifStatus" class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 text-[10px] font-black">அறிவிப்பு இல்லை</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="font-black text-slate-700">⚡ விரைவு சலுகை:</span>
+          <button type="button" onclick="window.mjApplyNotifPreset('5plus1')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black cursor-pointer">🔥 5 வாங்கினால் +1 இலவசம் (24 மணி)</button>
+          <button type="button" onclick="window.mjApplyNotifPreset('10plus2')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-black cursor-pointer">🎁 10 வாங்கினால் +2 இலவசம் (48 மணி)</button>
+          <button type="button" onclick="window.mjApplyNotifPreset('general')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-black cursor-pointer">📢 பொது அறிவிப்பு</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">📌 அறிவிப்பு வகை</label>
+            <select id="selMasterNotifType" onchange="window.mjToggleMasterNotifOfferFields()" class="w-full px-3 py-2 rounded-xl border-2 border-rose-300 bg-white font-black text-slate-900">
+              <option value="purchase">🛒 ஜாதக Purchase / Flash சலுகை (Purchase Page திறக்கும்)</option>
+              <option value="general">📢 பொது அறிவிப்பு (செய்தி மட்டும் காட்டும்)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">🎯 யாருக்கு அனுப்ப வேண்டும்?</label>
+            <select id="selMasterNotifTarget" class="w-full px-3 py-2 rounded-xl border-2 border-rose-300 bg-white font-black text-slate-900">
+              <option value="all">🌐 அனைத்து பயனர்களுக்கும் (All Users)</option>
+              <option value="low_balance">📉 இருப்பு குறைவானவர்களுக்கு மட்டும் (Balance ≤ 2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 text-xs">
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">📝 தலைப்பு (Title)</label>
+            <input id="inpMasterNotifTitle" type="text" placeholder="உதா: 🔥 சிறப்பு சலுகை! 5 வாங்கினால் +1 இலவசம்" class="w-full px-3 py-2 rounded-xl border-2 border-rose-300 bg-white font-black text-slate-900" />
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">💬 அறிவிப்பு செய்தி (Message)</label>
+            <textarea id="inpMasterNotifMsg" rows="2" placeholder="உதா: குறிப்பிட்ட நேரம் மட்டுமே! 5 ஜாதக வரவு வாங்கினால் +1 இலவசம் உடனே சேரும்." class="w-full px-3 py-2 rounded-xl border-2 border-rose-300 bg-white font-bold text-slate-900"></textarea>
+          </div>
+        </div>
+
+        <div id="boxMasterNotifOfferFields" class="p-2.5 rounded-xl bg-white border border-rose-300 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">⏳ சலுகை முடியும் தேதி &amp; நேரம்</label>
+            <input id="inpMasterNotifExpiry" type="datetime-local" class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-300 font-black text-slate-900" />
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">📦 எத்தனை வாங்கினால்? (Qty)</label>
+            <input id="inpMasterNotifOfferEvery" type="number" min="0" max="100" value="5" class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-300 font-black text-center text-slate-900" />
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-800 mb-1">🎁 எத்தனை இலவசம்? (Free)</label>
+            <input id="inpMasterNotifOfferFree" type="number" min="0" max="50" value="1" class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-300 font-black text-center text-slate-900" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="window.mjOpenMasterNotifConfirm()" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-xs sm:text-sm shadow cursor-pointer">
+            📣 உறுதி செய்து அறிவிப்பு அனுப்பு
+          </button>
+          <button type="button" onclick="window.mjClearMasterNotif()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm cursor-pointer">
+            🗑️ தற்போதைய அறிவிப்பை நீக்கு
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Notification Confirmation Modal -->
+    <div id="modalMasterNotifConfirm" class="fixed inset-0 z-[99995] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white border-2 border-rose-400 shadow-2xl p-5 space-y-4">
+        <div class="text-base font-black text-rose-950 flex items-center gap-2">
+          <span>📣</span>
+          <span>அறிவிப்பு அனுப்புவதை உறுதி செய்க</span>
+        </div>
+        <div id="lblMasterNotifConfirmBody" class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-xs font-bold text-slate-900 space-y-1.5 leading-relaxed"></div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="document.getElementById('modalMasterNotifConfirm').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer">❌ ரத்து</button>
+          <button id="btnConfirmSendMasterNotif" type="button" onclick="window.mjConfirmSendMasterNotif()" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-xs shadow cursor-pointer">✅ ஆம், அனுப்பு</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bonus Offer Confirmation Modal -->
+    <div id="modalMasterBonusConfirm" class="fixed inset-0 z-[99995] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white border-2 border-amber-400 shadow-2xl p-5 space-y-4">
+        <div class="text-base font-black text-amber-950 flex items-center gap-2">
+          <span>🎁</span>
+          <span>Bonus சலுகை மாற்றத்தை உறுதி செய்க</span>
+        </div>
+        <div id="lblMasterBonusConfirmBody" class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs font-bold text-slate-900 space-y-1.5 leading-relaxed"></div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="document.getElementById('modalMasterBonusConfirm').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer">❌ ரத்து</button>
+          <button id="btnConfirmSaveMasterBonus" type="button" onclick="window.mjConfirmSaveMasterBonus()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow cursor-pointer">✅ ஆம், மாற்றி சேமி</button>
+        </div>
+      </div>
     </div>
 
 
@@ -5584,7 +5725,7 @@
       const placeWithDistrict = placeClean.includes("மாவட்டம்") ? placeClean : `${placeClean} மாவட்டம்`;
       const astroParts = meta.astrologer.split("|").map(s => s.trim());
       const astroLine1 = astroParts[0] || "முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA.";
-      const astroLine2 = "பாம்பு & வாக்கிய பஞ்சாங்க துல்லிய ஜாதக கணிப்பு மையம்";
+      const astroLine2 = "பாரம்பரிய வாக்கியப் பஞ்சாங்க துல்லிய ஜாதக கணிப்பு மையம்";
       const astroLine3 = `${placeClean} | தொடர்புக்கு: ${astroParts[1] || '7418609681'}`;
 
       const childTerm = meta.gender === "Female" ? "குமாரத்தி" : "குமாரன்";
@@ -6586,7 +6727,7 @@
               <div class="text-center space-y-1.5 mt-2">
                 <div class="text-base font-extrabold text-[#8b1c1c]">உ</div>
                 <div class="text-sm font-extrabold text-[#8b1c1c] serif-ta">ஸ்ரீ முருகன் துணை</div>
-                <div class="inline-block mt-2 px-8 py-2 rounded-full border-2 border-[#8b1c1c] bg-amber-50 text-xl font-extrabold text-[#8b1c1c] tracking-wide shadow-2xs">
+                <div class="inline-block mt-2 px-5 py-2.5 rounded-2xl border-2 border-[#8b1c1c] bg-amber-50 text-base sm:text-lg font-extrabold text-[#8b1c1c] leading-snug tracking-wide shadow-2xs">
                   நட்சத்திரம் : <span class="text-blue-950">${p.Moon.nakshatra.ta} (${p.Moon.pada}-ம் பாதம்)</span>
                 </div>
               </div>
@@ -11146,6 +11287,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             calc.paambuExtras.lagnaFullVin = lagnaFullVin;
             calc.paambuExtras.lagnaSelVin = lagnaSelVin;
             calc.paambuExtras.lagnaIruppuVin = lagnaIruppuVin;
+            calc.paambuExtras.lagnaSelDot = _fmtDot(lagnaSelVin);
+            calc.paambuExtras.lagnaIruppuDot = _fmtDot(lagnaIruppuVin);
             calc.paambuExtras.isFullManualMode = true;
             calc.paambuExtras.usedExactNotebookOverride = usedExactNotebookOverride;
           }
@@ -12178,13 +12321,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.29) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.34) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.29)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.34)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -12203,7 +12346,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               <div class="p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-300 space-y-1">
                 <h3 class="text-xs font-extrabold text-emerald-950">⚡ 2. கட்டணம், உடனடி Auto-Unlock &amp; 3 சேவைகள்</h3>
                 <ul class="list-disc pl-5 space-y-1 text-[11px] font-semibold text-slate-800 leading-snug">
-                  <li><strong>ஜாதகம் கணிக்க (1 ஜாதகம் = 1 கட்டணம்):</strong> முதலில் பிறந்த தேதி &amp; நேரத்தைத் தேர்ந்தெடுத்து <strong>⚡ செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</strong> அழுத்தினால் 2 வினாடியில் அந்த ஜாதகம் தானாகத் திறக்கும் (OTP தேவையில்லை). ஏற்கனவே பணம் கட்டிய தேதி/நேரத்திற்கு மறுபடி கட்டணம் கேட்காது.</li>
+                  <li><strong>ஜாதகம் கணிக்க (1 ஜாதகம் = 1 கட்டணம்):</strong> முதலில் பிறந்த தேதி &amp; நேரத்தைத் தேர்ந்தெடுத்து <strong>⚡ செலுத்தி உடனே திறக்க (GPay / PhonePe / Paytm / UPI)</strong> அழுத்தினால் 2 வினாடியில் அந்த ஜாதகம் தானாகத் திறக்கும் (OTP தேவையில்லை). ஏற்கனவே பணம் கட்டிய தேதி/நேரத்திற்கு மறுபடி கட்டணம் கேட்காது. மேலும் <strong>🪙 5 / 10 / 20 ஜாதக Pack Recharge</strong> (🎁 10+1, 20+2 இலவச சலுகை — Master App-இல் மாற்றலாம்) செய்து, இருப்பு இருக்கும்போது 1-tap-இல் ஜாதகம் திறக்கலாம்! ⚠️ தவறுதலாக பிறந்த தேதி/நேரத்தை மாற்றி ஜாதக வரவு எண்ணிக்கை குறைந்துவிட்டால் நிர்வாகம் பொறுப்பல்ல.</li>
                   <li><strong>திருமணப் பொருத்தம் &amp; வாஸ்து சாஸ்திரம்:</strong> 10 பொருத்தம் + நாடி/ரஜ்ஜு ஆய்வு மற்றும் மனை ஆயாதி வாஸ்து ஆகியவற்றுக்கும் இதே உடனடி Auto-Unlock / OTP வசதி உள்ளது.</li>
                   <li><strong>நேரடி UPI / Owner OTP &amp; Open to All:</strong> நேரடி UPI QR மூலம் பணம் அனுப்பினால் 6-இலக்கக் குறியீட்டை ஆப் உரிமையாளருக்கு அனுப்பி OTP பெறலாம். நிர்வாகி கடவுச்சொல் உறுதிப்படுத்தலுடன் <strong>🌐 Open to All</strong> இயக்கியிருந்தால் அந்தச் சேவை அனைவருக்கும் இலவசமாகத் திறக்கும்.</li>
                 </ul>
@@ -17689,10 +17832,22 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         setTimeout(function() {
           if (typeof mjDb !== "undefined" && mjDb) {
             mjDb.collection("panchangam_years").doc("app_payment_config").onSnapshot(function(doc) {
-              if (doc && doc.exists && doc.data() && doc.data().fees) {
-                window._mjAppPaymentFees = Object.assign({ jathagam: 0, porutham: 0, vasthu: 0 }, doc.data().fees);
-                try { localStorage.setItem("MJ_APP_PAYMENT_FEES_V1", JSON.stringify(window._mjAppPaymentFees)); } catch (e) {}
-                window.mjRefreshFriendFeeBoxes();
+              if (doc && doc.exists && doc.data()) {
+                const _pd = doc.data();
+                if (_pd.fees) {
+                  window._mjAppPaymentFees = Object.assign({ jathagam: 0, porutham: 0, vasthu: 0 }, _pd.fees);
+                  try { localStorage.setItem("MJ_APP_PAYMENT_FEES_V1", JSON.stringify(window._mjAppPaymentFees)); } catch (e) {}
+                  window.mjRefreshFriendFeeBoxes();
+                }
+                const _bCfg = {
+                  enabled: typeof _pd.walletBonusEnabled === "boolean" ? _pd.walletBonusEnabled : true,
+                  everyQty: Math.max(1, Math.min(100, parseInt(_pd.walletBonusEveryQty || 10, 10) || 10)),
+                  freeQty: (_pd.walletBonusFreeQty !== undefined && _pd.walletBonusFreeQty !== null)
+                    ? Math.max(0, Math.min(50, parseInt(_pd.walletBonusFreeQty, 10) || 0))
+                    : 1
+                };
+                window._mjMasterSavedBonusCfg = _bCfg;
+                if (typeof window.mjSyncMasterBonusInputs === "function") window.mjSyncMasterBonusInputs(_bCfg);
               }
             }, function() {});
           }
@@ -20193,6 +20348,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           + '    <button type="button" data-kyc-f="verified" onclick="window.mjSetMasterKycFilter(\'verified\')" class="px-2.5 py-1 rounded-lg border text-[10px] font-black cursor-pointer bg-emerald-100 text-emerald-900 border-emerald-300">✅ Verified</button>'
           + '    <button type="button" data-kyc-f="rejected" onclick="window.mjSetMasterKycFilter(\'rejected\')" class="px-2.5 py-1 rounded-lg border text-[10px] font-black cursor-pointer bg-rose-100 text-rose-900 border-rose-300">❌ Rejected</button>'
           + '  </div>'
+          + '  <div id="mjMasterOverallStatsBar" class="shrink-0"></div>'
           + '  <div id="mjMasterFriendUsersList" class="overflow-y-auto space-y-2.5 pr-1 flex-1 min-h-[200px]"></div>'
           + '</div>';
         document.body.appendChild(modal);
@@ -20200,6 +20356,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
 
       function renderUsersList() {
+        if (typeof window.mjRenderMasterOverallStats === "function") window.mjRenderMasterOverallStats(_usersList);
         const box = document.getElementById("mjMasterFriendUsersList");
         const countEl = document.getElementById("mjMasterUsersCountBadge");
         if (!box) return;
@@ -20242,6 +20399,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             + '      <div class="font-black text-sm text-slate-900 flex flex-wrap items-center gap-1.5">'
             + '        <span>' + esc(u.name) + '</span>'
             + '        <span class="text-xs font-extrabold text-amber-800">(' + esc(u.phone) + ')</span>'
+            + '        <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-950 border border-indigo-300 text-[10px] font-black">🔮 கணித்தது: ' + (Number(u.totalChartsCalculated || 0) || 0) + '</span>'
+            + '        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-400 text-[10px] font-black">🪙 இருப்பு: ' + (Number(u.chartCredits || 0) || 0) + '/' + (Number(u.totalChartsPurchased || 0) || 0) + '</span>'
             + (u.verified
                 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 text-[10px] font-black">✅ Verified</span>'
                 : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 text-[10px] font-black">⏳ Unverified</span>')
@@ -24122,6 +24281,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '        <div class="text-[10px] font-bold text-slate-500">கடைசி உள்நுழைவு: ' + _esc(dt) + (u.activeDeviceLabel ? (' • ' + _esc(u.activeDeviceLabel)) : '') + '</div>'
       + '      </div>'
       + '    </div>'
+      + (typeof window.mjBuildMasterUserWalletStatsHtml === "function" ? window.mjBuildMasterUserWalletStatsHtml(u) : "")
       + '    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">'
       + '      <div class="text-xs font-black text-slate-800">🔓 பல சேவை அனுமதி (Multiple Access — தேவையானவற்றை தேர்வு செய்து Save அழுத்தவும்)</div>'
       + '      <div class="flex flex-wrap gap-1.5">' + svcHtml + '</div>'
@@ -24950,7 +25110,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.29",
+      version: "v27.34",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25160,6 +25320,704 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     setTimeout(_bindTobHelper, 150);
   }
   setInterval(window.mjRefreshTobTamilBadges, 1500);
+})();
+</script>
+
+<script>
+(function () {
+  if (window._mjMasterWalletStatsLoaded) return;
+  window._mjMasterWalletStatsLoaded = true;
+
+  function _istToday() {
+    const d = new Date(Date.now() + 5.5 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function _computeUserPeriodStats(u) {
+    const todayIso = _istToday();
+    const thisMonthPrefix = todayIso.slice(0, 7);
+    const thisYearPrefix = todayIso.slice(0, 4);
+    const todayMs = Date.parse(todayIso + "T00:00:00Z");
+    const dm = (u && u.chartStatsDaily && typeof u.chartStatsDaily === "object") ? u.chartStatsDaily : {};
+    let day = 0, week = 0, month = 0, year = 0;
+    Object.keys(dm).forEach(function (k) {
+      const c = Number(dm[k] || 0) || 0;
+      if (c <= 0) return;
+      if (k === todayIso) day += c;
+      if (k.startsWith(thisMonthPrefix)) month += c;
+      if (k.startsWith(thisYearPrefix)) year += c;
+      const kms = Date.parse(k + "T00:00:00Z");
+      if (!isNaN(kms) && (todayMs - kms) >= 0 && (todayMs - kms) <= 6 * 86400000) week += c;
+    });
+    const allTime = Math.max(Number(u && u.totalChartsCalculated || 0) || 0, year);
+    return { day: day, week: week, month: month, year: year, allTime: allTime };
+  }
+
+  window.mjRenderMasterOverallStats = function (users) {
+    const el = document.getElementById("mjMasterOverallStatsBar");
+    if (!el) return;
+    let sumDay = 0, sumWeek = 0, sumMonth = 0, sumYear = 0, sumAll = 0;
+    let sumPurchased = 0, sumCredits = 0;
+    (users || []).forEach(function (u) {
+      const s = _computeUserPeriodStats(u);
+      sumDay += s.day; sumWeek += s.week; sumMonth += s.month; sumYear += s.year; sumAll += s.allTime;
+      sumPurchased += Number(u.totalChartsPurchased || 0) || 0;
+      sumCredits += Number(u.chartCredits || 0) || 0;
+    });
+    el.innerHTML = ''
+      + '<div class="p-3 rounded-2xl bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400/90 shadow space-y-2 mb-2">'
+      + '  <div class="flex flex-wrap items-center justify-between gap-1">'
+      + '    <div class="text-xs font-black text-amber-300">📊 மொத்த ஜாதகக் கணிப்பு புள்ளிவிபரம் (Overall Analytics)</div>'
+      + '    <div class="text-[10px] font-black text-emerald-300">🪙 மொத்த வரவு: வாங்கியது ' + sumPurchased + ' • மீதம் ' + sumCredits + '</div>'
+      + '  </div>'
+      + '  <div class="grid grid-cols-4 gap-1.5 text-center">'
+      + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-amber-200">📅 இன்று</div><div class="text-base font-black text-white">' + sumDay + '</div></div>'
+      + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-emerald-200">📆 7 நாட்கள்</div><div class="text-base font-black text-white">' + sumWeek + '</div></div>'
+      + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-sky-200">🗓️ இந்த மாதம்</div><div class="text-base font-black text-white">' + sumMonth + '</div></div>'
+      + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-rose-200">🏆 வருடம் / மொத்தம்</div><div class="text-base font-black text-amber-300">' + sumYear + ' / ' + sumAll + '</div></div>'
+      + '  </div>'
+      + '  <div id="mjMasterPerfChartsBox" class="pt-2 border-t border-white/15 space-y-2.5">'
+      + (typeof window.mjBuildMasterPerfChartsHtml === "function" ? window.mjBuildMasterPerfChartsHtml(list) : "")
+      + '  </div>'
+      + '</div>';
+    window._mjLastMasterUsersList = list || [];
+  };
+
+  window.mjBuildMasterUserWalletStatsHtml = function (u) {
+    const s = _computeUserPeriodStats(u);
+    const credits = Number(u.chartCredits || 0) || 0;
+    const purchased = Number(u.totalChartsPurchased || 0) || 0;
+    const used = Number(u.usedChartsCount || 0) || 0;
+    const ph = String(u.phone || "").replace(/'/g, "");
+    const nm = String(u.name || "").replace(/'/g, "");
+    return ''
+      + '    <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-white to-emerald-50 border-2 border-amber-300 space-y-2">'
+      + '      <div class="text-xs font-black text-amber-950">🪙 ஜாதக வரவு (Wallet) &amp; கணிப்பு எண்ணிக்கை</div>'
+      + '      <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">'
+      + '        <div class="p-1.5 rounded-xl bg-emerald-100/80 border border-emerald-300"><div class="text-[10px] font-bold text-emerald-900">மீதமுள்ள இருப்பு</div><div class="text-base font-black text-emerald-950">' + credits + '</div></div>'
+      + '        <div class="p-1.5 rounded-xl bg-indigo-100/80 border border-indigo-300"><div class="text-[10px] font-bold text-indigo-900">மொத்தம் வாங்கியது</div><div class="text-base font-black text-indigo-950">' + purchased + '</div></div>'
+      + '        <div class="p-1.5 rounded-xl bg-amber-100/80 border border-amber-300"><div class="text-[10px] font-bold text-amber-900">பயன்படுத்தியது</div><div class="text-base font-black text-amber-950">' + used + '</div></div>'
+      + '      </div>'
+      + '      <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-bold text-slate-800 bg-white p-1.5 rounded-xl border border-slate-200">'
+      + '        <div>இன்று: <b class="text-indigo-900">' + s.day + '</b></div>'
+      + '        <div>வாரம்: <b class="text-indigo-900">' + s.week + '</b></div>'
+      + '        <div>மாதம்: <b class="text-indigo-900">' + s.month + '</b></div>'
+      + '        <div>மொத்தம்: <b class="text-rose-800">' + s.allTime + '</b></div>'
+      + '      </div>'
+      + '      <div class="flex flex-wrap items-center gap-1.5 pt-1">'
+      + '        <span class="text-[10px] font-black text-slate-700">➕ வரவு சேர்:</span>'
+      + '        <button type="button" onclick="window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer">+1</button>'
+      + '        <button type="button" onclick="window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',5)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer">+5</button>'
+      + '        <button type="button" onclick="window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',10)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer">+10</button>'
+      + '        <button type="button" onclick="window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',25)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer">+25</button>'
+      + '        <input id="inpMjMasterCustomCredits" type="number" min="1" max="500" placeholder="எண்" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-black text-center bg-white text-slate-900" />'
+      + '        <button type="button" onclick="const v=parseInt(document.getElementById(\'inpMjMasterCustomCredits\')?.value||0,10); if(v>0) window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',v);" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] cursor-pointer">சேர்</button>'
+      + '      </div>'
+      + '    </div>'
+      + (typeof window.mjBuildIndividualOfferComposerHtml === "function" ? window.mjBuildIndividualOfferComposerHtml(u) : "");
+  };
+
+  window.mjMasterAddUserCredits = async function (phone, name, addCount) {
+    const cnt = parseInt(addCount, 10) || 0;
+    if (!phone || cnt <= 0 || typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      const ref = mjDb.collection("panchangam_years").doc("friend_user_" + phone);
+      const snap = await ref.get();
+      const d = (snap && snap.exists && snap.data()) ? snap.data() : {};
+      const nextCredits = (Number(d.chartCredits || 0) || 0) + cnt;
+      const nextPurchased = (Number(d.totalChartsPurchased || 0) || 0) + cnt;
+      await ref.set({
+        chartCredits: nextCredits,
+        totalChartsPurchased: nextPurchased,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") showToast("🪙 " + (name || phone) + " கணக்கில் +" + cnt + " ஜாதக வரவு சேர்க்கப்பட்டது! (புதிய இருப்பு: " + nextCredits + ")", "success");
+      if (typeof window.mjOpenMasterUserDetail === "function") {
+        setTimeout(function () { window.mjOpenMasterUserDetail(phone); }, 450);
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ வரவு சேர்க்க முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  window._mjMasterSavedBonusCfg = { enabled: true, everyQty: 10, freeQty: 1 };
+
+  window.mjSyncMasterBonusInputs = function (cfg) {
+    const c = cfg || window._mjMasterSavedBonusCfg || { enabled: true, everyQty: 10, freeQty: 1 };
+    const chk = document.getElementById("chkMasterBonusEnabled");
+    const ev = document.getElementById("inpMasterBonusEvery");
+    const fr = document.getElementById("inpMasterBonusFree");
+    if (chk) chk.checked = !!c.enabled;
+    if (ev) ev.value = String(c.everyQty);
+    if (fr) fr.value = String(c.freeQty);
+    window.mjUpdateMasterBonusPreview();
+  };
+
+  window.mjStepMasterBonus = function (which, delta) {
+    const id = which === "every" ? "inpMasterBonusEvery" : "inpMasterBonusFree";
+    const el = document.getElementById(id);
+    if (!el) return;
+    const minV = which === "every" ? 1 : 0;
+    const maxV = which === "every" ? 100 : 50;
+    const cur = parseInt(el.value, 10);
+    const next = Math.max(minV, Math.min(maxV, (isNaN(cur) ? (which === "every" ? 10 : 1) : cur) + delta));
+    el.value = String(next);
+    window.mjUpdateMasterBonusPreview();
+  };
+
+  function _readDraftBonusCfg() {
+    const chk = document.getElementById("chkMasterBonusEnabled");
+    const ev = document.getElementById("inpMasterBonusEvery");
+    const fr = document.getElementById("inpMasterBonusFree");
+    const enabled = chk ? !!chk.checked : true;
+    const everyQty = Math.max(1, Math.min(100, parseInt(ev && ev.value ? ev.value : "10", 10) || 10));
+    const freeQty = Math.max(0, Math.min(50, parseInt(fr && fr.value !== "" ? fr.value : "1", 10) || 0));
+    return { enabled, everyQty, freeQty };
+  }
+
+  function _formatBonusSummary(c) {
+    if (!c.enabled || c.freeQty <= 0) return "🚫 இலவச Bonus சலுகை முடக்கப்பட்டுள்ளது (0 இலவசம்)";
+    const e1 = c.everyQty, f1 = c.freeQty;
+    const e2 = e1 * 2, f2 = f1 * 2;
+    const e3 = e1 * 3, f3 = f1 * 3;
+    return `ஒவ்வொரு ${e1} ஜாதகத்திற்கும் +${f1} இலவசம் (${e1}→${e1 + f1} | ${e2}→${e2 + f2} | ${e3}→${e3 + f3})`;
+  }
+
+  window.mjUpdateMasterBonusPreview = function () {
+    const c = _readDraftBonusCfg();
+    const el = document.getElementById("lblMasterBonusPreview");
+    if (!el) return;
+    if (!c.enabled || c.freeQty <= 0) {
+      el.textContent = "🚫 இலவச Bonus சலுகை முடக்கப்பட்டுள்ளது — வாங்கும் எண்ணிக்கை மட்டும் சேரும்.";
+    } else {
+      const e1 = c.everyQty, f1 = c.freeQty;
+      el.textContent = `✅ முன்னோட்டம்: ${e1}→${e1}+${f1} (${e1 + f1}) | ${e1 * 2}→${e1 * 2}+${f1 * 2} (${(e1 + f1) * 2}) | ${e1 * 3}→${e1 * 3}+${f1 * 3} (${(e1 + f1) * 3})`;
+    }
+  };
+
+  window.mjOpenMasterBonusConfirm = function () {
+    const oldC = window._mjMasterSavedBonusCfg || { enabled: true, everyQty: 10, freeQty: 1 };
+    const newC = _readDraftBonusCfg();
+    const body = document.getElementById("lblMasterBonusConfirmBody");
+    const modal = document.getElementById("modalMasterBonusConfirm");
+    if (!body || !modal) return;
+    body.innerHTML =
+      `<div><span class="text-slate-600">பழைய சலுகை:</span> <b class="text-slate-900">${_formatBonusSummary(oldC)}</b></div>`
+      + `<div><span class="text-emerald-800">புதிய சலுகை:</span> <b class="text-emerald-950">${_formatBonusSummary(newC)}</b></div>`
+      + `<div class="pt-1 text-[11px] text-amber-900">உறுதி செய்தவுடன் நண்பர் ஆப் &amp; Razorpay Payment Server இரண்டிலும் உடனே மாற்றம் அமலுக்கு வரும்.</div>`;
+    modal.classList.remove("hidden");
+  };
+
+  window.mjConfirmSaveMasterBonus = async function () {
+    const btn = document.getElementById("btnConfirmSaveMasterBonus");
+    const modal = document.getElementById("modalMasterBonusConfirm");
+    const c = _readDraftBonusCfg();
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ சேமிக்கிறது..."; }
+    try {
+      await mjDb.collection("panchangam_years").doc("app_payment_config").set({
+        isPaymentConfig: true,
+        walletBonusEnabled: c.enabled,
+        walletBonusEveryQty: c.everyQty,
+        walletBonusFreeQty: c.freeQty,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      window._mjMasterSavedBonusCfg = c;
+      if (modal) modal.classList.add("hidden");
+      if (typeof showToast === "function") showToast("🎁 ஜாதக Bonus சலுகை Cloud-இல் சேமிக்கப்பட்டு நண்பர் ஆப்பில் ஒத்திசைக்கப்பட்டது!", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ Bonus சலுகை சேமிக்க முடியவில்லை: " + (e.code || ""), "error");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✅ ஆம், மாற்றி சேமி"; }
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  function _toLocalDatetimeInput(dt) {
+    const pad = v => String(v).padStart(2, "0");
+    return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()) + "T" + pad(dt.getHours()) + ":" + pad(dt.getMinutes());
+  }
+
+  window.mjToggleMasterNotifOfferFields = function () {
+    const t = document.getElementById("selMasterNotifType")?.value || "purchase";
+    const box = document.getElementById("boxMasterNotifOfferFields");
+    if (box) box.classList.toggle("hidden", t !== "purchase");
+  };
+
+  window.mjApplyNotifPreset = function (preset) {
+    const selType = document.getElementById("selMasterNotifType");
+    const selTarget = document.getElementById("selMasterNotifTarget");
+    const inpTitle = document.getElementById("inpMasterNotifTitle");
+    const inpMsg = document.getElementById("inpMasterNotifMsg");
+    const inpExp = document.getElementById("inpMasterNotifExpiry");
+    const inpEv = document.getElementById("inpMasterNotifOfferEvery");
+    const inpFr = document.getElementById("inpMasterNotifOfferFree");
+    if (preset === "5plus1") {
+      if (selType) selType.value = "purchase";
+      if (selTarget) selTarget.value = "all";
+      if (inpTitle) inpTitle.value = "🔥 சிறப்பு சலுகை! 5 வாங்கினால் +1 இலவசம்";
+      if (inpMsg) inpMsg.value = "குறிப்பிட்ட நேரம் மட்டுமே! 5 ஜாதக வரவு வாங்கினால் +1 இலவசம் (மொத்தம் 6) உடனே சேரும். உடனே பயன்படுத்திக்கொள்ளுங்கள்!";
+      if (inpEv) inpEv.value = "5";
+      if (inpFr) inpFr.value = "1";
+      if (inpExp) inpExp.value = _toLocalDatetimeInput(new Date(Date.now() + 24 * 3600 * 1000));
+    } else if (preset === "10plus2") {
+      if (selType) selType.value = "purchase";
+      if (selTarget) selTarget.value = "all";
+      if (inpTitle) inpTitle.value = "🎁 பண்டிகை சலுகை! 10 வாங்கினால் +2 இலவசம்";
+      if (inpMsg) inpMsg.value = "சிறப்பு சலுகை! 10 ஜாதக வரவு வாங்கினால் +2 இலவசம் (மொத்தம் 12) உடனே சேரும்.";
+      if (inpEv) inpEv.value = "10";
+      if (inpFr) inpFr.value = "2";
+      if (inpExp) inpExp.value = _toLocalDatetimeInput(new Date(Date.now() + 48 * 3600 * 1000));
+    } else {
+      if (selType) selType.value = "general";
+      if (selTarget) selTarget.value = "all";
+      if (inpTitle) inpTitle.value = "📢 முருகேசன் ஜோதிடம் அறிவிப்பு";
+      if (inpMsg) inpMsg.value = "";
+      if (inpEv) inpEv.value = "0";
+      if (inpFr) inpFr.value = "0";
+      if (inpExp) inpExp.value = "";
+    }
+    window.mjToggleMasterNotifOfferFields();
+  };
+
+  function _readNotifDraft() {
+    const type = document.getElementById("selMasterNotifType")?.value || "purchase";
+    const target = document.getElementById("selMasterNotifTarget")?.value || "all";
+    const title = (document.getElementById("inpMasterNotifTitle")?.value || "").trim();
+    const message = (document.getElementById("inpMasterNotifMsg")?.value || "").trim();
+    const expRaw = (document.getElementById("inpMasterNotifExpiry")?.value || "").trim();
+    const expiresAt = expRaw ? new Date(expRaw).toISOString() : "";
+    const offerEveryQty = type === "purchase" ? Math.max(0, Math.min(100, parseInt(document.getElementById("inpMasterNotifOfferEvery")?.value || "0", 10) || 0)) : 0;
+    const offerFreeQty = type === "purchase" ? Math.max(0, Math.min(50, parseInt(document.getElementById("inpMasterNotifOfferFree")?.value || "0", 10) || 0)) : 0;
+    return { type, target, title, message, expiresAt, offerEveryQty, offerFreeQty };
+  }
+
+  window.mjOpenMasterNotifConfirm = function () {
+    const d = _readNotifDraft();
+    if (!d.title) {
+      if (typeof showToast === "function") showToast("⚠️ அறிவிப்பு தலைப்பை (Title) உள்ளிடவும்!", "error");
+      return;
+    }
+    if (d.expiresAt && Date.parse(d.expiresAt) <= Date.now()) {
+      if (typeof showToast === "function") showToast("⚠️ சலுகை முடியும் நேரம் எதிர்கால நேரமாக இருக்க வேண்டும்!", "error");
+      return;
+    }
+    const body = document.getElementById("lblMasterNotifConfirmBody");
+    const modal = document.getElementById("modalMasterNotifConfirm");
+    if (!body || !modal) return;
+    const tgtTxt = d.target === "low_balance" ? "📉 இருப்பு குறைவானவர்கள் (≤ 2)" : "🌐 அனைத்து பயனர்கள்";
+    const typTxt = d.type === "purchase" ? "🛒 Purchase / சலுகை (தட்டியதும் Purchase Page திறக்கும்)" : "📢 பொது அறிவிப்பு";
+    const expTxt = d.expiresAt ? new Date(d.expiresAt).toLocaleString("ta-IN") : "கால வரம்பில்லை";
+    const offTxt = (d.type === "purchase" && d.offerEveryQty > 0 && d.offerFreeQty > 0)
+      ? (`ஒவ்வொரு ${d.offerEveryQty} ஜாதகத்திற்கும் +${d.offerFreeQty} இலவசம்`)
+      : "வழக்கமான Bonus விதி";
+    body.innerHTML =
+      `<div><b>வகை:</b> ${typTxt}</div>`
+      + `<div><b>இலக்கு:</b> ${tgtTxt}</div>`
+      + `<div><b>தலைப்பு:</b> ${d.title}</div>`
+      + (d.message ? `<div><b>செய்தி:</b> ${d.message}</div>` : ``)
+      + (d.type === "purchase" ? `<div><b>🎁 சலுகை:</b> ${offTxt}</div><div><b>⏳ முடியும் நேரம்:</b> ${expTxt}</div>` : ``);
+    modal.classList.remove("hidden");
+  };
+
+  window.mjConfirmSendMasterNotif = async function () {
+    const btn = document.getElementById("btnConfirmSendMasterNotif");
+    const modal = document.getElementById("modalMasterNotifConfirm");
+    const d = _readNotifDraft();
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ அனுப்புகிறது..."; }
+    try {
+      await mjDb.collection("panchangam_years").doc("app_master_notification").set({
+        active: true,
+        type: d.type,
+        target: d.target,
+        title: d.title,
+        message: d.message,
+        expiresAt: d.expiresAt,
+        offerEveryQty: d.offerEveryQty,
+        offerFreeQty: d.offerFreeQty,
+        sentAt: new Date().toISOString()
+      });
+      if (modal) modal.classList.add("hidden");
+      if (typeof showToast === "function") showToast("📣 அறிவிப்பு & சலுகை அனைத்து நண்பர் ஆப்களுக்கும் அனுப்பப்பட்டது!", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ அறிவிப்பு அனுப்ப முடியவில்லை: " + (e.code || ""), "error");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✅ ஆம், அனுப்பு"; }
+    }
+  };
+
+  window.mjClearMasterNotif = async function () {
+    if (!confirm("தற்போது ஓடிக்கொண்டிருக்கும் அறிவிப்பை நண்பர் ஆப்பிலிருந்து நீக்கவா?")) return;
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      await mjDb.collection("panchangam_years").doc("app_master_notification").set({
+        active: false,
+        clearedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") showToast("🗑️ அறிவிப்பு நீக்கப்பட்டது!", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ நீக்க முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      if (typeof mjDb !== "undefined" && mjDb) {
+        mjDb.collection("panchangam_years").doc("app_master_notification").onSnapshot(function (doc) {
+          const badge = document.getElementById("badgeMasterNotifStatus");
+          if (!badge) return;
+          const d = (doc && doc.exists && doc.data()) ? doc.data() : null;
+          const isExp = d && d.expiresAt && Date.parse(d.expiresAt) <= Date.now();
+          if (d && d.active && !isExp) {
+            badge.className = "px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black";
+            badge.textContent = "🟢 நேரடி அறிவிப்பு: " + (d.title || "").slice(0, 28);
+          } else if (d && d.active && isExp) {
+            badge.className = "px-2.5 py-1 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black";
+            badge.textContent = "⏳ முந்தைய சலுகை முடிந்தது";
+          } else {
+            badge.className = "px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 text-[10px] font-black";
+            badge.textContent = "அறிவிப்பு இல்லை";
+          }
+        }, function () {});
+      }
+    }, 1250);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  window._mjChartPeriod = "week";   // day | week | month | year
+  window._mjChartMetric = "purchases"; // purchases | calculated
+
+  function _istDateStr(offsetDays) {
+    const dt = new Date(Date.now() + 330 * 60 * 1000 - (offsetDays || 0) * 86400000);
+    return dt.toISOString().slice(0, 10);
+  }
+
+  function _escH(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function _aggSeries(list, metric, period) {
+    const fieldName = metric === "purchases" ? "purchaseStatsDaily" : "chartStatsDaily";
+    const dailyTotals = {};
+    let fallbackTotal = 0;
+    (list || []).forEach(function (u) {
+      const m = (u && u[fieldName] && typeof u[fieldName] === "object") ? u[fieldName] : {};
+      Object.keys(m).forEach(function (k) {
+        const v = Number(m[k] || 0) || 0;
+        if (v > 0) dailyTotals[k] = (dailyTotals[k] || 0) + v;
+      });
+      if (metric === "purchases") fallbackTotal += (Number(u.totalChartsPurchased || 0) || 0);
+      else fallbackTotal += (Number(u.totalChartsCalculated || 0) || 0);
+    });
+
+    const buckets = [];
+    if (period === "day") {
+      // Compare Last 5 Days up to Today so "Day" view is visual & meaningful
+      for (let i = 4; i >= 0; i--) {
+        const k = _istDateStr(i);
+        const lbl = i === 0 ? "இன்று" : (i === 1 ? "நேற்று" : k.slice(5));
+        buckets.push({ label: lbl, value: dailyTotals[k] || 0 });
+      }
+    } else if (period === "week") {
+      for (let i = 6; i >= 0; i--) {
+        const k = _istDateStr(i);
+        buckets.push({ label: i === 0 ? "இன்று" : k.slice(5), value: dailyTotals[k] || 0 });
+      }
+    } else if (period === "month") {
+      // 4 Weekly buckets across last 28 days
+      for (let w = 3; w >= 0; w--) {
+        let sum = 0;
+        for (let d = w * 7; d < (w + 1) * 7; d++) {
+          sum += dailyTotals[_istDateStr(d)] || 0;
+        }
+        buckets.push({ label: w === 0 ? "இந்த வாரம்" : ((w + 1) + "வாரம் முன்"), value: sum });
+      }
+    } else {
+      // Last 12 months (YYYY-MM)
+      const nowIst = new Date(Date.now() + 330 * 60 * 1000);
+      const y0 = nowIst.getUTCFullYear();
+      const m0 = nowIst.getUTCMonth();
+      const mNames = ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"];
+      for (let i = 11; i >= 0; i--) {
+        const dt = new Date(Date.UTC(y0, m0 - i, 1));
+        const ym = dt.toISOString().slice(0, 7);
+        let sum = 0;
+        Object.keys(dailyTotals).forEach(function (k) {
+          if (k.startsWith(ym)) sum += dailyTotals[k];
+        });
+        buckets.push({ label: mNames[dt.getUTCMonth()], value: sum });
+      }
+    }
+    const periodSum = buckets.reduce(function (a, b) { return a + b.value; }, 0);
+    return { buckets: buckets, periodSum: periodSum, allTimeTotal: fallbackTotal };
+  }
+
+  function _renderSvgBarChart(buckets, colorHex) {
+    const maxV = Math.max(1, ...buckets.map(b => b.value));
+    const W = 360, H = 118, padL = 8, padR = 8, padT = 18, padB = 22;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const step = plotW / Math.max(1, buckets.length);
+    const barW = Math.max(12, Math.min(34, step * 0.62));
+    let bars = "";
+    buckets.forEach(function (b, idx) {
+      const h = Math.max(b.value > 0 ? 5 : 2, Math.round((b.value / maxV) * plotH));
+      const x = padL + idx * step + (step - barW) / 2;
+      const y = padT + (plotH - h);
+      const cx = x + barW / 2;
+      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h}" rx="4" fill="${b.value > 0 ? colorHex : 'rgba(255,255,255,0.16)'}" />`;
+      bars += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="900">${b.value}</text>`;
+      bars += `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">${_escH(b.label)}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-28 sm:h-32 overflow-visible"><line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.22)" stroke-width="1" />${bars}</svg>`;
+  }
+
+  window.mjSetMasterChartState = function (metric, period) {
+    if (metric) window._mjChartMetric = metric;
+    if (period) window._mjChartPeriod = period;
+    const box = document.getElementById("mjMasterPerfChartsBox");
+    if (box && window._mjLastMasterUsersList) {
+      box.innerHTML = window.mjBuildMasterPerfChartsHtml(window._mjLastMasterUsersList);
+    }
+  };
+
+  window.mjBuildMasterPerfChartsHtml = function (list) {
+    const users = list || [];
+    const metric = window._mjChartMetric || "purchases";
+    const period = window._mjChartPeriod || "week";
+    const res = _aggSeries(users, metric, period);
+    const barColor = metric === "purchases" ? "#34d399" : "#fbbf24";
+
+    // Compute Best Performers (Top 5) & Lowest / Inactive Performers (Bottom 5)
+    const scored = users.map(function (u) {
+      const purch = Number(u.totalChartsPurchased || 0) || 0;
+      const calc = Number(u.totalChartsCalculated || 0) || 0;
+      const cred = Number(u.chartCredits || 0) || 0;
+      return {
+        phone: String(u.phone || ""),
+        name: String(u.name || u.displayName || u.phone || "User"),
+        purch: purch,
+        calc: calc,
+        cred: cred,
+        score: purch * 10 + calc
+      };
+    });
+    const bestTop5 = scored.slice().sort(function (a, b) { return b.score - a.score || b.purch - a.purch; }).slice(0, 5);
+    const lowBottom5 = scored.slice().sort(function (a, b) { return a.score - b.score || a.purch - b.purch; }).slice(0, 5);
+    const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
+
+    const mBtn = (k, lbl) => `<button type="button" onclick="window.mjSetMasterChartState('${k}', null)" class="px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer ${metric === k ? 'bg-amber-400 text-slate-950 shadow' : 'bg-white/10 text-amber-100 hover:bg-white/20'}">${lbl}</button>`;
+    const pBtn = (k, lbl) => `<button type="button" onclick="window.mjSetMasterChartState(null, '${k}')" class="px-2 py-0.5 rounded-md text-[10px] font-black cursor-pointer ${period === k ? 'bg-emerald-500 text-white shadow' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">${lbl}</button>`;
+
+    const renderRow = (u, idx, isBest) => {
+      const ph = u.phone.replace(/'/g, "");
+      const badge = isBest ? medals[idx] : "📉";
+      const btnLbl = isBest ? "🏆 VIP Offer" : "💤 Offer";
+      const btnCls = isBest ? "bg-amber-400 hover:bg-amber-300 text-slate-950" : "bg-rose-500 hover:bg-rose-600 text-white";
+      return `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-black/25 border border-white/10 text-[10px]">
+        <div class="min-w-0 truncate">
+          <span class="font-black text-amber-200">${badge} ${_escH(u.name)}</span>
+          <span class="text-slate-300 ml-1">🛒${u.purch} • 🔮${u.calc} • 🪙${u.cred}</span>
+        </div>
+        <button type="button" onclick="if(typeof window.mjOpenMasterUserDetail==='function') window.mjOpenMasterUserDetail('${ph}')" class="shrink-0 px-2 py-0.5 rounded-md font-black text-[9px] cursor-pointer ${btnCls}">${btnLbl}</button>
+      </div>`;
+    };
+
+    return `
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1">${mBtn("purchases", "🛒 Purchases வரைபடம்")}${mBtn("calculated", "🔮 கணிப்புகள் வரைபடம்")}</div>
+        <div class="flex items-center gap-1">${pBtn("day", "நாள்")}${pBtn("week", "வாரம்")}${pBtn("month", "மாதம்")}${pBtn("year", "வருடம்")}</div>
+      </div>
+      <div class="p-2 rounded-xl bg-black/30 border border-white/10">
+        <div class="flex items-center justify-between text-[10px] font-black text-amber-200 mb-1">
+          <span>${metric === "purchases" ? "🛒 ஜாதக Purchases செயல்திறன்" : "🔮 ஜாதக கணிப்பு செயல்திறன்"}</span>
+          <span>காலகட்ட மொத்தம்: <b class="text-white">${res.periodSum}</b> (ஆல்-டைம்: ${res.allTimeTotal})</span>
+        </div>
+        ${_renderSvgBarChart(res.buckets, barColor)}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-400/40 space-y-1">
+          <div class="text-[10px] font-black text-emerald-300">🏆 Best Performers (அதிகம் வாங்கிய Top 5)</div>
+          ${bestTop5.length ? bestTop5.map((u, i) => renderRow(u, i, true)).join("") : '<div class="text-[10px] text-slate-300">தரவு இல்லை</div>'}
+        </div>
+        <div class="p-2 rounded-xl bg-rose-950/60 border border-rose-400/40 space-y-1">
+          <div class="text-[10px] font-black text-rose-300">📉 Lowest / Inactive Users (Bottom 5)</div>
+          ${lowBottom5.length ? lowBottom5.map((u, i) => renderRow(u, i, false)).join("") : '<div class="text-[10px] text-slate-300">தரவு இல்லை</div>'}
+        </div>
+      </div>`;
+  };
+
+  // Individual User Personal Offer Composer inside User Detail Modal
+  function _toLocalDtStr(ms) {
+    const dt = new Date(ms);
+    const pad = v => String(v).padStart(2, "0");
+    return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()) + "T" + pad(dt.getHours()) + ":" + pad(dt.getMinutes());
+  }
+
+  window.mjBuildIndividualOfferComposerHtml = function (u) {
+    const ph = String(u.phone || "").replace(/'/g, "");
+    const nm = String(u.name || "").replace(/'/g, "");
+    const po = (u && u.personalOffer && typeof u.personalOffer === "object") ? u.personalOffer : null;
+    const isActive = !!(po && po.active && (!po.expiresAt || Date.parse(po.expiresAt) > Date.now()));
+    const statusHtml = isActive
+      ? `<div class="p-2 rounded-xl bg-emerald-100 border border-emerald-400 text-[11px] font-black text-emerald-950">🟢 தற்போதைய தனி சலுகை: ${_escH(po.title || "")} ${po.offerEveryQty ? ('(' + po.offerEveryQty + '+' + (po.offerFreeQty || 0) + ' இலவசம்)') : ''} ${po.expiresAt ? ('• முடியும் நேரம்: ' + new Date(po.expiresAt).toLocaleString("ta-IN")) : ''}</div>`
+      : `<div class="text-[10px] font-bold text-slate-600">இந்தப் பயனருக்கு தற்போது தனி சலுகை எதுவும் இல்லை.</div>`;
+
+    return `
+      <div class="mt-2.5 p-3 rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50 to-white border-2 border-rose-300 space-y-2">
+        <div class="text-xs font-black text-rose-950">🎯 இந்தப் பயனருக்கு மட்டும் தனி சலுகை (Individual Offer)</div>
+        ${statusHtml}
+        <div class="flex flex-wrap gap-1 text-[10px]">
+          <button type="button" onclick="window.mjFillIndivOfferPreset('vip')" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-black cursor-pointer">🏆 VIP பாராட்டு (5+2 • 48மணி)</button>
+          <button type="button" onclick="window.mjFillIndivOfferPreset('winback')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black cursor-pointer">💤 மீண்டும் வாருங்கள் (3+1 • 24மணி)</button>
+          <button type="button" onclick="window.mjFillIndivOfferPreset('note')" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-black cursor-pointer">📢 தனிச் செய்தி</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+          <select id="selIndivOfferType" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white font-black text-slate-900">
+            <option value="purchase">🛒 Purchase தனி சலுகை</option>
+            <option value="general">📢 தனிச் செய்தி மட்டும்</option>
+          </select>
+          <input id="inpIndivOfferExpiry" type="datetime-local" value="${_toLocalDtStr(Date.now() + 24 * 3600 * 1000)}" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-black text-slate-900" />
+        </div>
+        <input id="inpIndivOfferTitle" type="text" placeholder="தலைப்பு: உதா - 🏆 உங்களுக்கான சிறப்பு 5+2 சலுகை!" class="w-full px-2.5 py-1.5 rounded-lg border border-rose-300 bg-white text-xs font-black text-slate-900" />
+        <textarea id="inpIndivOfferMsg" rows="2" placeholder="செய்தி: நீங்கள் தொடர்ந்து பயன்படுத்துவதற்கு நன்றி! 5 ஜாதக வரவு வாங்கினால் +2 இலவசம்." class="w-full px-2.5 py-1.5 rounded-lg border border-rose-300 bg-white text-xs font-bold text-slate-900"></textarea>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <label class="font-extrabold text-slate-800">📦 Qty: <input id="inpIndivOfferEvery" type="number" min="0" max="100" value="5" class="w-16 ml-1 px-2 py-1 rounded-lg border border-amber-300 text-center font-black bg-white" /></label>
+          <label class="font-extrabold text-slate-800">🎁 Free: <input id="inpIndivOfferFree" type="number" min="0" max="50" value="2" class="w-16 ml-1 px-2 py-1 rounded-lg border border-amber-300 text-center font-black bg-white" /></label>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <button type="button" onclick="window.mjSendIndividualOffer('${ph}','${nm}')" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-[11px] shadow cursor-pointer">🎁 தனி சலுகை அனுப்பு</button>
+          ${isActive ? `<button type="button" onclick="window.mjClearIndividualOffer('${ph}','${nm}')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-[11px] cursor-pointer">🗑️ நீக்கு</button>` : ''}
+        </div>
+      </div>`;
+  };
+
+  window.mjFillIndivOfferPreset = function (kind) {
+    const t = document.getElementById("selIndivOfferType");
+    const ttl = document.getElementById("inpIndivOfferTitle");
+    const msg = document.getElementById("inpIndivOfferMsg");
+    const ev = document.getElementById("inpIndivOfferEvery");
+    const fr = document.getElementById("inpIndivOfferFree");
+    const exp = document.getElementById("inpIndivOfferExpiry");
+    if (kind === "vip") {
+      if (t) t.value = "purchase";
+      if (ttl) ttl.value = "🏆 VIP சிறப்பு பாராட்டு! 5 வாங்கினால் +2 இலவசம்";
+      if (msg) msg.value = "முருகேசன் ஜோதிடம் தொடர்ந்து பயன்படுத்தும் உங்களுக்கு சிறப்பு VIP சலுகை! 5 ஜாதக வரவு வாங்கினால் +2 இலவசம் (மொத்தம் 7) உடனே சேரும்.";
+      if (ev) ev.value = "5";
+      if (fr) fr.value = "2";
+      if (exp) exp.value = _toLocalDtStr(Date.now() + 48 * 3600 * 1000);
+    } else if (kind === "winback") {
+      if (t) t.value = "purchase";
+      if (ttl) ttl.value = "🎁 உங்களுக்கான தனி சலுகை! 3 வாங்கினால் +1 இலவசம்";
+      if (msg) msg.value = "மீண்டும் வாருங்கள்! உங்களுக்கு மட்டும் 24 மணி நேர சிறப்பு சலுகை — 3 ஜாதக வரவு வாங்கினால் +1 இலவசம் (மொத்தம் 4).";
+      if (ev) ev.value = "3";
+      if (fr) fr.value = "1";
+      if (exp) exp.value = _toLocalDtStr(Date.now() + 24 * 3600 * 1000);
+    } else {
+      if (t) t.value = "general";
+      if (ttl) ttl.value = "📢 முருகேசன் ஜோதிடம் தனிச் செய்தி";
+      if (msg) msg.value = "";
+      if (ev) ev.value = "0";
+      if (fr) fr.value = "0";
+      if (exp) exp.value = "";
+    }
+  };
+
+  window.mjSendIndividualOffer = async function (phone, name) {
+    const type = document.getElementById("selIndivOfferType")?.value || "purchase";
+    const title = (document.getElementById("inpIndivOfferTitle")?.value || "").trim();
+    const message = (document.getElementById("inpIndivOfferMsg")?.value || "").trim();
+    const expRaw = (document.getElementById("inpIndivOfferExpiry")?.value || "").trim();
+    const expiresAt = expRaw ? new Date(expRaw).toISOString() : "";
+    const offerEveryQty = type === "purchase" ? Math.max(0, Math.min(100, parseInt(document.getElementById("inpIndivOfferEvery")?.value || "0", 10) || 0)) : 0;
+    const offerFreeQty = type === "purchase" ? Math.max(0, Math.min(50, parseInt(document.getElementById("inpIndivOfferFree")?.value || "0", 10) || 0)) : 0;
+    if (!title) {
+      if (typeof showToast === "function") showToast("⚠️ தனி சலுகை தலைப்பை உள்ளிடவும்!", "error");
+      return;
+    }
+    if (expiresAt && Date.parse(expiresAt) <= Date.now()) {
+      if (typeof showToast === "function") showToast("⚠️ சலுகை முடியும் நேரம் எதிர்கால நேரமாக இருக்க வேண்டும்!", "error");
+      return;
+    }
+    const summary = (name || phone) + " அவர்களுக்கு மட்டும் தனி சலுகை அனுப்பவா?\n\nதலைப்பு: " + title
+      + (type === "purchase" && offerEveryQty > 0 ? ("\nசலுகை: " + offerEveryQty + " + " + offerFreeQty + " இலவசம்") : "")
+      + (expiresAt ? ("\nமுடியும் நேரம்: " + new Date(expiresAt).toLocaleString("ta-IN")) : "");
+    if (!confirm(summary)) return;
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+        personalOffer: {
+          active: true,
+          type: type,
+          title: title,
+          message: message,
+          offerEveryQty: offerEveryQty,
+          offerFreeQty: offerFreeQty,
+          expiresAt: expiresAt,
+          sentAt: new Date().toISOString()
+        },
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") showToast("🎁 " + (name || phone) + " கணக்கிற்கு தனி சலுகை & மொபைல் அறிவிப்பு அனுப்பப்பட்டது!", "success");
+      if (typeof window.mjOpenMasterUserDetail === "function") {
+        setTimeout(function () { window.mjOpenMasterUserDetail(phone); }, 450);
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ தனி சலுகை அனுப்ப முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
+
+  window.mjClearIndividualOffer = async function (phone, name) {
+    if (!confirm((name || phone) + " அவர்களின் தனி சலுகையை நீக்கவா?")) return;
+    if (typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      await mjDb.collection("panchangam_years").doc("friend_user_" + phone).set({
+        personalOffer: { active: false, clearedAt: new Date().toISOString() },
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") showToast("🗑️ தனி சலுகை நீக்கப்பட்டது!", "success");
+      if (typeof window.mjOpenMasterUserDetail === "function") {
+        setTimeout(function () { window.mjOpenMasterUserDetail(phone); }, 450);
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ நீக்க முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
 })();
 </script>
 </body>

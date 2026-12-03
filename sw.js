@@ -1,4 +1,4 @@
-const MJ_CACHE_NAME = "murugesan-kaikanakku-v27-29";
+const MJ_CACHE_NAME = "murugesan-kaikanakku-v27-34";
 const MJ_PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -144,9 +144,16 @@ self.addEventListener("push", function(event) {
 
 self.addEventListener("notificationclick", function(event) {
   event.notification.close();
+  const openOffer = !!(event.notification && event.notification.data && event.notification.data.openOffer);
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(clientList) {
-      if (clientList.length > 0) return clientList[0].focus();
+      if (clientList.length > 0) {
+        const c = clientList[0];
+        if (openOffer && typeof c.postMessage === "function") {
+          try { c.postMessage({ type: "MJ_OPEN_OFFER_FROM_NOTIF" }); } catch (e) {}
+        }
+        return c.focus();
+      }
       return self.clients.openWindow("./index.html");
     })
   );
