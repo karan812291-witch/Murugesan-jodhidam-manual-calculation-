@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.50: Version synced to v27.50 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.51: Version synced to v27.51 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -792,7 +792,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.50</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.51</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1305,8 +1305,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.50) -->
-      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.50) -->
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.51) -->
+      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.51) -->
       <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -7593,16 +7593,76 @@
       throw new Error("jsPDF library not loaded");
     }
 
+    window.mjCancelBookPdfDownloadNow = function() {
+      window._mjCancelBookPdfDownload = true;
+      const lbl = document.getElementById("mjBookPdfProgTitle");
+      if (lbl) lbl.textContent = "🛑 ரத்து செய்கிறது...";
+    };
+
+    function _mjUpdateBookPdfOverlay(curPage, totalPages, pct, statusText, isDone) {
+      let card = document.getElementById("mjBookPdfLiveProgressCard");
+      if (!card) {
+        card = document.createElement("div");
+        card.id = "mjBookPdfLiveProgressCard";
+        card.className = "no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-[99998] w-[92vw] max-w-md rounded-2xl bg-gradient-to-r from-[#3b0711] via-[#5c0b1b] to-[#3b0711] text-white border-2 border-amber-400 shadow-2xl p-3.5 space-y-2";
+        document.body.appendChild(card);
+      }
+      const pClamped = Math.max(0, Math.min(100, Math.round(pct || 0)));
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div id="mjBookPdfProgTitle" class="text-xs sm:text-sm font-black text-amber-300 truncate">${statusText || "📥 ஜாதகப் புத்தகம் PDF பதிவிறக்கம்..."}</div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shrink-0">${pClamped}%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/20 overflow-hidden">
+          <div class="h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-150" style="width:${pClamped}%"></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-amber-100">
+          <span>📄 பக்கம் ${curPage} / ${totalPages}</span>
+          ${isDone
+            ? '<span class="text-emerald-300 font-black">✅ முடிந்தது!</span>'
+            : '<button type="button" onclick="window.mjCancelBookPdfDownloadNow()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] border border-rose-300 shadow cursor-pointer">❌ ரத்து செய் (Cancel)</button>'}
+        </div>`;
+    }
+
+    function _mjRemoveBookPdfOverlay(delayMs) {
+      const doRm = function() {
+        const c = document.getElementById("mjBookPdfLiveProgressCard");
+        if (c) c.remove();
+      };
+      if (delayMs > 0) setTimeout(doRm, delayMs);
+      else doRm();
+    }
+
     async function downloadJathagaPuthagamPDF() {
+      if (window._mjBookPdfBusy) {
+        showToast("⏳ ஏற்கனவே PDF பதிவிறக்கம் நடந்துகொண்டிருக்கிறது...", "info");
+        return;
+      }
       const element = _byId("puthagamBookContainer");
-      if (!element) return;
+      if (!element) {
+        showToast("⚠️ ஜாதகப் புத்தகம் தயாராக இல்லை! முதலில் '🔮 ஜாதகம் கணி' அழுத்தவும்.", "error");
+        return;
+      }
+      if (typeof IS_FRIEND_APP_MODE !== "undefined" && IS_FRIEND_APP_MODE && !isFriendOtpUnlockedCurrent) {
+        showToast("🔐 முதலில் பிறந்த தேதி & நேரம் போட்டு ஜாதகத்தைத் திறந்த பிறகு PDF பதிவிறக்கவும்!", "error");
+        const m = _byId("friendOtpLockModal");
+        if (m) m.classList.remove("hidden");
+        return;
+      }
       const wasHidden = element.classList.contains("hidden");
       if (wasHidden) element.classList.remove("hidden");
-      const pages = Array.from(element.querySelectorAll(".puthagam-page")).filter(function(p) {
+      let pages = Array.from(element.querySelectorAll(".puthagam-page")).filter(function(p) {
         return !p.classList.contains("hidden") && p.style.display !== "none";
       });
+      if (!pages.length && typeof calculateAndFillBook === "function") {
+        try { calculateAndFillBook(); } catch (e) {}
+        pages = Array.from(element.querySelectorAll(".puthagam-page")).filter(function(p) {
+          return !p.classList.contains("hidden") && p.style.display !== "none";
+        });
+      }
       if (!pages.length) {
         if (wasHidden) element.classList.add("hidden");
+        showToast("⚠️ முதலில் பிறந்த தேதி & நேரம் உள்ளிட்டு '🔮 ஜாதகம் கணி' அழுத்தவும்!", "error");
         return;
       }
 
@@ -7616,19 +7676,41 @@
       const origBtnBotHtml = btnBot ? btnBot.innerHTML : "";
       if (btn) btn.disabled = true;
       if (btnBot) btnBot.disabled = true;
+      window._mjBookPdfBusy = true;
+      window._mjCancelBookPdfDownload = false;
 
       try {
-        showToast(`⏳ ${pages.length}-பக்க ஜாதகப் புத்தகம் PDF தயாராகிறது... சற்று காத்திருக்கவும்`, "success");
+        _mjUpdateBookPdfOverlay(0, pages.length, 2, "📥 ஜாதகப் புத்தகம் PDF தயாராகிறது...", false);
         const pdf = await createBlankA4JsPdfInstance(pages[0]);
 
         for (let i = 0; i < pages.length; i++) {
-          const _progHtml = `<span>⏳</span><span>PDF பக்கம் ${i + 1} / ${pages.length}...</span>`;
+          if (window._mjCancelBookPdfDownload) {
+            if (wasHidden) element.classList.add("hidden");
+            if (btn) { btn.innerHTML = origBtnHtml; btn.disabled = false; }
+            if (btnBot) { btnBot.innerHTML = origBtnBotHtml; btnBot.disabled = false; }
+            window._mjBookPdfBusy = false;
+            _mjRemoveBookPdfOverlay(0);
+            showToast("🛑 PDF பதிவிறக்கம் ரத்து செய்யப்பட்டது!", "info");
+            return;
+          }
+          const pct = Math.round(((i + 1) / pages.length) * 100);
+          const _progHtml = `<span>⏳</span><span>PDF ${pct}% (${i + 1}/${pages.length})</span>`;
           if (btn) btn.innerHTML = _progHtml;
           if (btnBot) btnBot.innerHTML = _progHtml;
+          _mjUpdateBookPdfOverlay(i + 1, pages.length, pct, "📥 ஜாதகப் புத்தகம் PDF பதிவிறக்கம்...", false);
           const pageEl = pages[i];
           const canvas = await renderPageElementToCanvas(pageEl, 1.75);
+          if (window._mjCancelBookPdfDownload) {
+            canvas.width = 1; canvas.height = 1;
+            if (wasHidden) element.classList.add("hidden");
+            if (btn) { btn.innerHTML = origBtnHtml; btn.disabled = false; }
+            if (btnBot) { btnBot.innerHTML = origBtnBotHtml; btnBot.disabled = false; }
+            window._mjBookPdfBusy = false;
+            _mjRemoveBookPdfOverlay(0);
+            showToast("🛑 PDF பதிவிறக்கம் ரத்து செய்யப்பட்டது!", "info");
+            return;
+          }
           const imgData = canvas.toDataURL("image/jpeg", 0.92);
-          // Free canvas memory immediately so mobile devices never crash on 26 pages
           canvas.width = 1;
           canvas.height = 1;
           if (i > 0) {
@@ -7636,16 +7718,20 @@
           }
           pdf.setPage(i + 1);
           pdf.addImage(imgData, "JPEG", 0, 0, 210, 297, undefined, "FAST");
-          // Yield briefly to UI thread so progress counter updates smoothly
           await new Promise(function(r) { setTimeout(r, 15); });
         }
 
+        _mjUpdateBookPdfOverlay(pages.length, pages.length, 100, "✅ PDF சேமிக்கப்படுகிறது...", true);
         triggerDirectPdfBlobDownload(pdf, filename);
         if (wasHidden) element.classList.add("hidden");
         if (btn) { btn.innerHTML = origBtnHtml; btn.disabled = false; }
         if (btnBot) { btnBot.innerHTML = origBtnBotHtml; btnBot.disabled = false; }
+        window._mjBookPdfBusy = false;
+        _mjRemoveBookPdfOverlay(2800);
         showToast(`✅ ${filename} (${pages.length} பக்கங்கள்) நேரடியாக PDF பதிவிறக்கம் செய்யப்பட்டது!`, "success");
       } catch (err) {
+        window._mjBookPdfBusy = false;
+        _mjRemoveBookPdfOverlay(0);
         console.error("Direct PDF generation fallback:", err);
         try {
           if (typeof window.html2pdf === "function") {
@@ -12403,13 +12489,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.50) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.51) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.50)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.51)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -25252,7 +25338,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.50",
+      version: "v27.51",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26380,7 +26466,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.50) -->
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.51) -->
 <div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26827,7 +26913,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.50) -->
+<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.51) -->
 <div id="mjMasterFinanceModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-[#062920] via-slate-950 to-[#062920] text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26869,7 +26955,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const rv = Number(rm[k] || 0) || 0;
         const pv = Number(pm[k] || 0) || 0;
         dailyPurch[k] = (dailyPurch[k] || 0) + pv;
-        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.50 records
+        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.51 records
         dailyRev[k] = (dailyRev[k] || 0) + (rv > 0 ? rv : (pv * unitFee));
       });
     });
