@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.52: Version synced to v27.52 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.53: Version synced to v27.53 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -792,7 +792,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.52</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.53</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -963,7 +963,7 @@
 
 
       <!-- 🧮 நோட்புக் கைக்கணக்கு நேரடி பஞ்சாங்க திருத்தம் (Optional Manual Panchangam Override) -->
-      <details id="mjManualOverridePanel" class="mt-3 rounded-2xl border-2 border-violet-300 bg-violet-50/70 p-3 shadow-2xs">
+      <details id="mjManualOverridePanel" style="display:none !important;" class="hidden mt-3 rounded-2xl border-2 border-violet-300 bg-violet-50/70 p-3 shadow-2xs">
         <summary class="cursor-pointer font-extrabold text-xs sm:text-sm text-violet-950 flex flex-wrap items-center justify-between gap-2 select-none">
           <span>🧮 நோட்புக் கைக்கணக்கு நேரடி திருத்தம் (அச்சிட்ட பஞ்சாங்க நாழிகை / பாதசாரம் உள்ளீடு — விருப்பம்)</span>
           <span class="text-[11px] px-2 py-0.5 rounded-full bg-violet-700 text-white font-bold">100% நோட்புக் பொருத்தம்</span>
@@ -1305,8 +1305,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.52) -->
-      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.52) -->
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.53) -->
+      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.53) -->
       <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -7589,7 +7589,7 @@
                     if (pill.dataset.mjShifted) return;
                     pill.dataset.mjShifted = "1";
                     const wrap = clonedDoc.createElement("span");
-                    wrap.style.cssText = "position:relative;top:-5px;display:inline-block;line-height:1.3;";
+                    wrap.style.cssText = "position:relative;top:-8px;display:inline-block;line-height:1.3;";
                     while (pill.firstChild) wrap.appendChild(pill.firstChild);
                     pill.appendChild(wrap);
                   });
@@ -7598,7 +7598,7 @@
                     hdr.dataset.mjShifted = "1";
                     Array.from(hdr.children).forEach(function (ch) {
                       ch.style.position = "relative";
-                      ch.style.top = "-3px";
+                      ch.style.top = "-5px";
                     });
                   });
                 } catch (cssErr) {}
@@ -12541,13 +12541,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.52) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.53) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.52)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.53)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -16118,9 +16118,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            btnWrap.innerHTML = `<button type="button" onclick="mjOpenQuickDasaModal()" class="px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-500 text-[#6b0f22] font-extrabold text-[11px] shadow-2xs cursor-pointer">⏳ அச்சு பஞ்சாங்க நட்சத்திர முடிவு உள்ளிட (தசா இருப்பு)</button>`;
-            const first = pg.firstElementChild;
-            if (first) pg.insertBefore(btnWrap, first);
+            // Removed Achu Panchangam quick-dasa button per user request (v27.53)
           }
         });
       }
@@ -25390,7 +25388,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.52",
+      version: "v27.53",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26518,7 +26516,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.52) -->
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.53) -->
 <div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26965,7 +26963,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.52) -->
+<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.53) -->
 <div id="mjMasterFinanceModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-[#062920] via-slate-950 to-[#062920] text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -27007,7 +27005,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const rv = Number(rm[k] || 0) || 0;
         const pv = Number(pm[k] || 0) || 0;
         dailyPurch[k] = (dailyPurch[k] || 0) + pv;
-        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.52 records
+        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.53 records
         dailyRev[k] = (dailyRev[k] || 0) + (rv > 0 ? rv : (pv * unitFee));
       });
     });
