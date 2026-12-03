@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.36: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.41: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -769,7 +769,7 @@
 
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[999999] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="no-print fixed bottom-20 right-3 z-[999999] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- நண்பர் ஆப் — ஒவ்வொரு முறை தேதி / நேரம் மாற்றும்போதும் மாறும் குறியீடு மற்றும் ரகசிய எண் பாதுகாப்புத் திரை -->
   <div id="friendOtpLockModal" class="no-print fixed inset-0 z-50 bg-gradient-to-br from-[#091224]/95 via-[#13294b]/95 to-[#070f1e]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -871,7 +871,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.36</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.41</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -12156,13 +12156,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.36) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.41) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.36)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.41)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -17371,7 +17371,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                ⚠️ முக்கிய அறிவிப்பு: தவறுதலாக பிறந்த தேதி / நேரத்தை மாற்றி ஜாதக வரவு எண்ணிக்கை (Count) குறைந்துவிட்டால் நிர்வாகம் பொறுப்பல்ல. தேதி, நேரத்தை உறுதி செய்த பிறகே ஜாதகம் திறக்கவும்.
              </div>`
           : ``;
-        const _walletUseHtml = (serviceKey === "jathagam" && _wObj.credits > 0)
+        const _postTrialBannerHtml = (serviceKey === "jathagam" && _wObj.credits <= 0 && _wObj.purchased <= 0 && (_wObj.trialGranted || 0) > 0)
+          ? `<div class="mb-2 p-2.5 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-500 text-center space-y-1 shadow-sm">
+               <div class="text-xs font-black text-amber-950">🎉 உங்கள் ${_wObj.trialGranted} இலவச சோதனைக் கணக்குகள் நிறைவடைந்தன!</div>
+               <div class="text-[11px] font-bold text-slate-800">துல்லியம் பிடித்திருந்தால் கீழே உள்ள <b>🎁 10+1, 20+2 இலவச சலுகையில்</b> வரவு சேர்த்து தடையின்றித் தொடருங்கள்!</div>
+             </div>`
+          : ``;
+        const _walletUseHtml = _postTrialBannerHtml + ((serviceKey === "jathagam" && _wObj.credits > 0)
           ? `<div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100 border-2 border-emerald-500 shadow-md space-y-2 text-center">
                <div class="text-xs font-black text-emerald-950">🪙 உங்கள் ஜாதக வரவு இருப்பு: <span class="text-base text-emerald-700">${_wObj.credits}</span> <span class="text-[10px] text-slate-600">(வாங்கியது: ${_wObj.purchased} • பயன்படுத்தியது: ${_wObj.used})</span></div>
                <button id="btnMjUseWalletCredit" type="button" onclick="window.mjUseWalletCreditForCurrentChart()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-105 text-white font-black text-xs sm:text-sm shadow-md border-2 border-emerald-300 cursor-pointer transition">
@@ -17379,11 +17385,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                </button>
                <div id="mjWalletInlineErr" class="hidden p-2 rounded-xl bg-rose-600 text-white text-[11px] font-black"></div>
              </div>`
-          : ``;
+          : ``);
 
-        const _offerBannerHtml = (serviceKey === "jathagam" && _bInfo.enabled && _bInfo.freeQty > 0)
+        const _offerBannerHtml = (serviceKey === "jathagam" && (_bInfo.isFlashOffer || (_bInfo.enabled && _bInfo.freeQty > 0)))
           ? `<div class="px-2.5 py-1.5 rounded-xl ${_bInfo.isFlashOffer ? 'bg-rose-600/90 border-2 border-amber-300 shadow' : 'bg-amber-400/20 border border-amber-300/70'} text-[11px] font-black text-amber-100 space-y-0.5">
-               <div>${_bInfo.isFlashOffer ? '🔥 நேரடி Flash சலுகை' : '🎁 சிறப்பு சலுகை'}: ஒவ்வொரு ${_bInfo.everyQty} ஜாதகத்திற்கும் +${_bInfo.freeQty} இலவசம்! (${_bInfo.everyQty}→${_bInfo.everyQty + _bInfo.freeQty}, ${_bInfo.everyQty * 2}→${(_bInfo.everyQty * 2) + (_bInfo.freeQty * 2)})</div>
+               ${_bInfo.isFlashOffer
+                 ? `<div>${_bInfo.isPersonalOffer ? '🏆 உங்களுக்கான தனி சலுகை' : '🔥 நேரடி Flash சலுகை'}: குறைந்தது ${_bInfo.offerMinQty}+ வாங்கினால் கூடுதல் +${_bInfo.offerFreeQty} இலவசம்! ${_bInfo.freeQty > 0 ? `(வழக்கமான ${_bInfo.everyQty}+${_bInfo.freeQty} உடன் சேரும்: ${_bInfo.offerMinQty}→${_bInfo.offerMinQty + _bInfo.offerFreeQty}, 10→${10 + window.mjCalcWalletBonus(10).bonus}, 20→${20 + window.mjCalcWalletBonus(20).bonus})` : ''}</div>`
+                 : `<div>🎁 சிறப்பு சலுகை: ஒவ்வொரு ${_bInfo.everyQty} ஜாதகத்திற்கும் +${_bInfo.freeQty} இலவசம்! (${_bInfo.everyQty}→${_bInfo.everyQty + _bInfo.freeQty}, ${_bInfo.everyQty * 2}→${(_bInfo.everyQty * 2) + (_bInfo.freeQty * 2)})</div>`}
                ${_bInfo.isFlashOffer && _bInfo.expiresAt ? '<div class="mj-live-offer-countdown text-amber-300 text-[11px] font-black">⏳ சலுகை நேரம் கணக்கிடுகிறது...</div>' : ''}
              </div>`
           : ``;
@@ -19788,7 +19796,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 credits: Number(d.chartCredits || 0) || 0,
                 purchased: Number(d.totalChartsPurchased || 0) || 0,
                 used: Number(d.usedChartsCount || 0) || 0,
-                totalCalc: Number(d.totalChartsCalculated || 0) || 0
+                totalCalc: Number(d.totalChartsCalculated || 0) || 0,
+                trialGranted: Number(d.welcomeTrialGranted || 0) || 0
               };
               window._mjPersonalOffer = (d.personalOffer && typeof d.personalOffer === "object") ? d.personalOffer : null;
               if (typeof window.mjRenderFloatNotif === "function") window.mjRenderFloatNotif();
@@ -20077,11 +20086,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 + '  </div>'
                 + (function () {
                     const bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(10) : { enabled: true, everyQty: 10, freeQty: 1, isFlashOffer: false };
-                    const offerTxt = (bi.enabled && bi.freeQty > 0)
-                      ? (bi.isFlashOffer
-                          ? ('🔥 ' + bi.everyQty + '+' + bi.freeQty + ' இலவச Flash சலுகை!')
-                          : ('🎁 ' + bi.everyQty + '+' + bi.freeQty + ', ' + (bi.everyQty * 2) + '+' + (bi.freeQty * 2) + ' இலவசம்!'))
-                      : '⚡ உடனடி Recharge';
+                    const offerTxt = bi.isFlashOffer
+                      ? ((bi.isPersonalOffer ? '🏆 தனி சலுகை: ' : '🔥 ') + bi.offerMinQty + '+ வாங்கினால் +' + bi.offerFreeQty + ' கூடுதல் இலவசம்!')
+                      : ((bi.enabled && bi.freeQty > 0)
+                          ? ('🎁 ' + bi.everyQty + '+' + bi.freeQty + ', ' + (bi.everyQty * 2) + '+' + (bi.freeQty * 2) + ' இலவசம்!')
+                          : '⚡ உடனடி Recharge');
                     return '  <div class="pt-1">'
                       + '    <button type="button" onclick="window.mjOpenWalletRechargeModal()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:brightness-105 active:scale-[0.98] text-white text-xs font-black border-2 border-amber-300 shadow-md cursor-pointer transition">'
                       + '      🪙 ஜாதக வரவு வாங்கு / Recharge (' + offerTxt + ') →'
@@ -20323,10 +20332,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 verifyCode: verifyCode,
                 appCode: APP_CODE,
                 deviceToken: _myDevTok,
-                deviceLabel: _myDevLbl
+                deviceLabel: _myDevLbl,
+                deviceHash: (typeof window.mjGetStableDeviceFingerprintHash === "function") ? window.mjGetStableDeviceFingerprintHash() : ""
               })
             });
             const vj = await vr.json().catch(function () { return {}; });
+            if (vr.ok && vj.ok && Number(vj.trialGranted || 0) > 0) {
+              setTimeout(function () {
+                if (typeof showToast === "function") {
+                  showToast("🎉 வரவேற்கிறோம்! உங்களுக்கு " + vj.trialGranted + " இலவச ஜாதக சோதனை வரவுகள் சேர்க்கப்பட்டுவிட்டன!", "success");
+                }
+              }, 700);
+            }
             if (!vr.ok || !vj.ok) {
               showErr("❌ தவறான அல்லது காலாவதியான OTP! சரியான 6-இலக்க எண்ணை உள்ளிடவும் அல்லது மீண்டும் OTP அனுப்பவும்.");
               if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ OTP சரிபார்த்து கணக்கு தொடங்கு (Verify & Sign Up)"; }
@@ -25075,7 +25092,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.36",
+      version: "v27.41",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25334,35 +25351,33 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
   window.mjCalcWalletBonus = function (qtyVal) {
     const paid = Math.max(1, Math.min(200, parseInt(qtyVal, 10) || 1));
-    const flash = window.mjGetActiveFlashOffer();
-    if (flash && flash.type === "purchase" && Number(flash.offerEveryQty) >= 1 && Number(flash.offerFreeQty) >= 1) {
-      const fe = Math.min(100, parseInt(flash.offerEveryQty, 10) || 5);
-      const ff = Math.min(50, parseInt(flash.offerFreeQty, 10) || 1);
-      const bonus = Math.floor(paid / fe) * ff;
-      return {
-        paid: paid,
-        bonus: bonus,
-        total: paid + bonus,
-        enabled: true,
-        everyQty: fe,
-        freeQty: ff,
-        isFlashOffer: true,
-        expiresAt: flash.expiresAt || ""
-      };
-    }
     const cfg = window._mjWalletBonusCfg || { enabled: true, everyQty: 10, freeQty: 1 };
-    const bonus = (cfg.enabled && cfg.everyQty > 0 && cfg.freeQty > 0)
+    const baseBonus = (cfg.enabled && cfg.everyQty > 0 && cfg.freeQty > 0)
       ? Math.floor(paid / cfg.everyQty) * cfg.freeQty
       : 0;
+
+    const flash = (typeof window.mjGetActiveFlashOffer === "function") ? window.mjGetActiveFlashOffer() : null;
+    const hasOffer = !!(flash && flash.type === "purchase" && Number(flash.offerEveryQty) >= 1 && Number(flash.offerFreeQty) >= 1);
+    const offerMinQty = hasOffer ? Math.min(100, parseInt(flash.offerEveryQty, 10) || 5) : 0;
+    const offerFreeQty = hasOffer ? Math.min(50, parseInt(flash.offerFreeQty, 10) || 1) : 0;
+    // Minimum requirement check: ONLY applies if paid >= offerMinQty, added ONCE on top of regular 10+1 bonus!
+    const offerBonus = (hasOffer && paid >= offerMinQty) ? offerFreeQty : 0;
+    const bonus = baseBonus + offerBonus;
+
     return {
       paid: paid,
+      baseBonus: baseBonus,
+      offerBonus: offerBonus,
       bonus: bonus,
       total: paid + bonus,
-      enabled: !!cfg.enabled,
+      enabled: !!(cfg.enabled || hasOffer),
       everyQty: cfg.everyQty,
       freeQty: cfg.freeQty,
-      isFlashOffer: false,
-      expiresAt: ""
+      isFlashOffer: hasOffer,
+      isPersonalOffer: !!(hasOffer && flash.isPersonalOffer),
+      offerMinQty: offerMinQty,
+      offerFreeQty: offerFreeQty,
+      expiresAt: hasOffer ? (flash.expiresAt || "") : ""
     };
   };
 
@@ -25478,13 +25493,16 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.36) -->
-<div id="mjFloatNotifWrap" class="fixed bottom-5 right-4 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
-  <div id="mjFloatNotifPill" onclick="window.mjHandleFloatNotifClick()" class="pointer-events-auto max-w-[235px] px-3 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl cursor-pointer active:scale-95 transition">
-    <div id="mjFloatNotifPillTitle" class="text-[11px] font-black text-amber-300 leading-tight truncate">🔔 புதிய அறிவிப்பு</div>
-    <div id="mjFloatNotifPillTimer" class="text-[10px] font-extrabold text-white leading-tight mt-0.5 hidden"></div>
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.41) -->
+<div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
+  <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
+    <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
+      <div id="mjFloatNotifPillTitle" class="text-[11px] font-black text-amber-300 leading-tight truncate">🔔 புதிய அறிவிப்பு</div>
+      <div id="mjFloatNotifPillTimer" class="text-[10px] font-extrabold text-white leading-tight mt-0.5 hidden"></div>
+    </div>
+    <button type="button" onclick="event.stopPropagation(); document.getElementById('mjFloatNotifPill')?.classList.add('hidden');" aria-label="Hide label" class="shrink-0 w-4 h-4 rounded-full bg-white/15 hover:bg-white/30 text-[9px] font-black text-amber-100 flex items-center justify-center cursor-pointer">✕</button>
   </div>
-  <button id="mjFloatNotifBtn" type="button" onclick="window.mjHandleFloatNotifClick()" aria-label="Master Notification" class="pointer-events-auto relative w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-white border-[3px] border-white shadow-[0_8px_28px_rgba(225,29,72,0.55)] flex items-center justify-center text-2xl cursor-pointer hover:scale-105 active:scale-95 transition">
+  <button id="mjFloatNotifBtn" type="button" onclick="window.mjHandleFloatNotifClick()" aria-label="Master Notification" class="pointer-events-auto relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-white border-[3px] border-white shadow-[0_8px_24px_rgba(225,29,72,0.5)] flex items-center justify-center text-xl sm:text-2xl cursor-pointer hover:scale-105 active:scale-95 transition">
     <span id="mjFloatNotifIcon">🔔</span>
     <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 border-2 border-white text-[10px] font-black text-white flex items-center justify-center animate-bounce">1</span>
   </button>
@@ -25789,7 +25807,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 (function () {
   window.mjOpenWalletRechargeModal = function () {
     const bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(10) : { enabled: true, everyQty: 10, freeQty: 1, isFlashOffer: false };
-    window._mjSelectedPayQty = bi.isFlashOffer ? (bi.everyQty || 5) : 10;
+    window._mjSelectedPayQty = bi.isFlashOffer ? (bi.offerMinQty || 5) : 10;
     const tEl = document.getElementById("mjOfferPurchaseTitle");
     const mEl = document.getElementById("mjOfferPurchaseMsg");
     const barEl = document.getElementById("mjOfferPurchaseTimerBar");
@@ -25816,6 +25834,40 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (typeof window.mjRefreshOfferPurchaseBody === "function") window.mjRefreshOfferPurchaseBody();
     const modal = document.getElementById("modalMjOfferPurchase");
     if (modal) modal.classList.remove("hidden");
+  };
+})();
+</script>
+
+<script>
+(function () {
+  function _fnv1a(str) {
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return ((h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)).replace(/[^a-z0-9]/g, "");
+  }
+
+  window.mjGetStableDeviceFingerprintHash = function () {
+    try {
+      const tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || "") : "";
+      const scr = (typeof screen !== "undefined") ? (screen.width + "x" + screen.height + "x" + (screen.colorDepth || 0)) : "";
+      const dpr = (typeof window !== "undefined" && window.devicePixelRatio) ? String(Math.round(window.devicePixelRatio * 100)) : "";
+      const nav = (typeof navigator !== "undefined") ? navigator : {};
+      const hwSig = [
+        scr, dpr, tz,
+        nav.platform || "",
+        nav.hardwareConcurrency || "",
+        nav.deviceMemory || "",
+        nav.maxTouchPoints || "",
+        nav.language || ""
+      ].join("|");
+      return "dev_" + _fnv1a("MJ_DEV_FP_V1|" + hwSig);
+    } catch (e) {
+      return "";
+    }
   };
 })();
 </script>
