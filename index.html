@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.34: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.36: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -871,7 +871,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.34</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.36</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -12156,13 +12156,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.34) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.36) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.34)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.36)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -17417,7 +17417,17 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               : `${_curQty} ஜாதக வரவு (₹${_totalPackAmt}) உடனே சேர் →`)
           : `₹${_totalPackAmt} செலுத்தி உடனே திறக்க →`;
 
-        const gatewayBtnHtml = _walletUseHtml + (_canAutoRzp
+        const _showPackCard = _canAutoRzp || (serviceKey === "jathagam");
+        const _payActionHtml = _canAutoRzp
+          ? `<button id="btnMjAutoPay_${serviceKey}" type="button" onclick="window.mjStartCashfreeAutoPay('${serviceKey}', ${amt})" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 active:scale-[0.98] text-slate-950 font-black text-sm sm:text-base shadow-[0_6px_20px_rgba(251,191,36,0.45)] flex items-center justify-center gap-2 border-2 border-white/80 cursor-pointer transition">
+               <span>⚡</span>
+               <span id="lblMjPayBtnTxt_${serviceKey}">${_payBtnTxt}</span>
+             </button>`
+          : `<div class="p-2.5 rounded-xl bg-white/15 border border-amber-300/60 text-[11px] font-black text-amber-200">
+               ℹ️ ${amt <= 0 ? 'தற்போது கட்டணம் ₹0 (இலவசம்) — Master கட்டணம் அமைத்ததும் நேரடி UPI / Razorpay Recharge இயங்கும்.' : 'கீழே உள்ள UPI QR மூலம் செலுத்தி 7418609681 எண்ணில் தொடர்பு கொள்ளவும்.'}
+             </div>`;
+
+        const gatewayBtnHtml = _walletUseHtml + (_showPackCard
           ? `<div class="rounded-2xl p-3.5 text-white shadow-xl border-2 border-amber-400 space-y-2.5 text-center" style="background:linear-gradient(135deg,#064e3b 0%,#047857 52%,#065f46 100%);">
                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tracking-wide shadow">⚡ உடனடி திறப்பு &amp; ஜாதக வரவு Recharge</div>
                <div class="flex flex-wrap items-baseline justify-center gap-1.5">
@@ -17431,10 +17441,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                  <span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/25">Paytm</span>
                  <span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/25">UPI / Card</span>
                </div>
-               <button id="btnMjAutoPay_${serviceKey}" type="button" onclick="window.mjStartCashfreeAutoPay('${serviceKey}', ${amt})" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 active:scale-[0.98] text-slate-950 font-black text-sm sm:text-base shadow-[0_6px_20px_rgba(251,191,36,0.45)] flex items-center justify-center gap-2 border-2 border-white/80 cursor-pointer transition">
-                 <span>⚡</span>
-                 <span id="lblMjPayBtnTxt_${serviceKey}">${_payBtnTxt}</span>
-               </button>
+               ${_payActionHtml}
                <div id="mjPayInlineErr_${serviceKey}" class="hidden p-2 rounded-xl bg-rose-600 text-white text-[11px] font-black border border-rose-200 shadow"></div>
                <div class="text-[10px] font-bold text-emerald-100/95 leading-snug">
                  ✅ 2 வினாடியில் தானாகச் சேரும் • OTP தேவையில்லை • பல ஜாதக Pack எடுத்தால் ஒவ்வொரு முறையும் Pay பண்ணத் தேவையில்லை!
@@ -20067,7 +20074,20 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 + '    <span class="text-indigo-900">வாங்கியது: <b>' + w.purchased + '</b></span>'
                 + '    <span class="text-slate-400">|</span>'
                 + '    <span class="text-amber-900">பயன்படுத்தியது: <b>' + w.used + '</b></span>'
-                + '  </div>';
+                + '  </div>'
+                + (function () {
+                    const bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(10) : { enabled: true, everyQty: 10, freeQty: 1, isFlashOffer: false };
+                    const offerTxt = (bi.enabled && bi.freeQty > 0)
+                      ? (bi.isFlashOffer
+                          ? ('🔥 ' + bi.everyQty + '+' + bi.freeQty + ' இலவச Flash சலுகை!')
+                          : ('🎁 ' + bi.everyQty + '+' + bi.freeQty + ', ' + (bi.everyQty * 2) + '+' + (bi.freeQty * 2) + ' இலவசம்!'))
+                      : '⚡ உடனடி Recharge';
+                    return '  <div class="pt-1">'
+                      + '    <button type="button" onclick="window.mjOpenWalletRechargeModal()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:brightness-105 active:scale-[0.98] text-white text-xs font-black border-2 border-amber-300 shadow-md cursor-pointer transition">'
+                      + '      🪙 ஜாதக வரவு வாங்கு / Recharge (' + offerTxt + ') →'
+                      + '    </button>'
+                      + '  </div>';
+                  })();
             })()
           + '  <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[10px] font-bold text-slate-600">'
           + '    <span>📱 ' + escapeHtml(user.phone) + '</span>'
@@ -25055,7 +25075,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.34",
+      version: "v27.36",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25458,7 +25478,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.34) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.36) -->
 <div id="mjFloatNotifWrap" class="fixed bottom-5 right-4 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" onclick="window.mjHandleFloatNotifClick()" class="pointer-events-auto max-w-[235px] px-3 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl cursor-pointer active:scale-95 transition">
     <div id="mjFloatNotifPillTitle" class="text-[11px] font-black text-amber-300 leading-tight truncate">🔔 புதிய அறிவிப்பு</div>
@@ -25762,6 +25782,41 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     }
     setTimeout(window.mjSyncMobileNotifBtn, 900);
   });
+})();
+</script>
+
+<script>
+(function () {
+  window.mjOpenWalletRechargeModal = function () {
+    const bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(10) : { enabled: true, everyQty: 10, freeQty: 1, isFlashOffer: false };
+    window._mjSelectedPayQty = bi.isFlashOffer ? (bi.everyQty || 5) : 10;
+    const tEl = document.getElementById("mjOfferPurchaseTitle");
+    const mEl = document.getElementById("mjOfferPurchaseMsg");
+    const barEl = document.getElementById("mjOfferPurchaseTimerBar");
+    const n = (typeof window.mjGetActiveFlashOffer === "function") ? window.mjGetActiveFlashOffer() : null;
+    if (tEl) {
+      tEl.textContent = (n && n.type === "purchase" && n.title)
+        ? ("🎁 " + n.title)
+        : "🪙 ஜாதக வரவு Recharge & சலுகைகள்";
+    }
+    if (mEl) {
+      mEl.textContent = (n && n.type === "purchase" && n.message)
+        ? n.message
+        : (bi.enabled && bi.freeQty > 0
+            ? ("🎁 சிறப்பு சலுகை: " + bi.everyQty + " வாங்கினால் +" + bi.freeQty + " இலவசம், " + (bi.everyQty * 2) + " வாங்கினால் +" + (bi.freeQty * 2) + " இலவசம்!")
+            : "பல ஜாதகங்களுக்கு ஒரே முறை வரவு சேர்த்து 1-tap-இல் பயன்படுத்தலாம்.");
+    }
+    if (barEl) {
+      if (n && n.type === "purchase" && n.expiresAt && Date.parse(n.expiresAt) > Date.now()) {
+        barEl.classList.remove("hidden");
+      } else {
+        barEl.classList.add("hidden");
+      }
+    }
+    if (typeof window.mjRefreshOfferPurchaseBody === "function") window.mjRefreshOfferPurchaseBody();
+    const modal = document.getElementById("modalMjOfferPurchase");
+    if (modal) modal.classList.remove("hidden");
+  };
 })();
 </script>
 </body>

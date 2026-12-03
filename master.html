@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.34: Version synced to v27.34 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.36: Version synced to v27.36 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.34</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.36</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1304,8 +1304,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.34) -->
-      <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50 to-white border-2 border-rose-400 space-y-3">
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.36) -->
+      <div id="mjMasterNotifComposerCard" class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50 to-white border-2 border-rose-400 space-y-3 transition-all duration-300">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-xs sm:text-sm font-black text-rose-950">📣 பயனர்களுக்கு அறிவிப்பு &amp; நேரடி Flash சலுகை அனுப்பு</div>
@@ -12321,13 +12321,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.34) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.36) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.34)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.36)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -20355,8 +20355,12 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         return modal;
       }
 
+      window.mjGetMasterUsersList = function () { return _usersList || []; };
       function renderUsersList() {
-        if (typeof window.mjRenderMasterOverallStats === "function") window.mjRenderMasterOverallStats(_usersList);
+        window._mjLastMasterUsersList = _usersList || [];
+        try {
+          if (typeof window.mjRenderMasterOverallStats === "function") window.mjRenderMasterOverallStats(_usersList);
+        } catch (e) {}
         const box = document.getElementById("mjMasterFriendUsersList");
         const countEl = document.getElementById("mjMasterUsersCountBadge");
         if (!box) return;
@@ -20593,6 +20597,45 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         btn.className = "px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 border-2 border-indigo-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition";
         btn.innerHTML = '<span>👥</span><span>நண்பர் பயனர்கள்</span><span id="mjTopFriendUsersCount" class="px-1.5 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-black">0</span>';
         anchor.parentElement.appendChild(btn);
+
+        if (!document.getElementById("btnTabMasterPerfCharts")) {
+          const cbtn = document.createElement("button");
+          cbtn.id = "btnTabMasterPerfCharts";
+          cbtn.type = "button";
+          cbtn.onclick = function () {
+            startListener();
+            if (typeof window.mjOpenMasterPerfChartsModal === "function") window.mjOpenMasterPerfChartsModal();
+          };
+          cbtn.className = "px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition";
+          cbtn.innerHTML = '<span>📊</span><span>செயல்திறன் வரைபடம்</span>';
+          anchor.parentElement.appendChild(cbtn);
+        }
+
+        if (!document.getElementById("btnTabMasterSendNotif")) {
+          const nbtn = document.createElement("button");
+          nbtn.id = "btnTabMasterSendNotif";
+          nbtn.type = "button";
+          nbtn.onclick = function () {
+            if (typeof switchMainAppTab === "function") {
+              try { switchMainAppTab("masterotp"); } catch (e) {}
+            }
+            const tabBtn = document.getElementById("btnTabMasterOtpView");
+            if (tabBtn && typeof tabBtn.click === "function") {
+              try { tabBtn.click(); } catch (e) {}
+            }
+            setTimeout(function () {
+              const card = document.getElementById("mjMasterNotifComposerCard");
+              if (card) {
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+                card.classList.add("ring-4", "ring-amber-400");
+                setTimeout(function () { card.classList.remove("ring-4", "ring-amber-400"); }, 1800);
+              }
+            }, 180);
+          };
+          nbtn.className = "px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-950 border-2 border-rose-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-2 cursor-pointer transition";
+          nbtn.innerHTML = '<span>📣</span><span>அறிவிப்பு அனுப்பு</span>';
+          anchor.parentElement.appendChild(nbtn);
+        }
       }
 
       if (document.readyState === "loading") {
@@ -25110,7 +25153,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.34",
+      version: "v27.36",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25376,11 +25419,11 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-sky-200">🗓️ இந்த மாதம்</div><div class="text-base font-black text-white">' + sumMonth + '</div></div>'
       + '    <div class="p-1.5 rounded-xl bg-white/10 border border-white/15"><div class="text-[9px] font-bold text-rose-200">🏆 வருடம் / மொத்தம்</div><div class="text-base font-black text-amber-300">' + sumYear + ' / ' + sumAll + '</div></div>'
       + '  </div>'
-      + '  <div id="mjMasterPerfChartsBox" class="pt-2 border-t border-white/15 space-y-2.5">'
-      + (typeof window.mjBuildMasterPerfChartsHtml === "function" ? window.mjBuildMasterPerfChartsHtml(list) : "")
-      + '  </div>'
       + '</div>';
-    window._mjLastMasterUsersList = list || [];
+    window._mjLastMasterUsersList = users || [];
+    if (typeof window.mjRefreshDedicatedPerfChartsModal === "function") {
+      try { window.mjRefreshDedicatedPerfChartsModal(users || []); } catch (e) {}
+    }
   };
 
   window.mjBuildMasterUserWalletStatsHtml = function (u) {
@@ -26018,6 +26061,69 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       if (typeof showToast === "function") showToast("⚠️ நீக்க முடியவில்லை: " + (e.code || ""), "error");
     }
   };
+})();
+</script>
+
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.36) -->
+<div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
+    <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-amber-300">📊 ஆப் செயல்திறன் வரைபடம் &amp; Best / Lowest Performers</h3>
+        <p class="text-[11px] font-bold text-slate-300">நாள், வாரம், மாதம், வருடம் வாரியாக Purchases &amp; ஜாதக கணிப்பு வரைபடங்கள்</p>
+      </div>
+      <button type="button" onclick="document.getElementById('mjMasterPerfChartsModal').classList.add('hidden')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-black cursor-pointer">✕ மூடு</button>
+    </div>
+    <div id="mjMasterPerfChartsBox" class="overflow-y-auto pr-1 space-y-3"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.mjRefreshDedicatedPerfChartsModal = function (usersList) {
+    const box = document.getElementById("mjMasterPerfChartsBox");
+    if (!box) return;
+    const list = usersList || (typeof window.mjGetMasterUsersList === "function" ? window.mjGetMasterUsersList() : (window._mjLastMasterUsersList || []));
+    window._mjLastMasterUsersList = list;
+    if (typeof window.mjBuildMasterPerfChartsHtml === "function") {
+      const totalUsers = list.length;
+      const totalPurch = list.reduce((a, u) => a + (Number(u.totalChartsPurchased || 0) || 0), 0);
+      const totalCred = list.reduce((a, u) => a + (Number(u.chartCredits || 0) || 0), 0);
+      const totalCalc = list.reduce((a, u) => a + (Number(u.totalChartsCalculated || 0) || 0), 0);
+      const kpi = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="p-2 rounded-xl bg-white/10 border border-white/15"><div class="text-[10px] font-bold text-amber-200">👥 மொத்த பயனர்கள்</div><div class="text-lg font-black text-white">${totalUsers}</div></div>
+        <div class="p-2 rounded-xl bg-white/10 border border-white/15"><div class="text-[10px] font-bold text-emerald-200">🛒 மொத்தம் வாங்கியவை</div><div class="text-lg font-black text-emerald-300">${totalPurch}</div></div>
+        <div class="p-2 rounded-xl bg-white/10 border border-white/15"><div class="text-[10px] font-bold text-sky-200">🪙 மீதமுள்ள வரவு</div><div class="text-lg font-black text-sky-300">${totalCred}</div></div>
+        <div class="p-2 rounded-xl bg-white/10 border border-white/15"><div class="text-[10px] font-bold text-rose-200">🔮 மொத்த கணிப்புகள்</div><div class="text-lg font-black text-amber-300">${totalCalc}</div></div>
+      </div>`;
+      box.innerHTML = kpi + window.mjBuildMasterPerfChartsHtml(list);
+    }
+  };
+
+  window.mjOpenMasterPerfChartsModal = function () {
+    const modal = document.getElementById("mjMasterPerfChartsModal");
+    if (!modal) return;
+    window.mjRefreshDedicatedPerfChartsModal();
+    modal.classList.remove("hidden");
+  };
+
+  // Keep KPI cards intact when toggling metric/period tabs inside the dedicated Charts modal
+  window.mjSetMasterChartState = function (metric, period) {
+    if (metric) window._mjChartMetric = metric;
+    if (period) window._mjChartPeriod = period;
+    window.mjRefreshDedicatedPerfChartsModal();
+  };
+
+  // Ensure clicking VIP / Win-Back Offer button inside Charts modal closes Charts modal & opens User Detail cleanly
+  const _origPerfHtml = window.mjBuildMasterPerfChartsHtml;
+  if (typeof _origPerfHtml === "function") {
+    window.mjBuildMasterPerfChartsHtml = function (list) {
+      return _origPerfHtml(list).replace(
+        /window\.mjOpenMasterUserDetail\('/g,
+        "document.getElementById('mjMasterPerfChartsModal')?.classList.add('hidden'); window.mjOpenMasterUserDetail('"
+      );
+    };
+  }
 })();
 </script>
 </body>
