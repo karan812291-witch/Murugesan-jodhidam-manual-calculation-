@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.41: Version synced to v27.41 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.45: Version synced to v27.45 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.41</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.45</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1304,8 +1304,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.41) -->
-      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.41) -->
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.45) -->
+      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.45) -->
       <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -12347,13 +12347,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.41) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.45) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.41)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.45)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -20666,6 +20666,19 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           nbtn.innerHTML = '<span>📣</span><span>அறிவிப்பு அனுப்பு</span>';
           anchor.parentElement.appendChild(nbtn);
         }
+
+        if (!document.getElementById("btnTabMasterFinance")) {
+          const fbtn = document.createElement("button");
+          fbtn.id = "btnTabMasterFinance";
+          fbtn.type = "button";
+          fbtn.onclick = function () {
+            startListener();
+            if (typeof window.mjOpenMasterFinanceModal === "function") window.mjOpenMasterFinanceModal();
+          };
+          fbtn.className = "px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition";
+          fbtn.innerHTML = '<span>💰</span><span>நிதி &amp; வருமானம்</span>';
+          anchor.parentElement.appendChild(fbtn);
+        }
       }
 
       if (document.readyState === "loading") {
@@ -25183,7 +25196,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.41",
+      version: "v27.45",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25457,6 +25470,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (typeof window.mjRefreshDedicatedPerfChartsModal === "function") {
       try { window.mjRefreshDedicatedPerfChartsModal(users || []); } catch (e) {}
     }
+    if (typeof window.mjRefreshMasterFinanceModal === "function") {
+      try { window.mjRefreshMasterFinanceModal(users || []); } catch (e) {}
+    }
   };
 
   window.mjBuildMasterUserWalletStatsHtml = function (u) {
@@ -25489,6 +25505,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '        <input id="inpMjMasterCustomCredits" type="number" min="1" max="500" placeholder="எண்" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-black text-center bg-white text-slate-900" />'
       + '        <button type="button" onclick="const v=parseInt(document.getElementById(\'inpMjMasterCustomCredits\')?.value||0,10); if(v>0) window.mjMasterAddUserCredits(\'' + ph + '\',\'' + nm + '\',v);" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] cursor-pointer">சேர்</button>'
       + '      </div>'
+      + '      <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-amber-200/80">'
+      + '        <span class="text-[10px] font-black text-rose-800">➖ Master சேர்த்ததை மட்டும் குறை (குறைக்கலாம்: <b>' + Math.min(Number(u.masterAddedCredits || 0) || 0, credits) + '</b>):</span>'
+      + '        <button type="button" onclick="window.mjMasterDeductUserCredits(\'' + ph + '\',\'' + nm + '\',1)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] cursor-pointer">-1</button>'
+      + '        <button type="button" onclick="window.mjMasterDeductUserCredits(\'' + ph + '\',\'' + nm + '\',5)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] cursor-pointer">-5</button>'
+      + '        <button type="button" onclick="window.mjMasterDeductUserCredits(\'' + ph + '\',\'' + nm + '\',10)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] cursor-pointer">-10</button>'
+      + '        <input id="inpMjMasterCustomDeduct" type="number" min="1" max="500" placeholder="எண்" class="w-16 px-2 py-1 rounded-lg border border-rose-300 text-xs font-black text-center bg-white text-slate-900" />'
+      + '        <button type="button" onclick="const v=parseInt(document.getElementById(\'inpMjMasterCustomDeduct\')?.value||0,10); if(v>0) window.mjMasterDeductUserCredits(\'' + ph + '\',\'' + nm + '\',v);" class="px-2.5 py-1 rounded-lg bg-rose-800 hover:bg-rose-900 text-white font-black text-[11px] cursor-pointer">குறை</button>'
+      + '      </div>'
       + '    </div>'
       + (typeof window.mjBuildIndividualOfferComposerHtml === "function" ? window.mjBuildIndividualOfferComposerHtml(u) : "");
   };
@@ -25504,19 +25528,59 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const ref = mjDb.collection("panchangam_years").doc("friend_user_" + phone);
       const snap = await ref.get();
       const d = (snap && snap.exists && snap.data()) ? snap.data() : {};
-      const nextCredits = (Number(d.chartCredits || 0) || 0) + cnt;
-      const nextPurchased = (Number(d.totalChartsPurchased || 0) || 0) + cnt;
+      const curCredits = Number(d.chartCredits || 0) || 0;
+      const curMasterAdded = Number(d.masterAddedCredits || 0) || 0;
+      const nextCredits = curCredits + cnt;
+      const okAdd = confirm("🪙 " + (name || phone) + " (" + phone + ") கணக்கில் +" + cnt + " Master வரவு சேர்க்கவா?\n\nதற்போதைய இருப்பு: " + curCredits + " → புதிய இருப்பு: " + nextCredits + "\n(பயனர் பணம் கட்டி வாங்கிய கணக்கை இது மாற்றாது.)");
+      if (!okAdd) return;
       await ref.set({
         chartCredits: nextCredits,
-        totalChartsPurchased: nextPurchased,
+        masterAddedCredits: curMasterAdded + cnt,
         updatedAt: new Date().toISOString()
       }, { merge: true });
-      if (typeof showToast === "function") showToast("🪙 " + (name || phone) + " கணக்கில் +" + cnt + " ஜாதக வரவு சேர்க்கப்பட்டது! (புதிய இருப்பு: " + nextCredits + ")", "success");
+      if (typeof showToast === "function") showToast("🪙 " + (name || phone) + " கணக்கில் +" + cnt + " Master வரவு சேர்க்கப்பட்டது! (புதிய இருப்பு: " + nextCredits + ")", "success");
       if (typeof window.mjOpenMasterUserDetail === "function") {
         setTimeout(function () { window.mjOpenMasterUserDetail(phone); }, 450);
       }
     } catch (e) {
       if (typeof showToast === "function") showToast("⚠️ வரவு சேர்க்க முடியவில்லை: " + (e.code || ""), "error");
+    }
+  };
+
+  window.mjMasterDeductUserCredits = async function (phone, name, deductCount) {
+    const cnt = parseInt(deductCount, 10) || 0;
+    if (!phone || cnt <= 0 || typeof mjDb === "undefined" || !mjDb) return;
+    if (typeof window.mjEnsureMasterCloudAuth === "function") {
+      const ok = await window.mjEnsureMasterCloudAuth(false);
+      if (!ok) return;
+    }
+    try {
+      const ref = mjDb.collection("panchangam_years").doc("friend_user_" + phone);
+      const snap = await ref.get();
+      const d = (snap && snap.exists && snap.data()) ? snap.data() : {};
+      const curCredits = Number(d.chartCredits || 0) || 0;
+      const curMasterAdded = Number(d.masterAddedCredits || 0) || 0;
+      const maxRemovable = Math.min(curCredits, curMasterAdded);
+      if (maxRemovable <= 0) {
+        if (typeof showToast === "function") showToast("🔒 Master சேர்த்த வரவு 0 மட்டுமே! பயனர் பணம் செலுத்தி வாங்கிய வரவைக் குறைக்க முடியாது.", "error");
+        return;
+      }
+      const actualDeduct = Math.min(maxRemovable, cnt);
+      const nextCredits = Math.max(0, curCredits - actualDeduct);
+      const nextMasterAdded = Math.max(0, curMasterAdded - actualDeduct);
+      const okRem = confirm("⚠️ " + (name || phone) + " (" + phone + ") கணக்கில் Master சேர்த்ததிலிருந்து -" + actualDeduct + " வரவை மட்டும் குறைக்கவா?\n\nதற்போதைய இருப்பு: " + curCredits + " → புதிய இருப்பு: " + nextCredits + "\n(பயனர் பணம் கட்டி வாங்கிய வரவு பாதுகாப்பாக இருக்கும்!)");
+      if (!okRem) return;
+      await ref.set({
+        chartCredits: nextCredits,
+        masterAddedCredits: nextMasterAdded,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+      if (typeof showToast === "function") showToast("➖ Master சேர்த்த -" + actualDeduct + " வரவு குறைக்கப்பட்டது! (புதிய இருப்பு: " + nextCredits + ")", "success");
+      if (typeof window.mjOpenMasterUserDetail === "function") {
+        setTimeout(function () { window.mjOpenMasterUserDetail(phone); }, 450);
+      }
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ வரவு குறைக்க முடியவில்லை: " + (e.code || ""), "error");
     }
   };
 })();
@@ -26250,7 +26314,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.41) -->
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.45) -->
 <div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26693,6 +26757,283 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     } catch (e) {
       if (typeof showToast === "function") showToast("⚠️ சேமிக்க முடியவில்லை: " + (e.code || ""), "error");
     }
+  };
+})();
+</script>
+
+<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.45) -->
+<div id="mjMasterFinanceModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div class="w-full max-w-3xl bg-gradient-to-b from-[#062920] via-slate-950 to-[#062920] text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-amber-300">💰 நிதி &amp; வருமானப் பகுப்பாய்வு (Financial Analysis)</h3>
+        <p class="text-[11px] font-bold text-emerald-200/90">மொத்த வருமானம் (₹), நாள்/வாரம்/மாதம்/வருடம் வரைபடம், Conversion Rate &amp; Top Buyers</p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="window.mjExportMasterFinanceCsv()" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer">📥 CSV பதிவிறக்கு</button>
+        <button type="button" onclick="document.getElementById('mjMasterFinanceModal').classList.add('hidden')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-black cursor-pointer">✕ மூடு</button>
+      </div>
+    </div>
+    <div id="mjMasterFinanceBody" class="overflow-y-auto pr-1 space-y-3"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window._mjFinPeriod = "week"; // day | week | month | year
+
+  function _istDay(off) {
+    return new Date(Date.now() + 330 * 60 * 1000 - (off || 0) * 86400000).toISOString().slice(0, 10);
+  }
+  function _escF(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function _inr(n) {
+    return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+  }
+
+  function _buildRevSeries(list, period, unitFee) {
+    const dailyRev = {};
+    const dailyPurch = {};
+    (list || []).forEach(function (u) {
+      const rm = (u && u.purchaseRevenueDaily && typeof u.purchaseRevenueDaily === "object") ? u.purchaseRevenueDaily : {};
+      const pm = (u && u.purchaseStatsDaily && typeof u.purchaseStatsDaily === "object") ? u.purchaseStatsDaily : {};
+      const allDays = new Set([...Object.keys(rm), ...Object.keys(pm)]);
+      allDays.forEach(function (k) {
+        const rv = Number(rm[k] || 0) || 0;
+        const pv = Number(pm[k] || 0) || 0;
+        dailyPurch[k] = (dailyPurch[k] || 0) + pv;
+        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.45 records
+        dailyRev[k] = (dailyRev[k] || 0) + (rv > 0 ? rv : (pv * unitFee));
+      });
+    });
+
+    const buckets = [];
+    if (period === "day") {
+      for (let i = 4; i >= 0; i--) {
+        const k = _istDay(i);
+        buckets.push({ label: i === 0 ? "இன்று" : (i === 1 ? "நேற்று" : k.slice(5)), rev: dailyRev[k] || 0, purch: dailyPurch[k] || 0 });
+      }
+    } else if (period === "week") {
+      for (let i = 6; i >= 0; i--) {
+        const k = _istDay(i);
+        buckets.push({ label: i === 0 ? "இன்று" : k.slice(5), rev: dailyRev[k] || 0, purch: dailyPurch[k] || 0 });
+      }
+    } else if (period === "month") {
+      for (let w = 3; w >= 0; w--) {
+        let rSum = 0, pSum = 0;
+        for (let d = w * 7; d < (w + 1) * 7; d++) {
+          const k = _istDay(d);
+          rSum += dailyRev[k] || 0;
+          pSum += dailyPurch[k] || 0;
+        }
+        buckets.push({ label: w === 0 ? "இந்த வாரம்" : ((w + 1) + "வாரம் முன்"), rev: rSum, purch: pSum });
+      }
+    } else {
+      const nowIst = new Date(Date.now() + 330 * 60 * 1000);
+      const y0 = nowIst.getUTCFullYear();
+      const m0 = nowIst.getUTCMonth();
+      const mNames = ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"];
+      for (let i = 11; i >= 0; i--) {
+        const dt = new Date(Date.UTC(y0, m0 - i, 1));
+        const ym = dt.toISOString().slice(0, 7);
+        let rSum = 0, pSum = 0;
+        Object.keys(dailyRev).forEach(function (k) { if (k.startsWith(ym)) rSum += dailyRev[k]; });
+        Object.keys(dailyPurch).forEach(function (k) { if (k.startsWith(ym)) pSum += dailyPurch[k]; });
+        buckets.push({ label: mNames[dt.getUTCMonth()], rev: rSum, purch: pSum });
+      }
+    }
+    return { buckets, dailyRev, dailyPurch };
+  }
+
+  function _renderRevSvg(buckets) {
+    const maxV = Math.max(1, ...buckets.map(b => b.rev));
+    const W = 380, H = 124, padL = 8, padR = 8, padT = 20, padB = 22;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const step = plotW / Math.max(1, buckets.length);
+    const barW = Math.max(14, Math.min(36, step * 0.62));
+    let bars = "";
+    buckets.forEach(function (b, idx) {
+      const h = Math.max(b.rev > 0 ? 6 : 2, Math.round((b.rev / maxV) * plotH));
+      const x = padL + idx * step + (step - barW) / 2;
+      const y = padT + (plotH - h);
+      const cx = x + barW / 2;
+      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h}" rx="4" fill="${b.rev > 0 ? '#10b981' : 'rgba(255,255,255,0.16)'}" />`;
+      bars += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="900">${b.rev > 0 ? ('₹' + Math.round(b.rev)) : '0'}</text>`;
+      bars += `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="700">${_escF(b.label)}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-32 overflow-visible"><line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.22)" stroke-width="1" />${bars}</svg>`;
+  }
+
+  window.mjSetFinancePeriod = function (p) {
+    if (p) window._mjFinPeriod = p;
+    window.mjRefreshMasterFinanceModal();
+  };
+
+  window.mjRefreshMasterFinanceModal = function (usersList) {
+    const body = document.getElementById("mjMasterFinanceBody");
+    if (!body) return;
+    const list = usersList || (typeof window.mjGetMasterUsersList === "function" ? window.mjGetMasterUsersList() : (window._mjLastMasterUsersList || []));
+    const unitFee = Number((window._mjAppPaymentFees && window._mjAppPaymentFees.jathagam) || 0) || 0;
+    const period = window._mjFinPeriod || "week";
+
+    let totalRevExact = 0, totalRevEst = 0, totalPurchCharts = 0, totalTxns = 0, payingUsers = 0, totalCreditsRem = 0, totalUsed = 0;
+    const rows = [];
+    list.forEach(function (u) {
+      const revExact = Number(u.totalRevenuePaid || 0) || 0;
+      const purch = Number(u.totalChartsPurchased || 0) || 0;
+      const txns = Number(u.totalPaymentsCount || 0) || (purch > 0 ? 1 : 0);
+      const cred = Number(u.chartCredits || 0) || 0;
+      const used = Number(u.usedChartsCount || 0) || 0;
+      const revEffective = revExact > 0 ? revExact : (purch * unitFee);
+      totalRevExact += revExact;
+      totalRevEst += revEffective;
+      totalPurchCharts += purch;
+      totalCreditsRem += cred;
+      totalUsed += used;
+      if (purch > 0 || revExact > 0) {
+        payingUsers++;
+        totalTxns += txns;
+        rows.push({
+          phone: String(u.phone || ""),
+          name: String(u.name || u.displayName || u.phone || "User"),
+          purch: purch,
+          rev: revEffective,
+          isExact: revExact > 0,
+          txns: txns,
+          cred: cred,
+          used: used,
+          lastPaidAt: u.lastAutoPaidAt || ""
+        });
+      }
+    });
+    rows.sort(function (a, b) { return b.rev - a.rev || b.purch - a.purch; });
+
+    const sData = _buildRevSeries(list, period, unitFee);
+    const todayKey = _istDay(0);
+    const revToday = sData.dailyRev[todayKey] || 0;
+    let rev7 = 0, rev30 = 0, revYear = 0;
+    const yrPref = todayKey.slice(0, 5);
+    for (let i = 0; i < 7; i++) rev7 += sData.dailyRev[_istDay(i)] || 0;
+    for (let i = 0; i < 30; i++) rev30 += sData.dailyRev[_istDay(i)] || 0;
+    Object.keys(sData.dailyRev).forEach(function (k) { if (k.startsWith(yrPref)) revYear += sData.dailyRev[k]; });
+
+    const convPct = list.length > 0 ? ((payingUsers / list.length) * 100).toFixed(1) : "0.0";
+    const avgPerPayer = payingUsers > 0 ? Math.round(totalRevEst / payingUsers) : 0;
+    const estPgFee = Math.round(totalRevEst * 0.0236); // ~2% + 18% GST standard Razorpay estimate
+    const estNet = Math.max(0, totalRevEst - estPgFee);
+
+    const pBtn = (k, lbl) => `<button type="button" onclick="window.mjSetFinancePeriod('${k}')" class="px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer ${period === k ? 'bg-amber-400 text-slate-950 shadow' : 'bg-white/10 text-emerald-100 hover:bg-white/20'}">${lbl}</button>`;
+
+    const topRowsHtml = rows.slice(0, 10).map(function (r, idx) {
+      const dt = r.lastPaidAt ? new Date(r.lastPaidAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) : "-";
+      const ph = r.phone.replace(/'/g, "");
+      return `<tr class="border-t border-white/10 hover:bg-white/5">
+        <td class="py-1.5 px-2 font-black text-amber-200">${idx + 1}. ${_escF(r.name)}<div class="text-[9px] text-slate-400 font-bold">${_escF(r.phone)}</div></td>
+        <td class="py-1.5 px-1.5 text-center font-black text-emerald-300">${_inr(r.rev)}</td>
+        <td class="py-1.5 px-1.5 text-center font-bold text-white">${r.purch}</td>
+        <td class="py-1.5 px-1.5 text-center font-bold text-sky-300">${r.cred}</td>
+        <td class="py-1.5 px-1.5 text-center text-[10px] text-slate-300">${dt}</td>
+        <td class="py-1.5 px-1 text-right"><button type="button" onclick="document.getElementById('mjMasterFinanceModal')?.classList.add('hidden'); if(typeof window.mjOpenMasterUserDetail==='function') window.mjOpenMasterUserDetail('${ph}');" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[9px] cursor-pointer">பார்</button></td>
+      </tr>`;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="p-2.5 rounded-2xl bg-emerald-900/60 border border-emerald-400/50">
+          <div class="text-[10px] font-bold text-emerald-200">💰 மொத்த வருமானம்</div>
+          <div class="text-lg sm:text-xl font-black text-amber-300">${_inr(totalRevEst)}</div>
+          <div class="text-[9px] text-emerald-200/80">${totalRevExact > 0 ? 'நேரடி Razorpay பதிவு' : ('மதிப்பீடு @ ₹' + unitFee)}</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+          <div class="text-[10px] font-bold text-sky-200">🛒 மொத்த Purchases</div>
+          <div class="text-lg sm:text-xl font-black text-white">${totalPurchCharts}</div>
+          <div class="text-[9px] text-slate-300">${totalTxns} Payments • மீதம் ${totalCreditsRem}</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+          <div class="text-[10px] font-bold text-amber-200">👥 பணம் கட்டியவர்கள்</div>
+          <div class="text-lg sm:text-xl font-black text-white">${payingUsers} / ${list.length}</div>
+          <div class="text-[9px] text-emerald-300">Conversion: ${convPct}%</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+          <div class="text-[10px] font-bold text-rose-200">📊 சராசரி / பயனர்</div>
+          <div class="text-lg sm:text-xl font-black text-amber-300">${_inr(avgPerPayer)}</div>
+          <div class="text-[9px] text-slate-300">Net (~2% PG): ${_inr(estNet)}</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="p-2 rounded-xl bg-black/35 border border-white/10"><div class="text-[9px] font-bold text-amber-200">📅 இன்று</div><div class="text-sm font-black text-white">${_inr(revToday)}</div></div>
+        <div class="p-2 rounded-xl bg-black/35 border border-white/10"><div class="text-[9px] font-bold text-emerald-200">📆 7 நாட்கள்</div><div class="text-sm font-black text-white">${_inr(rev7)}</div></div>
+        <div class="p-2 rounded-xl bg-black/35 border border-white/10"><div class="text-[9px] font-bold text-sky-200">🗓️ 30 நாட்கள்</div><div class="text-sm font-black text-white">${_inr(rev30)}</div></div>
+        <div class="p-2 rounded-xl bg-black/35 border border-white/10"><div class="text-[9px] font-bold text-rose-200">🏆 இந்த வருடம்</div><div class="text-sm font-black text-amber-300">${_inr(revYear)}</div></div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-black/35 border border-white/15 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black text-amber-300">📈 வருமான வரைபடம் (Revenue ₹ Trend)</div>
+          <div class="flex items-center gap-1">${pBtn("day", "நாள்")}${pBtn("week", "வாரம்")}${pBtn("month", "மாதம்")}${pBtn("year", "வருடம்")}</div>
+        </div>
+        ${_renderRevSvg(sData.buckets)}
+      </div>
+
+      <div class="p-3 rounded-2xl bg-black/35 border border-white/15 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-black text-emerald-300">👑 அதிக வருமானம் தந்த வாடிக்கையாளர்கள் (Top 10 Buyers)</div>
+          <div class="text-[10px] font-bold text-slate-300">பயன்படுத்தியது: ${totalUsed}</div>
+        </div>
+        ${rows.length ? `<div class="overflow-x-auto"><table class="w-full text-left text-[11px]">
+          <thead class="text-[10px] text-slate-300 border-b border-white/15">
+            <tr><th class="py-1 px-2">பயனர்</th><th class="py-1 px-1.5 text-center">வருமானம்</th><th class="py-1 px-1.5 text-center">வாங்கியது</th><th class="py-1 px-1.5 text-center">மீதம்</th><th class="py-1 px-1.5 text-center">கடைசி</th><th class="py-1 px-1"></th></tr>
+          </thead>
+          <tbody>${topRowsHtml}</tbody>
+        </table></div>` : '<div class="p-4 text-center text-xs font-bold text-slate-400">இன்னும் Razorpay Purchases பதிவாகவில்லை — ₹1 Live Test செய்ததும் இங்கே நேரடி வருமானம் காட்டும்!</div>'}
+      </div>
+
+      <div class="text-[10px] font-bold text-emerald-200/80 text-center">
+        ℹ️ Razorpay 90-நாள் Zero Platform Fee சலுகை செயலில் இருந்தால் 100% முழுத் தொகையும் (${_inr(totalRevEst)}) உங்கள் வங்கியில் வரவாகும்.
+      </div>`;
+  };
+
+  window.mjOpenMasterFinanceModal = function () {
+    const modal = document.getElementById("mjMasterFinanceModal");
+    if (!modal) return;
+    window.mjRefreshMasterFinanceModal();
+    modal.classList.remove("hidden");
+  };
+
+  window.mjExportMasterFinanceCsv = function () {
+    const list = (typeof window.mjGetMasterUsersList === "function") ? window.mjGetMasterUsersList() : (window._mjLastMasterUsersList || []);
+    const unitFee = Number((window._mjAppPaymentFees && window._mjAppPaymentFees.jathagam) || 0) || 0;
+    const headers = ["Name", "Phone", "Total_Charts_Purchased", "Total_Revenue_INR", "Payments_Count", "Remaining_Credits", "Used_Charts", "Total_Calculated", "Last_Paid_At"];
+    const lines = [headers.join(",")];
+    list.forEach(function (u) {
+      const purch = Number(u.totalChartsPurchased || 0) || 0;
+      const rev = (Number(u.totalRevenuePaid || 0) || 0) || (purch * unitFee);
+      const row = [
+        '"' + String(u.name || u.displayName || "").replace(/"/g, '""') + '"',
+        String(u.phone || ""),
+        purch,
+        rev,
+        Number(u.totalPaymentsCount || 0) || (purch > 0 ? 1 : 0),
+        Number(u.chartCredits || 0) || 0,
+        Number(u.usedChartsCount || 0) || 0,
+        Number(u.totalChartsCalculated || 0) || 0,
+        String(u.lastAutoPaidAt || "")
+      ];
+      lines.push(row.join(","));
+    });
+    const csv = "﻿" + lines.join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Murugesan_Financial_Report_" + _istDay(0) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+    if (typeof showToast === "function") showToast("📥 நிதி அறிக்கை (CSV) பதிவிறக்கப்பட்டது!", "success");
   };
 })();
 </script>
