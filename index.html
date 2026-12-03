@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.45: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.47: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -871,7 +871,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.45</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.47</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -12156,13 +12156,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.45) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.47) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.45)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.47)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -19682,7 +19682,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         window._mjUserDocSnapshot = null;
         window._mjUserVerified = false;
         window._mjUserPaidCharts = {};
-        window._mjWallet = { credits: 0, purchased: 0, used: 0, totalCalc: 0 };
+        window._mjWallet = { credits: 0, freeCredits: 0, paidCredits: 0, freeCreditsExpiresAt: "", purchased: 0, used: 0, totalCalc: 0 };
         window._mjPersonalOffer = null;
         window._mjLastPermSig = "";
         try { sessionStorage.removeItem("MJ_LAST_PAID_CHART_DOB_TOB"); localStorage.removeItem("MJ_VERIFIED_PAYMENT_UNLOCK_V1"); } catch (e) {}
@@ -19792,13 +19792,26 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 vasthu: !!perms.vasthu
               };
               window._mjUserPaidCharts = d.paidCharts || {};
+              const _rawTotCred = Number(d.chartCredits || 0) || 0;
+              const _rawFreeCred = Number(d.freeCredits || 0) || 0;
+              const _freeExpAt = String(d.freeCreditsExpiresAt || "");
+              const _freeExpMs = _freeExpAt ? Date.parse(_freeExpAt) : 0;
+              const _isFreeExp = (_rawFreeCred > 0 && _freeExpAt && !isNaN(_freeExpMs) && Date.now() > _freeExpMs);
+              const _actFree = _isFreeExp ? 0 : Math.min(_rawTotCred, _rawFreeCred);
+              const _usableCred = _isFreeExp ? Math.max(0, _rawTotCred - Math.min(_rawTotCred, _rawFreeCred)) : _rawTotCred;
               window._mjWallet = {
-                credits: Number(d.chartCredits || 0) || 0,
+                credits: _usableCred,
+                freeCredits: _actFree,
+                paidCredits: Math.max(0, _usableCred - _actFree),
+                freeCreditsExpiresAt: _actFree > 0 ? _freeExpAt : "",
                 purchased: Number(d.totalChartsPurchased || 0) || 0,
                 used: Number(d.usedChartsCount || 0) || 0,
                 totalCalc: Number(d.totalChartsCalculated || 0) || 0,
                 trialGranted: Number(d.welcomeTrialGranted || 0) || 0
               };
+              if (typeof window.mjCheckFreeCreditExpiryAlerts === "function") {
+                try { window.mjCheckFreeCreditExpiryAlerts(); } catch (e) {}
+              }
               window._mjPersonalOffer = (d.personalOffer && typeof d.personalOffer === "object") ? d.personalOffer : null;
               if (typeof window.mjRenderFloatNotif === "function") window.mjRenderFloatNotif();
               if (typeof window.mjTriggerMobileSystemNotifIfNew === "function") window.mjTriggerMobileSystemNotifIfNew();
@@ -20083,6 +20096,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
                 + '    <span class="text-indigo-900">வாங்கியது: <b>' + w.purchased + '</b></span>'
                 + '    <span class="text-slate-400">|</span>'
                 + '    <span class="text-amber-900">பயன்படுத்தியது: <b>' + w.used + '</b></span>'
+                + ((w.freeCredits > 0 && w.freeCreditsExpiresAt)
+                    ? ('    <div class="w-full text-center text-[10px] font-black text-rose-800 pt-0.5 mj-free-exp-badge">⏳ இலவச வரவு: ' + w.freeCredits + ' (காலாவதி: ' + (typeof window.mjFormatFreeExpiryShort === "function" ? window.mjFormatFreeExpiryShort(w.freeCreditsExpiresAt) : "") + ') • வாங்கிய வரவு: ♾️ காலாவதி இல்லை</div>')
+                    : '')
                 + '  </div>'
                 + (function () {
                     const bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(10) : { enabled: true, everyQty: 10, freeQty: 1, isFlashOffer: false };
@@ -20844,6 +20860,9 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     if (s1) s1.value = nextVal;
     if (s2) s2.value = nextVal;
     try { localStorage.setItem(NB_TYPE_KEY, nextVal); } catch (e) {}
+    if (typeof window.mjSyncCurrentChartPaidUnlock === "function") {
+      if (window.mjSyncCurrentChartPaidUnlock()) return;
+    }
     if (typeof calculateAndFillBook === "function") calculateAndFillBook();
   };
 
@@ -25094,7 +25113,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.45",
+      version: "v27.47",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -25495,7 +25514,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.45) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.47) -->
 <div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
     <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
@@ -25894,17 +25913,314 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
             if (el) el.value = tobVal;
           });
         }
-        // Retry sync a few times as Firestore snapshot arrives right after redirect
-        [400, 1200, 2500, 4500].forEach(function (ms) {
-          setTimeout(function () {
-            if (typeof window.mjSyncCurrentChartPaidUnlock === "function") {
-              window.mjSyncCurrentChartPaidUnlock();
-            }
-          }, ms);
-        });
+        if (!m) {
+          // Paid without pre-entering a specific chart (e.g., Pack Recharge): reset form fields for fresh entry!
+          if (typeof window.mjResetHoroscopeEntryForm === "function") {
+            window.mjResetHoroscopeEntryForm(true);
+          }
+        } else {
+          // Retry sync a few times as Firestore snapshot arrives right after redirect for pre-entered DOB/TOB
+          [400, 1200, 2500, 4500].forEach(function (ms) {
+            setTimeout(function () {
+              if (typeof window.mjSyncCurrentChartPaidUnlock === "function") {
+                window.mjSyncCurrentChartPaidUnlock();
+              }
+            }, ms);
+          });
+        }
       }
     } catch (e) {}
   });
+})();
+</script>
+
+<!-- ✅ Pre-Calculation Customer Verification Popup (v27.47) -->
+<div id="modalMjCalcConfirm" class="no-print fixed inset-0 z-[99970] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
+    <div class="px-4 py-3 bg-gradient-to-r from-[#5b0b1a] via-[#7f1d1d] to-[#5b0b1a] text-amber-100 flex items-center justify-between">
+      <div class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+        <span>🔮</span>
+        <span>விவரங்களை உறுதி செய்து கணி</span>
+      </div>
+      <button type="button" onclick="document.getElementById('modalMjCalcConfirm').classList.add('hidden')" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-xs cursor-pointer">✕</button>
+    </div>
+    <div class="p-4 space-y-3">
+      <div class="text-xs font-extrabold text-slate-700 text-center">
+        கீழே உள்ள ஜாதகர் விவரங்கள் சரியானவையா எனச் சரிபார்த்து <b>ஆம்</b> அழுத்தவும்:
+      </div>
+      <div class="p-3.5 rounded-2xl bg-amber-50/90 border-2 border-amber-300 space-y-2 text-xs sm:text-sm">
+        <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-1.5">
+          <span class="font-bold text-slate-600">👤 ஜாதகர் பெயர்:</span>
+          <span id="lblCalcConfirmName" class="font-black text-slate-950 text-right"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-1.5">
+          <span class="font-bold text-slate-600">📅 பிறந்த தேதி:</span>
+          <span id="lblCalcConfirmDob" class="font-black text-[#7f1d1d]"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-amber-200 pb-1.5">
+          <span class="font-bold text-slate-600">⏰ பிறந்த நேரம்:</span>
+          <span id="lblCalcConfirmTob" class="font-black text-[#7f1d1d]"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-600">📒 நோட்டு வகை:</span>
+          <span id="lblCalcConfirmNote" class="font-black text-emerald-900"></span>
+        </div>
+      </div>
+      <div id="lblCalcConfirmStatus" class="p-2.5 rounded-xl text-center text-[11px] font-black leading-snug"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="document.getElementById('modalMjCalcConfirm').classList.add('hidden')" class="py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 font-black text-xs sm:text-sm cursor-pointer">
+          ✏️ திருத்து (Edit)
+        </button>
+        <button id="btnCalcConfirmProceed" type="button" onclick="window.mjProceedConfirmedHoroscope()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-105 text-white font-black text-xs sm:text-sm shadow-md border border-emerald-300 cursor-pointer">
+          ✅ ஆம், ஜாதகம் கணி
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  window.mjResetHoroscopeEntryForm = function (silent) {
+    ["inpName", "inpFather", "inpMother", "inpDob", "inpDobManualText", "inpTob", "inpTobManualText", "inpModalDob", "inpModalTob"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    const ampm = document.getElementById("inpTobAmPm");
+    if (ampm) ampm.value = "AM";
+    const datePopup = document.getElementById("mjLiveTamilDatePopup");
+    if (datePopup) datePopup.classList.add("hidden");
+    const tobBadge = document.getElementById("mjTobLiveTamilBadge");
+    if (tobBadge) tobBadge.classList.add("hidden");
+    try {
+      if (typeof isFriendOtpUnlockedCurrent !== "undefined") isFriendOtpUnlockedCurrent = false;
+      if (typeof unlockedForDobTob !== "undefined") unlockedForDobTob = "";
+    } catch (e) {}
+    if (!silent && typeof showToast === "function") {
+      showToast("🧹 புதிய ஜாதக உள்ளீட்டிற்கு படிவம் தயாராக உள்ளது!", "success");
+    }
+  };
+
+  function _fmtDobIn(dob) {
+    const m = String(dob || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[3] + "-" + m[2] + "-" + m[1]) : (dob || "-");
+  }
+
+  function _fmtTob12(tob) {
+    const m = String(tob || "").match(/^(\d{2}):(\d{2})/);
+    if (!m) return tob || "-";
+    const h24 = parseInt(m[1], 10);
+    const min = m[2];
+    const ap = h24 >= 12 ? "PM (மாலை/இரவு)" : "AM (காலை/அதிகாலை)";
+    const h12 = (h24 % 12) || 12;
+    const earlyNote = (h24 < 6) ? " 🌅" : "";
+    return String(h12).padStart(2, "0") + ":" + min + " " + ap + earlyNote;
+  }
+
+  const _origCalcClick = window.mjClickCalculateHoroscopeNow;
+
+  window.mjProceedConfirmedHoroscope = async function () {
+    const modal = document.getElementById("modalMjCalcConfirm");
+    const btn = document.getElementById("btnCalcConfirmProceed");
+    const dob = (document.getElementById("inpDob")?.value || "").trim();
+    const tob = (document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+    const isPaid = (typeof window.mjHasPaidChartAccess === "function") && window.mjHasPaidChartAccess("jathagam", dob, tob);
+    const wCredits = (window._mjWallet && Number(window._mjWallet.credits)) ? Number(window._mjWallet.credits) : 0;
+
+    // If unpaid & user has wallet credits, deduct 1 credit cleanly right here on Yes confirmation!
+    if (!isPaid && wCredits > 0 && typeof window.mjUseWalletCreditForCurrentChart === "function") {
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ திறக்கிறது..."; }
+      try {
+        await window.mjUseWalletCreditForCurrentChart();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "✅ ஆம், ஜாதகம் கணி"; }
+      }
+      if (modal) modal.classList.add("hidden");
+      const bookEl = document.getElementById("puthagamBookContainer");
+      if (bookEl && typeof bookEl.scrollIntoView === "function") {
+        setTimeout(function () { bookEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 200);
+      }
+      return;
+    }
+
+    if (modal) modal.classList.add("hidden");
+    if (typeof _origCalcClick === "function") {
+      _origCalcClick();
+    } else if (typeof handleDobOrModeChange === "function") {
+      handleDobOrModeChange();
+    } else if (typeof calculateAndFillBook === "function") {
+      calculateAndFillBook();
+    }
+  };
+
+  window.mjClickCalculateHoroscopeNow = function () {
+    try {
+      const dobTxt = document.getElementById("inpDobManualText");
+      if (dobTxt && dobTxt.value && typeof window.mjFormatAndSyncDob === "function") {
+        window.mjFormatAndSyncDob(dobTxt);
+      }
+      const tobTxt = document.getElementById("inpTobManualText");
+      if (tobTxt && tobTxt.value && typeof window.mjSyncManualTobWithAmPm === "function") {
+        window.mjSyncManualTobWithAmPm();
+      }
+      const dobVal = (document.getElementById("inpDob")?.value || "").trim();
+      const tobVal = (document.getElementById("inpTob")?.value || "").trim().slice(0, 5);
+      if (!dobVal || !tobVal) {
+        if (typeof showToast === "function") showToast("⚠️ பிறந்த தேதி மற்றும் பிறந்த நேரம் மட்டும் கட்டாயம் உள்ளிடவும்!", "error");
+        const focusEl = !dobVal ? (document.getElementById("inpDobManualText") || document.getElementById("inpDob")) : (document.getElementById("inpTobManualText") || document.getElementById("inpTob"));
+        if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
+        return;
+      }
+
+      const jName = (document.getElementById("inpName")?.value || "").trim() || "(பெயர் குறிப்பிடவில்லை)";
+      const nbSel = document.getElementById("inpNotebookTypeQuick") || document.getElementById("inpNotebookType");
+      const nbText = (nbSel && nbSel.options && nbSel.selectedIndex >= 0) ? nbSel.options[nbSel.selectedIndex].text : "நோட்டு 1";
+
+      const isPaid = (typeof window.mjHasPaidChartAccess === "function") && window.mjHasPaidChartAccess("jathagam", dobVal, tobVal);
+      const wCredits = (window._mjWallet && Number(window._mjWallet.credits)) ? Number(window._mjWallet.credits) : 0;
+
+      const nmEl = document.getElementById("lblCalcConfirmName");
+      const dbEl = document.getElementById("lblCalcConfirmDob");
+      const tbEl = document.getElementById("lblCalcConfirmTob");
+      const ntEl = document.getElementById("lblCalcConfirmNote");
+      const stEl = document.getElementById("lblCalcConfirmStatus");
+      const prBtn = document.getElementById("btnCalcConfirmProceed");
+
+      if (nmEl) nmEl.textContent = jName;
+      if (dbEl) dbEl.textContent = _fmtDobIn(dobVal);
+      if (tbEl) tbEl.textContent = _fmtTob12(tobVal);
+      if (ntEl) ntEl.textContent = nbText;
+
+      if (stEl) {
+        if (isPaid) {
+          stEl.className = "p-2.5 rounded-xl text-center text-[11px] font-black leading-snug bg-emerald-100 text-emerald-950 border border-emerald-400";
+          stEl.textContent = "✅ ஏற்கனவே பணம் கட்டிய தேதி & நேரம் — கூடுதல் கட்டணமின்றி திறக்கும்! (இரு நோட்டுகளிலும் மாற்றிப் பார்க்கலாம்)";
+          if (prBtn) prBtn.textContent = "✅ ஆம், ஜாதகம் காட்டு";
+        } else if (wCredits > 0) {
+          stEl.className = "p-2.5 rounded-xl text-center text-[11px] font-black leading-snug bg-amber-100 text-amber-950 border border-amber-400";
+          stEl.textContent = "🪙 புதிய தேதி & நேரம் — 'ஆம்' அழுத்தினால் 1 ஜாதக வரவு பயன்படும் (மீதம்: " + wCredits + " → " + (wCredits - 1) + ")";
+          if (prBtn) prBtn.textContent = "✅ ஆம், 1 வரவுடன் கணி";
+        } else {
+          stEl.className = "p-2.5 rounded-xl text-center text-[11px] font-black leading-snug bg-rose-100 text-rose-950 border border-rose-300";
+          stEl.textContent = "🔐 புதிய தேதி & நேரம் — உறுதி செய்ததும் கட்டணம் / வரவு மூலம் திறக்கலாம்.";
+          if (prBtn) prBtn.textContent = "✅ ஆம், தொடரவும்";
+        }
+      }
+
+      const modal = document.getElementById("modalMjCalcConfirm");
+      if (modal) {
+        modal.classList.remove("hidden");
+      } else if (typeof _origCalcClick === "function") {
+        _origCalcClick();
+      }
+    } catch (e) {
+      if (typeof _origCalcClick === "function") _origCalcClick();
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  window.mjFormatFreeExpiryShort = function (isoStr) {
+    if (!isoStr) return "";
+    const rem = Date.parse(isoStr) - Date.now();
+    if (isNaN(rem) || rem <= 0) return "முடிந்தது";
+    const totalMin = Math.floor(rem / 60000);
+    const d = Math.floor(totalMin / 1440);
+    const h = Math.floor((totalMin % 1440) / 60);
+    const m = totalMin % 60;
+    if (d > 0) return d + "நாள் " + h + "மணி";
+    if (h > 0) return h + "மணி " + m + "நிமி";
+    return m + " நிமிடம்!";
+  };
+
+  function _sendFreeExpiryMobileNotif(title, body, tag) {
+    if (typeof showToast === "function") showToast(title + " " + body, "info");
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const opts = {
+      body: body,
+      icon: "./icon-192.png",
+      badge: "./icon-192.png",
+      tag: tag,
+      renotify: true,
+      data: { openOffer: false, type: "free_expiry" }
+    };
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg && typeof reg.showNotification === "function") {
+          reg.showNotification(title, opts).catch(function () { try { new Notification(title, opts); } catch (e2) {} });
+        } else {
+          try { new Notification(title, opts); } catch (e2) {}
+        }
+      }).catch(function () { try { new Notification(title, opts); } catch (e2) {} });
+    } else {
+      try { new Notification(title, opts); } catch (e) {}
+    }
+  }
+
+  window.mjCheckFreeCreditExpiryAlerts = function () {
+    const w = window._mjWallet || {};
+    const freeCnt = Number(w.freeCredits || 0) || 0;
+    const expIso = w.freeCreditsExpiresAt || "";
+    if (freeCnt <= 0 || !expIso) return;
+
+    const expMs = Date.parse(expIso);
+    const remMs = expMs - Date.now();
+    if (isNaN(remMs) || remMs <= 0) {
+      // Auto-refresh UI when free credits expire
+      if (typeof window.mjRefreshFriendFeeBoxes === "function") window.mjRefreshFriendFeeBoxes();
+      return;
+    }
+
+    // Update live badges
+    const shortTxt = window.mjFormatFreeExpiryShort(expIso);
+    document.querySelectorAll(".mj-free-exp-badge").forEach(function (el) {
+      el.textContent = "⏳ இலவச வரவு: " + freeCnt + " (மீதம்: " + shortTxt + ") • வாங்கிய வரவு: ♾️ காலாவதி இல்லை";
+    });
+
+    // 1. Urgent Alert: 2 Hours Before Expiry (remMs <= 2 hours)
+    if (remMs <= 2 * 3600 * 1000) {
+      const urgKey = "MJ_FREE_EXP_2H_" + expIso;
+      try {
+        if (localStorage.getItem(urgKey) !== "1") {
+          localStorage.setItem(urgKey, "1");
+          _sendFreeExpiryMobileNotif(
+            "🚨 அவசரம்! இலவச ஜாதக வரவு முடியப்போகிறது!",
+            "உங்கள் " + freeCnt + " இலவச ஜாதக வரவு இன்னும் " + shortTxt + " நேரத்தில் காலாவதியாகும்! உடனே பயன்படுத்திக்கொள்ளுங்கள்.",
+            "mj-free-expiry-2hr"
+          );
+        }
+      } catch (e) {}
+      return;
+    }
+
+    // 2. Daily 4 Times Reminders (IST Slots: 09:00-12:59, 13:00-16:59, 17:00-20:29, 20:30-23:59)
+    const istNow = new Date(Date.now() + 330 * 60 * 1000);
+    const istDate = istNow.toISOString().slice(0, 10);
+    const minOfDay = istNow.getUTCHours() * 60 + istNow.getUTCMinutes();
+    let slotId = "";
+    if (minOfDay >= 9 * 60 && minOfDay < 13 * 60) slotId = "S1";
+    else if (minOfDay >= 13 * 60 && minOfDay < 17 * 60) slotId = "S2";
+    else if (minOfDay >= 17 * 60 && minOfDay < 20 * 60 + 30) slotId = "S3";
+    else if (minOfDay >= 20 * 60 + 30) slotId = "S4";
+
+    if (slotId) {
+      const slotKey = "MJ_FREE_EXP_SLOT_" + istDate + "_" + slotId + "_" + freeCnt;
+      try {
+        if (localStorage.getItem(slotKey) !== "1") {
+          localStorage.setItem(slotKey, "1");
+          _sendFreeExpiryMobileNotif(
+            "⏳ இலவச ஜாதக வரவு நினைவூட்டல் (" + shortTxt + " மீதம்)",
+            "உங்கள் கணக்கில் " + freeCnt + " இலவச ஜாதக வரவு உள்ளது! காலாவதியாகும் முன் (2 நாள்/ஜாதகம்) பயன்படுத்திக்கொள்ளுங்கள்.",
+            "mj-free-expiry-daily"
+          );
+        }
+      } catch (e) {}
+    }
+  };
+
+  setInterval(window.mjCheckFreeCreditExpiryAlerts, 60 * 1000);
 })();
 </script>
 </body>
