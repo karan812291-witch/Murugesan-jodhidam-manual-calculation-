@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.47: Version synced to v27.47 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
+  - v27.48: Version synced to v27.48 alongside Kai-Kanakku Friend App Google 1-Tap + SMS OTP Auto-KYC release.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -791,7 +791,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — முதன்மை ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.47</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.48</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">👑 முதன்மைப் பதிப்பு (ரகசிய எண் உருவாக்கி)</span>
@@ -1304,8 +1304,8 @@
         </button>
       </div>
 
-      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.47) -->
-      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.47) -->
+      <!-- 📣 Master Notification & Timed Flash Offer Composer (v27.48) -->
+      <!-- 🎉 Master Welcome Free Trial Control (Phone + Device Anti-Abuse Lock) (v27.48) -->
       <div class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -7494,6 +7494,54 @@
                 target.style.maxWidth = "794px";
                 target.style.minHeight = "1122px";
                 target.style.margin = "0";
+                try {
+                  if (!clonedDoc.getElementById("mjPdfLockedAlignCss")) {
+                    const st = clonedDoc.createElement("style");
+                    st.id = "mjPdfLockedAlignCss";
+                    st.textContent = `
+                      .mj-pdf-export-page { box-sizing: border-box !important; }
+                      .mj-pdf-export-page .rounded-full {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        line-height: 1.48 !important;
+                        padding-top: 7px !important;
+                        padding-bottom: 9px !important;
+                        overflow: visible !important;
+                        vertical-align: middle !important;
+                      }
+                      .mj-pdf-export-page .overflow-hidden {
+                        overflow: visible !important;
+                      }
+                      .mj-pdf-export-page table th {
+                        white-space: nowrap !important;
+                        line-height: 1.35 !important;
+                        padding-top: 4px !important;
+                        padding-bottom: 4px !important;
+                      }
+                      .mj-pdf-export-page table td {
+                        line-height: 1.32 !important;
+                      }
+                      /* Keep Dasa multi-block pages (25 & 26) comfortably inside 1122px with zero bottom row clipping */
+                      .mj-pdf-export-page .space-y-1 > .border.rounded-lg,
+                      .mj-pdf-export-page .space-y-1\.5 > .border.rounded-lg {
+                        margin-bottom: 3px !important;
+                      }
+                      .mj-pdf-export-page .border.rounded-lg table td,
+                      .mj-pdf-export-page .border.rounded-lg table th {
+                        padding-top: 1.5px !important;
+                        padding-bottom: 1.5px !important;
+                        line-height: 1.24 !important;
+                      }
+                      /* Prevent dotted lines from cutting Tamil lower vowel strokes */
+                      .mj-pdf-export-page .border-dotted,
+                      .mj-pdf-export-page [class*="border-b"] {
+                        line-height: 1.5 !important;
+                      }
+                    `;
+                    (clonedDoc.head || clonedDoc.body).appendChild(st);
+                  }
+                } catch (cssErr) {}
               }
             } catch (ce) {}
           }
@@ -12347,13 +12395,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.47) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.48) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.47)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.48)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -25196,7 +25244,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.47",
+      version: "v27.48",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26324,7 +26372,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.47) -->
+<!-- 📊 Dedicated Master Performance Graphs & Best/Lowest Performers Modal (v27.48) -->
 <div id="mjMasterPerfChartsModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26771,7 +26819,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.47) -->
+<!-- 💰 Dedicated Master Financial & Revenue Analysis Modal (v27.48) -->
 <div id="mjMasterFinanceModal" class="fixed inset-0 z-[99994] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
   <div class="w-full max-w-3xl bg-gradient-to-b from-[#062920] via-slate-950 to-[#062920] text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 sm:p-5 space-y-3 my-auto max-h-[92vh] flex flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
@@ -26813,7 +26861,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const rv = Number(rm[k] || 0) || 0;
         const pv = Number(pm[k] || 0) || 0;
         dailyPurch[k] = (dailyPurch[k] || 0) + pv;
-        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.47 records
+        // Prefer exact Razorpay recorded INR; fallback to pv * unitFee for pre-v27.48 records
         dailyRev[k] = (dailyRev[k] || 0) + (rv > 0 ? rv : (pv * unitFee));
       });
     });
@@ -27045,6 +27093,52 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
     if (typeof showToast === "function") showToast("📥 நிதி அறிக்கை (CSV) பதிவிறக்கப்பட்டது!", "success");
   };
+})();
+</script>
+
+<script>
+(function () {
+  const LOCK_KEY = "MJ_PDF_ALIGNMENT_LOCK_V1";
+  window.mjIsPdfAlignmentLocked = function () {
+    try { return localStorage.getItem(LOCK_KEY) !== "0"; } catch (e) { return true; }
+  };
+  window.mjTogglePdfAlignmentLock = function () {
+    const currentlyLocked = window.mjIsPdfAlignmentLocked();
+    if (currentlyLocked) {
+      if (!confirm("🔓 PDF & Book Alignment Lock-ஐத் திறக்கவா?\n\nஎதிர்காலத்தில் நீங்கள் Alignment மாற்ற விரும்பினால் மட்டும் Release செய்யவும்; இல்லையெனில் Locked-இல் வைத்திருப்பதே சிறந்தது.")) return;
+      try { localStorage.setItem(LOCK_KEY, "0"); } catch (e) {}
+      if (typeof showToast === "function") showToast("🔓 Alignment Lock தற்காலிகமாகத் திறக்கப்பட்டது!", "info");
+    } else {
+      try { localStorage.setItem(LOCK_KEY, "1"); } catch (e) {}
+      if (typeof showToast === "function") showToast("🔒 PDF & Book Alignment நிரந்தரமாக Lock செய்யப்பட்டது!", "success");
+    }
+    window.mjRefreshPdfAlignLockBtn();
+  };
+  window.mjRefreshPdfAlignLockBtn = function () {
+    const b = document.getElementById("btnTabMasterAlignLock");
+    if (!b) return;
+    const locked = window.mjIsPdfAlignmentLocked();
+    if (locked) {
+      b.className = "px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border-2 border-amber-400 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition";
+      b.innerHTML = '<span>🔒</span><span>Alignment: Locked</span>';
+    } else {
+      b.className = "px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-950 border-2 border-rose-500 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition";
+      b.innerHTML = '<span>🔓</span><span>Alignment: Unlocked</span>';
+    }
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      const fbtn = document.getElementById("btnTabMasterFinance");
+      if (fbtn && fbtn.parentElement && !document.getElementById("btnTabMasterAlignLock")) {
+        const b = document.createElement("button");
+        b.id = "btnTabMasterAlignLock";
+        b.type = "button";
+        b.onclick = window.mjTogglePdfAlignmentLock;
+        fbtn.parentElement.appendChild(b);
+        window.mjRefreshPdfAlignLockBtn();
+      }
+    }, 650);
+  });
 })();
 </script>
 </body>
