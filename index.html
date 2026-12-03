@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.26: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.28: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -801,6 +801,7 @@
           <div>
             <label class="block text-[11px] font-extrabold text-[#8b1c1c] mb-1">⏰ பிறந்த நேரம்</label>
             <input id="inpModalTob" type="time" step="60" value="" onchange="onModalDateTimeChanged('⏰ பிறந்த நேரம் மாற்றப்பட்டது! புதிய குறியீடு உருவாக்கப்பட்டுள்ளது.')" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-400 text-xs font-extrabold text-slate-900 bg-white" />
+            <div id="mjModalTobLiveTamilBadge" class="hidden"></div>
           </div>
         </div>
 
@@ -870,7 +871,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.26</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.28</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -917,6 +918,13 @@
             <span>ஜாதகக் கணிப்பு விவரங்கள் உள்ளீடு (தானியங்கி நிரப்புதல்)</span>
           </h2>
           <p class="text-xs text-slate-600">பிறந்த தேதி, நேரம் அல்லது கைக்கணக்கு கொடுத்தவுடன் 26-பக்க ஜாதகப் புத்தகம் மற்றும் 100-வயது தசா புத்தி அட்டவணை தானாக நிரப்பப்படும்!</p>
+          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-black">
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300">① தேதி &amp; நேரம் போடு</span>
+            <span class="text-amber-700">→</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300">② 🔮 ஜாதகம் கணி அழுத்து</span>
+            <span class="text-amber-700">→</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-950 border border-sky-300">③ 📥 PDF பதிவிறக்கம் எடு</span>
+          </div>
         </div>
         <div class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-100 text-[#8b1c1c] border border-amber-300">
           📄 PDF டவுன்லோட் பெயர்: ஜாதகர் பெயரில் தானாகச் சேமிக்கப்படும்
@@ -927,12 +935,12 @@
       <div id="mjTopResetRefreshBar" class="mt-2 mb-2 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 border-2 border-rose-300 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div class="mj-blink-hint-box px-3 py-2 rounded-xl bg-amber-100/95 border-2 border-rose-600 text-rose-900 font-extrabold text-xs sm:text-sm flex items-center gap-2">
           <span class="text-base">🔔</span>
-          <span>புதிய ஜாதகம் தொடங்கும் முன் <strong>"மீட்டமை (Reset)"</strong> செய்துவிட்டு தொடங்கவும்!</span>
+          <span>புதிய ஜாதகம் தொடங்கும் முன் <strong>"புதிய ஜாதகம் போட அழி"</strong> செய்துவிட்டு தொடங்கவும்!</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btnTopFormReset" type="button" onclick="mjResetNewHoroscopeForm()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-700 hover:to-red-800 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
             <span>↺</span>
-            <span>மீட்டமை (Reset)</span>
+            <span>புதிய ஜாதகம் போட அழி</span>
           </button>
           <button id="btnTopPageRefresh" type="button" onclick="mjRefreshPageNow()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
             <span>🔄</span>
@@ -972,6 +980,7 @@
         <div>
           <label class="block text-xs font-extrabold text-amber-950 mb-1">பிறந்த நேரம்</label>
           <input id="inpTob" type="time" step="60" value="" onchange="onFriendDateTimeInputChanged('பிறந்த நேரம் மாற்றப்பட்டது!')" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm font-bold text-slate-900" />
+          <div id="mjTobLiveTamilBadge" class="hidden"></div>
           <div class="mt-1 flex items-center gap-1.5">
             <input id="inpTobManualText" type="text" inputmode="numeric" maxlength="5" placeholder="✍️ நேரம்: 05:30" oninput="mjFormatAndSyncTob(this)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border-2 border-amber-400 bg-amber-50/80 text-xs sm:text-sm font-extrabold text-amber-950 placeholder:text-slate-500 tracking-wider" />
             <select id="inpTobAmPm" onchange="mjSyncManualTobWithAmPm()" class="px-2.5 py-1.5 rounded-lg border-2 border-amber-500 bg-white text-xs sm:text-sm font-black text-[#6b0f22] cursor-pointer shrink-0">
@@ -1114,7 +1123,7 @@
               <select id="inpPadaAdjKetu" onchange="calculateAndFillBook()" class="w-full px-2 py-1 rounded-lg border border-violet-300 text-xs font-bold bg-white"><option value="0" selected>தானியங்கி</option><option value="-2">-2 பாதம்</option><option value="-1">-1 பாதம்</option><option value="1">+1 பாதம்</option><option value="2">+2 பாதம்</option></select>
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="mjResetManualOverrides()" class="w-full px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 font-extrabold text-[11px] cursor-pointer">↺ மீட்டமை (Reset)</button>
+              <button type="button" onclick="mjResetManualOverrides()" class="w-full px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 font-extrabold text-[11px] cursor-pointer">↺ புதிய ஜாதகம் போட அழி</button>
             </div>
           </div>
           <p class="text-[11px] font-semibold text-violet-900/90">💡 அச்சிட்ட பாம்பு பஞ்சாங்கத்தில் உள்ள <strong>நேற்றைய &amp; இன்றைய நட்சத்திர நாழிகை</strong> (எ.கா: <code>37.10</code>, <code>39.11</code>) உள்ளிட்டால், ஆதி–இருப்பு–செல் மற்றும் தசா இருப்பு <strong>நோட்புக் கைக்கணக்கு போல ஒரு நாள் கூட மாறாமல்</strong> துல்லியமாகக் கணக்கிடப்படும்.</p>
@@ -1187,18 +1196,19 @@
         </div>
 
         <div class="mt-2 pt-2 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
-          <div class="text-[11px] font-extrabold text-slate-700">📱 போன் Local Storage + ☁️ Google Drive Backup:</div>
+          <div class="text-[11px] font-extrabold text-slate-700">📱 இந்தப் போனில் சேமிப்பு + ☁️ Google Drive பாதுகாப்பு:</div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="window.mjBackupClientsToGoogleDrive()" class="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-[11px] shadow cursor-pointer flex items-center gap-1">
               <span>☁️</span>
-              <span>Google Drive-இல் சேமி (Backup)</span>
+              <span>Google Drive-இல் பாதுகாத்து வை</span>
             </button>
             <button type="button" onclick="window.mjTriggerRestoreClientsPicker()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-[11px] shadow cursor-pointer flex items-center gap-1">
               <span>📥</span>
-              <span>Google Drive / மீட்டெடு (Restore)</span>
+              <span>பழைய ஜாதகங்களைத் திரும்ப எடு</span>
             </button>
-            <input id="inpMjRestoreClientsJson" type="file" accept=".json,application/json" onchange="window.mjHandleRestoreClientsFile(this)" class="hidden" />
+            <input id="inpMjRestoreClientsJson" type="file" accept=".json,.txt,application/json,text/plain" onchange="window.mjHandleRestoreClientsFile(this)" class="hidden" />
           </div>
+          <div id="mjLastGDriveBackupInfo" class="hidden w-full text-[10px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1"></div>
         </div>
 
         <div id="mjClientSearchResults" class="hidden space-y-2 pt-1"></div>
@@ -11487,7 +11497,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         const matchName = String(d.name || "").toLowerCase().includes(qLower) || String(d.father || "").toLowerCase().includes(qLower);
         return matchPhone || matchName;
       });
-      mjRenderClientResults(results, "🔍 தேடல் முடிவுகள்: '" + qRaw + "' (📱 உங்கள் போன் Local Storage)");
+      mjRenderClientResults(results, "🔍 தேடல் முடிவுகள்: '" + qRaw + "' (📱 இந்தப் போனில் சேமிப்பு)");
     }
 
     async function mjLoadAllRecentClients() {
@@ -12121,13 +12131,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.26) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.28) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.26)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.28)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -22231,7 +22241,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       + '        <button type="button" data-brush="28" onclick="window.mjKycSetMaskBrush(28)" style="outline:2px solid #312e81" class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[10px] font-black cursor-pointer">நடுத்தரம்</button>'
       + '        <button type="button" data-brush="42" onclick="window.mjKycSetMaskBrush(42)" class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[10px] font-black cursor-pointer">பெரியது</button>'
       + '      </div>'
-      + '      <button type="button" onclick="window.mjKycMaskReset()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-[10px] font-black cursor-pointer">↩️ மீட்டமை (Reset)</button>'
+      + '      <button type="button" onclick="window.mjKycMaskReset()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-[10px] font-black cursor-pointer">↩️ புதிய ஜாதகம் போட அழி</button>'
       + '    </div>'
       + '    <div class="rounded-2xl bg-slate-100 border-2 border-dashed border-indigo-300 p-1.5 flex items-center justify-center overflow-hidden">'
       + '      <canvas id="mjKycMaskCanvas" style="touch-action:none;max-width:100%;max-height:52vh;cursor:crosshair;border-radius:10px;background:#fff;"></canvas>'
@@ -24813,6 +24823,43 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   const IS_FRIEND = true;
   const FB_COLL = "kaikanakku_clients";
   const FILE_PREFIX = "Murugesan_KaiKanakku";
+  const DEFAULT_EMAIL = "";
+  const SOURCE_DESC = "📱 இந்தப் போனில் சேமிப்பு";
+  const META_STORE_KEY = "MJ_GDRIVE_BACKUP_META_V2_" + (IS_FRIEND ? "F" : "M");
+
+  let _cachedBackupList = [];
+  let _pendingRestoreArr = [];
+
+  function _esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function _getMeta() {
+    try { return JSON.parse(localStorage.getItem(META_STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function _saveMeta(obj) {
+    try { localStorage.setItem(META_STORE_KEY, JSON.stringify(obj || {})); } catch (e) {}
+    _renderLastBackupBadge();
+  }
+
+  function _renderLastBackupBadge() {
+    const el = document.getElementById("mjLastGDriveBackupInfo");
+    if (!el) return;
+    const m = _getMeta();
+    if (!m.lastAt) {
+      el.classList.add("hidden");
+      return;
+    }
+    let dt = m.lastAt;
+    try { dt = new Date(m.lastAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) {}
+    el.innerHTML = "✅ <b>கடைசி Google Drive Backup:</b> " + _esc(dt) + " (" + (m.count || 0) + " ஜாதகங்கள்" + (m.email ? (" • <b>" + _esc(m.email) + "</b>") : "") + ")";
+    el.classList.remove("hidden");
+  }
+
+  window.mjCloseGDriveModal = function () {
+    const m = document.getElementById("mjGDriveBackupModal");
+    if (m) { m.classList.add("hidden"); m.style.display = "none"; }
+  };
 
   window.mjBackupClientsToGoogleDrive = async function () {
     let allMap = {};
@@ -24821,7 +24868,6 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       localList.forEach(function (c) { if (c && c.id) allMap[c.id] = c; });
     } catch (e) {}
 
-    // On Master App, also include all Firebase Cloud clients in the Google Drive backup
     if (!IS_FRIEND && typeof mjFirebaseReady !== "undefined" && mjFirebaseReady && typeof mjDb !== "undefined" && mjDb) {
       try {
         const snap = await mjDb.collection(FB_COLL).orderBy("savedAt", "desc").limit(500).get();
@@ -24834,48 +24880,107 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     const list = Object.values(allMap);
     if (!list.length) {
-      if (typeof showToast === "function") showToast("ℹ️ Backup செய்ய சேமிக்கப்பட்ட ஜாதகங்கள் எதுவும் இல்லை.", "error");
+      if (typeof showToast === "function") showToast("ℹ️ Backup செய்ய சேமிக்கப்பட்ட ஜாதகங்கள் எதுவும் இல்லை. முதலில் '💾 சேமிக்க' அழுத்தி ஜாதகத்தைச் சேமிக்கவும்.", "error");
       return;
     }
+    _cachedBackupList = list;
+    const meta = _getMeta();
+    const savedEmail = meta.email || DEFAULT_EMAIL;
+    const today = new Date().toISOString().slice(0, 10);
+    const fname = FILE_PREFIX + "_GoogleDrive_Backup_" + today + ".txt";
 
+    let m = document.getElementById("mjGDriveBackupModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "mjGDriveBackupModal";
+      document.body.appendChild(m);
+    }
+    m.className = "fixed inset-0 z-[100260] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+    m.style.zIndex = "100260";
+    m.style.display = "";
+    m.innerHTML = ''
+      + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-blue-500 overflow-hidden my-auto">'
+      + '  <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-900 text-white px-4 py-3 flex items-center justify-between">'
+      + '    <div class="text-sm font-black">☁️ Google Drive Backup உறுதிப்படுத்தல்</div>'
+      + '    <button type="button" onclick="window.mjCloseGDriveModal()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+      + '  </div>'
+      + '  <div class="p-4 space-y-3 text-left text-xs text-slate-800">'
+      + '    <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 space-y-1">'
+      + '      <div class="font-black text-blue-950 text-sm">📋 மொத்தம் ' + list.length + ' ஜாதகங்கள் Backup-க்குத் தயார்</div>'
+      + '      <div class="text-[11px] font-bold text-slate-700">ஆதாரம்: <b>' + SOURCE_DESC + '</b></div>'
+      + '      <div class="text-[11px] font-mono text-blue-900 break-all">📄 ' + _esc(fname) + '</div>'
+      + '    </div>'
+      + '    <div>'
+      + '      <label class="block text-xs font-black text-slate-800 mb-1">📧 நீங்கள் சேமிக்கும் Google Drive Gmail முகவரி (நினைவூட்டலுக்கு)</label>'
+      + '      <input id="inpMjGDriveEmailHint" type="email" value="' + _esc(savedEmail) + '" placeholder="உதா: yourname@gmail.com" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-xs font-bold text-slate-900 bg-slate-50 focus:bg-white" />'
+      + '      <div class="text-[10px] font-bold text-slate-500 mt-1">பிற்காலத்தில் எந்த Google Drive கணக்கில் சேமித்தீர்கள் என்பதை எளிதாக நினைவில் கொள்ள இது உதவும்.</div>'
+      + '    </div>'
+      + '    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-1 text-[11px] font-bold text-amber-950 leading-relaxed">'
+      + '      <div class="font-black text-amber-900">📌 Google Drive-இல் சேமிக்கும் எளிய 2 படிகள்:</div>'
+      + '      <div>1. கீழே <b>"☁️ உறுதி செய்து Google Drive-இல் சேமி"</b> அழுத்தியதும் போனின் <b>Share Menu</b> திறக்கும்.</div>'
+      + '      <div>2. அதில் <b>Google Drive (Save to Drive)</b> ஐகானைத் தொட்டு, உங்கள் <b>Gmail கணக்கை</b> சரிபார்த்து <b>Save</b> அழுத்தவும்!</div>'
+      + '    </div>'
+      + '    <div class="space-y-2 pt-1">'
+      + '      <button type="button" onclick="window.mjExecuteGDriveBackup(true)" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-lg cursor-pointer">☁️ உறுதி செய்து Google Drive-இல் சேமி →</button>'
+      + '      <div class="flex gap-2">'
+      + '        <button type="button" onclick="window.mjExecuteGDriveBackup(false)" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-black text-[11px] cursor-pointer">📥 போனில் மட்டும் Download</button>'
+      + '        <button type="button" onclick="window.mjCloseGDriveModal()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-black text-[11px] cursor-pointer">ரத்து</button>'
+      + '      </div>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+  };
+
+  window.mjExecuteGDriveBackup = async function (useShareSheet) {
+    const list = _cachedBackupList || [];
+    if (!list.length) { window.mjCloseGDriveModal(); return; }
+    const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.26",
+      version: "v27.28",
+      googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
       clients: list
     };
     const jsonStr = JSON.stringify(payload, null, 2);
     const today = new Date().toISOString().slice(0, 10);
-    const fname = FILE_PREFIX + "_GoogleDrive_Backup_" + today + ".json";
+    const shareName = FILE_PREFIX + "_GoogleDrive_Backup_" + today + ".txt";
+    const dlName = FILE_PREFIX + "_GoogleDrive_Backup_" + today + ".json";
 
-    // On Android / iOS: open native Share Sheet so user can tap "Save to Google Drive" in 1 tap!
-    try {
-      const file = new File([jsonStr], fname, { type: "application/json" });
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: fname,
-          text: "முருகேசன் ஜோதிடம் Backup (" + list.length + " ஜாதகங்கள்) — Google Drive-இல் சேமிக்கவும்",
-          files: [file]
-        });
-        if (typeof showToast === "function") showToast("☁️ " + list.length + " ஜாதகங்கள் Google Drive-க்கு அனுப்பப்பட்டது!", "success");
-        return;
+    if (useShareSheet) {
+      try {
+        // Use text/plain so Android Chrome Web Share Sheet ALWAYS displays "Save to Google Drive"!
+        const file = new File([jsonStr], shareName, { type: "text/plain" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: shareName,
+            text: "முருகேசன் ஜோதிடம் Backup (" + list.length + " ஜாதகங்கள்)" + (emailNote ? (" — " + emailNote) : ""),
+            files: [file]
+          });
+          _saveMeta({ lastAt: new Date().toISOString(), count: list.length, email: emailNote });
+          window.mjCloseGDriveModal();
+          if (typeof showToast === "function") showToast("☁️ " + list.length + " ஜாதகங்கள் Google Drive-க்கு அனுப்பப்பட்டது!", "success");
+          return;
+        }
+      } catch (shareErr) {
+        if (shareErr && shareErr.name === "AbortError") return;
       }
-    } catch (shareErr) {
-      if (shareErr && shareErr.name === "AbortError") return;
     }
 
-    // Fallback: direct JSON download (can be uploaded to Google Drive anytime)
+    // Fallback or explicit local download
     try {
       const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = fname;
+      a.download = dlName;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000);
-      if (typeof showToast === "function") showToast("📥 " + list.length + " ஜாதகங்கள் Backup பதிவிறக்கம் ஆனது! இதை Google Drive-இல் சேமித்துக்கொள்ளலாம்.", "success");
+      _saveMeta({ lastAt: new Date().toISOString(), count: list.length, email: emailNote });
+      window.mjCloseGDriveModal();
+      if (typeof showToast === "function") showToast("📥 " + list.length + " ஜாதகங்கள் Backup பதிவிறக்கம் ஆனது! இதை Google Drive app-இல் Upload செய்து சேமித்துக்கொள்ளலாம்.", "success");
     } catch (e) {
       if (typeof showToast === "function") showToast("⚠️ Backup உருவாக்க முடியவில்லை.", "error");
     }
@@ -24897,22 +25002,151 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         if (typeof showToast === "function") showToast("⚠️ இந்த கோப்பில் ஜாதகத் தரவுகள் எதுவும் இல்லை.", "error");
         return;
       }
-      let restored = 0;
-      for (const rec of arr) {
-        if (!rec || typeof rec !== "object") continue;
-        if (!rec.id) rec.id = "restored_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-        if (typeof mjSaveLocalClient === "function") mjSaveLocalClient(rec);
-        if (!IS_FRIEND && typeof mjFirebaseReady !== "undefined" && mjFirebaseReady && typeof mjDb !== "undefined" && mjDb) {
-          try { await mjDb.collection(FB_COLL).doc(rec.id).set(rec, { merge: true }); } catch (e) {}
-        }
-        restored += 1;
+      _pendingRestoreArr = arr;
+      const expAt = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("en-IN") : "—";
+      const accNote = parsed.googleDriveAccountNote || "";
+
+      let m = document.getElementById("mjGDriveBackupModal");
+      if (!m) {
+        m = document.createElement("div");
+        m.id = "mjGDriveBackupModal";
+        document.body.appendChild(m);
       }
-      if (typeof showToast === "function") showToast("✅ " + restored + " ஜாதகங்கள் Google Drive / Backup கோப்பிலிருந்து வெற்றிகரமாக மீட்டெடுக்கப்பட்டன!", "success");
-      if (typeof mjLoadAllRecentClients === "function") mjLoadAllRecentClients();
+      m.className = "fixed inset-0 z-[100260] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto";
+      m.style.zIndex = "100260";
+      m.style.display = "";
+      m.innerHTML = ''
+        + '<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-emerald-500 overflow-hidden my-auto">'
+        + '  <div class="bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-900 text-white px-4 py-3 flex items-center justify-between">'
+        + '    <div class="text-sm font-black">📥 Google Drive Backup மீட்டெடுப்பு உறுதிப்படுத்தல்</div>'
+        + '    <button type="button" onclick="window.mjCloseGDriveModal()" class="px-2.5 py-1 rounded-xl bg-white/15 text-white text-xs font-black cursor-pointer">✕</button>'
+        + '  </div>'
+        + '  <div class="p-4 space-y-3 text-left text-xs text-slate-800">'
+        + '    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-1">'
+        + '      <div class="font-black text-emerald-950 text-sm">✅ ' + arr.length + ' ஜாதகங்கள் கண்டுபிடிக்கப்பட்டன!</div>'
+        + '      <div class="text-[11px] font-bold text-slate-700">📄 கோப்பு: ' + _esc(file.name) + '</div>'
+        + '      <div class="text-[11px] font-bold text-slate-700">🕒 Backup தேதி: ' + _esc(expAt) + '</div>'
+        + (accNote ? ('<div class="text-[11px] font-bold text-emerald-900">📧 Google Drive கணக்கு: ' + _esc(accNote) + '</div>') : '')
+        + '    </div>'
+        + '    <div class="text-[11px] font-bold text-slate-600">இவற்றை உங்கள் App-இல் சேர்த்து மீட்டெடுக்கவா? (ஏற்கனவே உள்ள ஜாதகங்கள் அழியாது.)</div>'
+        + '    <div class="flex gap-2 pt-1">'
+        + '      <button type="button" onclick="window.mjConfirmRestoreClients()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow cursor-pointer">✅ உறுதி செய்து மீட்டெடு</button>'
+        + '      <button type="button" onclick="window.mjCloseGDriveModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs cursor-pointer">ரத்து</button>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
     } catch (e) {
-      if (typeof showToast === "function") showToast("❌ தவறான Backup கோப்பு! சரியான .json Backup கோப்பைத் தேர்ந்தெடுக்கவும்.", "error");
+      if (typeof showToast === "function") showToast("❌ தவறான Backup கோப்பு! சரியான Backup (.txt / .json) கோப்பைத் தேர்ந்தெடுக்கவும்.", "error");
     }
   };
+
+  window.mjConfirmRestoreClients = async function () {
+    const arr = _pendingRestoreArr || [];
+    if (!arr.length) { window.mjCloseGDriveModal(); return; }
+    let restored = 0;
+    for (const rec of arr) {
+      if (!rec || typeof rec !== "object") continue;
+      if (!rec.id) rec.id = "restored_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      if (typeof mjSaveLocalClient === "function") mjSaveLocalClient(rec);
+      if (!IS_FRIEND && typeof mjFirebaseReady !== "undefined" && mjFirebaseReady && typeof mjDb !== "undefined" && mjDb) {
+        try { await mjDb.collection(FB_COLL).doc(rec.id).set(rec, { merge: true }); } catch (e) {}
+      }
+      restored += 1;
+    }
+    _pendingRestoreArr = [];
+    window.mjCloseGDriveModal();
+    if (typeof showToast === "function") showToast("✅ " + restored + " ஜாதகங்கள் வெற்றிகரமாக மீட்டெடுக்கப்பட்டன!", "success");
+    if (typeof mjLoadAllRecentClients === "function") mjLoadAllRecentClients();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", _renderLastBackupBadge);
+  } else {
+    setTimeout(_renderLastBackupBadge, 300);
+  }
+})();
+</script>
+
+<script>
+(function () {
+  if (window._mjTobTamilHelperLoaded) return;
+  window._mjTobTamilHelperLoaded = true;
+
+  function _formatTamilTimeBadge(val) {
+    const clean = String(val || "").trim();
+    const m = clean.match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    const hh = parseInt(m[1], 10);
+    const mm = parseInt(m[2], 10);
+    if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+    const h12 = (hh % 12 === 0) ? 12 : (hh % 12);
+    const tStr = String(h12).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+    const ampm = hh < 12 ? "AM" : "PM";
+    if (hh < 6) {
+      return {
+        text: "🌙 அதிகாலை " + tStr + " (" + ampm + ") — சூரிய உதயத்திற்கு முன் (முந்தைய ஜோதிட நாள்)",
+        cls: "mt-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-300 text-[11px] font-black text-indigo-950"
+      };
+    }
+    if (hh < 12) {
+      return {
+        text: "🌅 காலை " + tStr + " (" + ampm + ")",
+        cls: "mt-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-[11px] font-black text-emerald-950"
+      };
+    }
+    if (hh < 16) {
+      return {
+        text: "☀️ மதியம் " + tStr + " (" + ampm + ")",
+        cls: "mt-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-[11px] font-black text-amber-950"
+      };
+    }
+    if (hh < 19) {
+      return {
+        text: "🌇 மாலை " + tStr + " (" + ampm + ")",
+        cls: "mt-1.5 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-300 text-[11px] font-black text-orange-950"
+      };
+    }
+    return {
+      text: "🌃 இரவு " + tStr + " (" + ampm + ")",
+      cls: "mt-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-black text-slate-900"
+    };
+  }
+
+  window.mjRefreshTobTamilBadges = function () {
+    [["inpTob", "mjTobLiveTamilBadge"], ["inpModalTob", "mjModalTobLiveTamilBadge"]].forEach(function (pair) {
+      const inp = document.getElementById(pair[0]);
+      const badge = document.getElementById(pair[1]);
+      if (!inp || !badge) return;
+      const info = _formatTamilTimeBadge(inp.value);
+      if (!info) {
+        badge.classList.add("hidden");
+        badge.textContent = "";
+      } else {
+        badge.className = info.cls;
+        badge.textContent = info.text;
+        badge.classList.remove("hidden");
+      }
+    });
+  };
+
+  function _bindTobHelper() {
+    ["inpTob", "inpModalTob"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && !el._mjTobBadgeBound) {
+        el._mjTobBadgeBound = true;
+        el.addEventListener("input", window.mjRefreshTobTamilBadges);
+        el.addEventListener("change", window.mjRefreshTobTamilBadges);
+      }
+    });
+    window.mjRefreshTobTamilBadges();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", _bindTobHelper);
+  } else {
+    setTimeout(_bindTobHelper, 150);
+  }
+  setInterval(window.mjRefreshTobTamilBadges, 1500);
 })();
 </script>
 </body>
