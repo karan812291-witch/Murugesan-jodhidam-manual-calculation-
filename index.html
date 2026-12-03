@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.23: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.25: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -870,7 +870,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் — நண்பர் ஆப் (கைக்கணக்கு பதிப்பு)</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.23</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.25</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">ஆப் உரிமையாளர்: © முருகேசன் ஜோதிடம் - ஜெ. கரண் BE, DA. 7418609681</span>
             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow">🔐 ஒவ்வொரு தேதி / நேர மாற்றத்திற்கும் ரகசிய எண் பாதுகாப்பு</span>
@@ -1183,6 +1183,21 @@
             <button id="btnMjListRecent" type="button" onclick="mjLoadAllRecentClients()" title="சமீபத்திய வாடிக்கையாளர்கள்" class="py-2 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm shadow cursor-pointer">
               📋
             </button>
+          </div>
+        </div>
+
+        <div class="mt-2 pt-2 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] font-extrabold text-slate-700">📱 போன் Local Storage + ☁️ Google Drive Backup:</div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="window.mjBackupClientsToGoogleDrive()" class="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-[11px] shadow cursor-pointer flex items-center gap-1">
+              <span>☁️</span>
+              <span>Google Drive-இல் சேமி (Backup)</span>
+            </button>
+            <button type="button" onclick="window.mjTriggerRestoreClientsPicker()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-[11px] shadow cursor-pointer flex items-center gap-1">
+              <span>📥</span>
+              <span>Google Drive / மீட்டெடு (Restore)</span>
+            </button>
+            <input id="inpMjRestoreClientsJson" type="file" accept=".json,application/json" onchange="window.mjHandleRestoreClientsFile(this)" class="hidden" />
           </div>
         </div>
 
@@ -11452,27 +11467,10 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
         rec.name = rec.phone ? ("எண்: " + rec.phone) : (dobLbl ? ("ஜாதகர் (" + dobLbl + ")") : "பெயர் இல்லை");
       }
 
-      // Always save to local cache immediately
+      // Save strictly to user's own phone Local Storage (zero Firebase storage usage!)
       mjSaveLocalClient(rec);
-
-      if (mjFirebaseReady && mjDb) {
-        try {
-          await mjDb.collection("kaikanakku_clients").doc(rec.id).set(rec, { merge: true });
-          if (typeof showToast === "function") {
-            showToast("☁️ " + rec.name + " (" + rec.phone + ") Firebase Cloud-ல் சேமிக்கப்பட்டது!", "success");
-          }
-          return;
-        } catch (err) {
-          console.error("Firestore save error:", err);
-          if (typeof showToast === "function") {
-            showToast("💾 Local-ல் சேமிக்கப்பட்டது (Cloud பிழை: " + (err.message || "Rules சரிபார்க்கவும்") + ")", "error");
-          }
-          return;
-        }
-      }
-
       if (typeof showToast === "function") {
-        showToast("💾 " + rec.name + " (" + rec.phone + ") Local-ல் சேமிக்கப்பட்டது! (Cloud-க்கு ⚙️ Firebase அமைப்பு பார்க்கவும்)", "success");
+        showToast("📱 " + rec.name + " (" + (rec.phone || "No Phone") + ") உங்கள் போனில் சேமிக்கப்பட்டது! (☁️ Google Drive Backup வசதியும் உள்ளது)", "success");
       }
     }
 
@@ -11483,71 +11481,18 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
       const qDigits = mjCleanPhone(qRaw);
       const qLower = qRaw.toLowerCase();
-      let results = [];
-      let sourceLabel = "Local";
-
-      if (mjFirebaseReady && mjDb) {
-        try {
-          sourceLabel = "Firebase Cloud";
-          if (qDigits.length >= 10) {
-            const snap = await mjDb.collection("kaikanakku_clients").where("phone", "==", qDigits).get();
-            snap.forEach(function(doc) {
-              const d = doc.data();
-              d.id = doc.id;
-              results.push(d);
-            });
-          } else {
-            const snap = await mjDb.collection("kaikanakku_clients").orderBy("savedAt", "desc").limit(100).get();
-            snap.forEach(function(doc) {
-              const d = doc.data();
-              d.id = doc.id;
-              const matchPhone = qDigits && String(d.phone || "").includes(qDigits);
-              const matchName = String(d.name || "").toLowerCase().includes(qLower) || String(d.father || "").toLowerCase().includes(qLower);
-              if (matchPhone || matchName) results.push(d);
-            });
-          }
-        } catch (err) {
-          console.warn("Firestore search error, falling back to local:", err);
-          sourceLabel = "Local (Fallback)";
-        }
-      }
-
-      if (results.length === 0) {
-        const localAll = mjGetLocalClients();
-        results = localAll.filter(function(d) {
-          const matchPhone = qDigits && String(d.phone || "").includes(qDigits);
-          const matchName = String(d.name || "").toLowerCase().includes(qLower) || String(d.father || "").toLowerCase().includes(qLower);
-          return matchPhone || matchName;
-        });
-      }
-
-      mjRenderClientResults(results, '🔍 தேடல் முடிவுகள்: "' + qRaw + '" (' + sourceLabel + ')');
+      const localAll = mjGetLocalClients();
+      const results = localAll.filter(function(d) {
+        const matchPhone = qDigits && String(d.phone || "").includes(qDigits);
+        const matchName = String(d.name || "").toLowerCase().includes(qLower) || String(d.father || "").toLowerCase().includes(qLower);
+        return matchPhone || matchName;
+      });
+      mjRenderClientResults(results, "🔍 தேடல் முடிவுகள்: '" + qRaw + "' (📱 உங்கள் போன் Local Storage)");
     }
 
     async function mjLoadAllRecentClients() {
-      let results = [];
-      let sourceLabel = "Local";
-
-      if (mjFirebaseReady && mjDb) {
-        try {
-          sourceLabel = "Firebase Cloud";
-          const snap = await mjDb.collection("kaikanakku_clients").orderBy("savedAt", "desc").limit(25).get();
-          snap.forEach(function(doc) {
-            const d = doc.data();
-            d.id = doc.id;
-            results.push(d);
-          });
-        } catch (err) {
-          console.warn("Firestore list error, falling back to local:", err);
-          sourceLabel = "Local (Fallback)";
-        }
-      }
-
-      if (results.length === 0) {
-        results = mjGetLocalClients().slice(0, 25);
-      }
-
-      mjRenderClientResults(results, "📋 சமீபத்தில் சேமித்த வாடிக்கையாளர்கள் (" + sourceLabel + ")");
+      const results = mjGetLocalClients().slice(0, 50);
+      mjRenderClientResults(results, "📋 உங்கள் போனில் சேமித்த ஜாதகங்கள் (📱 Local Storage)");
     }
 
     function mjRenderClientResults(list, heading) {
@@ -12176,13 +12121,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.23) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.25) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.23)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.25)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -12229,8 +12174,8 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               <div class="p-2.5 rounded-xl bg-rose-50/80 border border-[#8b1c1c]/40 space-y-1">
                 <h3 class="text-xs font-extrabold text-[#8b1c1c]">🌐 Online / Offline &amp; 👑 முதன்மை ஆப் கட்டுப்பாடு</h3>
                 <ul class="list-disc pl-4 space-y-0.5 text-[10.5px] font-semibold text-slate-800 leading-snug">
-                  <li><strong>Offline:</strong> ஜாதகக் கணிப்பு, பொருத்தம், வாஸ்து மற்றும் போனில் சேமித்த Local தரவுகள் இணையம் இன்றியும் இயங்கும்.</li>
-                  <li><strong>Online:</strong> SMS OTP பதிவு, Razorpay Auto-Unlock, Cloud Save/Search, Open-to-All &amp; Master கட்டுப்பாடுகளுக்கு இணையம் அவசியம்.</li>
+                  <li><strong>Offline &amp; Local Storage:</strong> உங்கள் வாடிக்கையாளர் ஜாதகங்கள் 100% உங்கள் போன் Local Storage-இல் சேமிக்கப்படும்; எப்போது வேண்டுமானாலும் <strong>☁️ Google Drive-இல் Backup &amp; Restore</strong> செய்து கொள்ளலாம்.</li>
+                  <li><strong>Online:</strong> SMS OTP பதிவு, Razorpay Auto-Unlock, ☁️ Google Drive Backup/Restore, Open-to-All &amp; Master கட்டுப்பாடுகளுக்கு இணையம் அவசியம்.</li>
                   <li><strong>கணக்கு நீக்கம்:</strong> <b>எனது சுயவிவரம் → கணக்கு அமைப்புகள் → Sign Out</b> வழியாக எப்போது வேண்டுமானாலும் கணக்கை நீக்கலாம்.</li>
                 </ul>
               </div>
@@ -24859,5 +24804,115 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
+
+<script>
+(function () {
+  if (window._mjGoogleDriveBackupLoaded) return;
+  window._mjGoogleDriveBackupLoaded = true;
+  const IS_FRIEND = true;
+  const FB_COLL = "kaikanakku_clients";
+  const FILE_PREFIX = "Murugesan_KaiKanakku";
+
+  window.mjBackupClientsToGoogleDrive = async function () {
+    let allMap = {};
+    try {
+      const localList = (typeof mjGetLocalClients === "function") ? mjGetLocalClients() : [];
+      localList.forEach(function (c) { if (c && c.id) allMap[c.id] = c; });
+    } catch (e) {}
+
+    // On Master App, also include all Firebase Cloud clients in the Google Drive backup
+    if (!IS_FRIEND && typeof mjFirebaseReady !== "undefined" && mjFirebaseReady && typeof mjDb !== "undefined" && mjDb) {
+      try {
+        const snap = await mjDb.collection(FB_COLL).orderBy("savedAt", "desc").limit(500).get();
+        snap.forEach(function (doc) {
+          const d = doc.data();
+          if (d) { d.id = doc.id; allMap[d.id] = d; }
+        });
+      } catch (e) {}
+    }
+
+    const list = Object.values(allMap);
+    if (!list.length) {
+      if (typeof showToast === "function") showToast("ℹ️ Backup செய்ய சேமிக்கப்பட்ட ஜாதகங்கள் எதுவும் இல்லை.", "error");
+      return;
+    }
+
+    const payload = {
+      app: FILE_PREFIX,
+      version: "v27.25",
+      exportedAt: new Date().toISOString(),
+      count: list.length,
+      clients: list
+    };
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const today = new Date().toISOString().slice(0, 10);
+    const fname = FILE_PREFIX + "_GoogleDrive_Backup_" + today + ".json";
+
+    // On Android / iOS: open native Share Sheet so user can tap "Save to Google Drive" in 1 tap!
+    try {
+      const file = new File([jsonStr], fname, { type: "application/json" });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: fname,
+          text: "முருகேசன் ஜோதிடம் Backup (" + list.length + " ஜாதகங்கள்) — Google Drive-இல் சேமிக்கவும்",
+          files: [file]
+        });
+        if (typeof showToast === "function") showToast("☁️ " + list.length + " ஜாதகங்கள் Google Drive-க்கு அனுப்பப்பட்டது!", "success");
+        return;
+      }
+    } catch (shareErr) {
+      if (shareErr && shareErr.name === "AbortError") return;
+    }
+
+    // Fallback: direct JSON download (can be uploaded to Google Drive anytime)
+    try {
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000);
+      if (typeof showToast === "function") showToast("📥 " + list.length + " ஜாதகங்கள் Backup பதிவிறக்கம் ஆனது! இதை Google Drive-இல் சேமித்துக்கொள்ளலாம்.", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ Backup உருவாக்க முடியவில்லை.", "error");
+    }
+  };
+
+  window.mjTriggerRestoreClientsPicker = function () {
+    const inp = document.getElementById("inpMjRestoreClientsJson");
+    if (inp) { inp.value = ""; inp.click(); }
+  };
+
+  window.mjHandleRestoreClientsFile = async function (inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.clients) ? parsed.clients : []);
+      if (!arr.length) {
+        if (typeof showToast === "function") showToast("⚠️ இந்த கோப்பில் ஜாதகத் தரவுகள் எதுவும் இல்லை.", "error");
+        return;
+      }
+      let restored = 0;
+      for (const rec of arr) {
+        if (!rec || typeof rec !== "object") continue;
+        if (!rec.id) rec.id = "restored_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        if (typeof mjSaveLocalClient === "function") mjSaveLocalClient(rec);
+        if (!IS_FRIEND && typeof mjFirebaseReady !== "undefined" && mjFirebaseReady && typeof mjDb !== "undefined" && mjDb) {
+          try { await mjDb.collection(FB_COLL).doc(rec.id).set(rec, { merge: true }); } catch (e) {}
+        }
+        restored += 1;
+      }
+      if (typeof showToast === "function") showToast("✅ " + restored + " ஜாதகங்கள் Google Drive / Backup கோப்பிலிருந்து வெற்றிகரமாக மீட்டெடுக்கப்பட்டன!", "success");
+      if (typeof mjLoadAllRecentClients === "function") mjLoadAllRecentClients();
+    } catch (e) {
+      if (typeof showToast === "function") showToast("❌ தவறான Backup கோப்பு! சரியான .json Backup கோப்பைத் தேர்ந்தெடுக்கவும்.", "error");
+    }
+  };
+})();
+</script>
 </body>
 </html>
