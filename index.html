@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.74: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.75: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -742,7 +742,7 @@
 <style>@media print { #mjUniversalAppLockFloatingBar, #mjFloatNotifWrap, #mjPendingKycAlertPill, #toastContainer, .no-print { display: none !important; } }</style>
 
 <style id="mjProUiPolishCss">
-  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.74) ===== */
+  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.75) ===== */
   html, body {
     overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
@@ -870,7 +870,7 @@
 
 <style id="mjEnterpriseDesignSystemCss">
   @media screen {
-    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.74) ===== */
+    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.75) ===== */
     :root {
       --mj-canvas: #f6f2eb;
       --mj-surface: #ffffff;
@@ -974,7 +974,7 @@
 
 <style id="mjFlagshipV2760Css">
   @media screen {
-    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.74) ===== */
+    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.75) ===== */
     /* 1. Kill amateur blinking/flashing hint boxes */
     .mj-blink-hint-box {
       display: none !important;
@@ -1107,7 +1107,7 @@
 
 <style id="mjNativeFeelV2764Css">
   @media screen {
-    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.74) ===== */
+    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.75) ===== */
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
@@ -1253,7 +1253,7 @@
 
 <style id="mjAdvancedFigmaV2766Css">
   @media screen {
-    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.74) ===== */
+    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.75) ===== */
     :root {
       --mj-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --mj-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1396,13 +1396,39 @@
 
 
 <style id="mjHideCalcStepsUserOnlyV2774Css">
-  /* IP Protection (v27.74): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
+  /* IP Protection (v27.75): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
   #btnTabCalcStepsView,
   #btnTabKaiKanakkuView,
   #calcStepsTabContainer,
   #kaiKanakkuTabContainer {
     display: none !important;
     visibility: hidden !important;
+  }
+</style>
+
+
+<style id="mjV2775FullPageAndFixesCss">
+  @media screen {
+    /* 1. Master User Detail Modal ALWAYS sits above Friend Users List (z-[100190]) */
+    #mjMasterUserDetailModal {
+      z-index: 100260 !important;
+    }
+
+    /* 2. Full-Page Standalone Service Isolation: when Porutham / Vasthu / Calendar / Manual is active,
+          hide the Jathagam Birth Form completely so each service feels like its own full-page app! */
+    body.mj-fullpage-service-mode section.no-print {
+      display: none !important;
+    }
+    body.mj-fullpage-service-mode #mjFriendV2762Hub {
+      display: none !important;
+    }
+    body.mj-fullpage-service-mode #poruthamTabContainer,
+    body.mj-fullpage-service-mode #vasthuTabContainer,
+    body.mj-fullpage-service-mode #calendarTabContainer,
+    body.mj-fullpage-service-mode #userManualTabContainer {
+      padding-top: 8px !important;
+      min-height: 75vh !important;
+    }
   }
 </style>
 
@@ -1547,7 +1573,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் • கைக்கணக்கு</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.74</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.75</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             
             
@@ -8137,7 +8163,7 @@
             } catch (ce) {}
           }
         };
-        // PRIMARY ENGINE (v27.74): Chrome Native SVG foreignObject renderer (html-to-image)
+        // PRIMARY ENGINE (v27.75): Chrome Native SVG foreignObject renderer (html-to-image)
         // Uses the browser's REAL HarfBuzz + Skia engine -> 100% pixel-identical Tamil alignment for Note 1 & Note 2!
         if (window.htmlToImage && typeof window.htmlToImage.toCanvas === "function") {
           const h2iBase = {
@@ -13032,13 +13058,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.74) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.75) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.74)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.75)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -13686,7 +13712,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       </div>
 
       
-      <!-- 🔒 App Lock Control inside Menu (v27.74) -->
+      <!-- 🔒 App Lock Control inside Menu (v27.75) -->
       <div id="mjMenuAppLockCard" class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-amber-100 border-2 border-amber-400/70 space-y-2 shadow">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
@@ -16331,7 +16357,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            // Removed Achu Panchangam quick-dasa button per user request (v27.74)
+            // Removed Achu Panchangam quick-dasa button per user request (v27.75)
           }
         });
       }
@@ -25164,7 +25190,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   };
 
   window.mjGetFriendAutoPayBtnHtml = function () {
-    // v27.74: Clean Hub — users tap into the service first, then pay cleanly inside!
+    // v27.75: Clean Hub — users tap into the service first, then pay cleanly inside!
     return "";
   };
 
@@ -26019,7 +26045,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.74",
+      version: "v27.75",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26420,7 +26446,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.74) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.75) -->
 <div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
     <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
@@ -26861,7 +26887,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- ✅ Pre-Calculation Customer Verification Popup (v27.74) -->
+<!-- ✅ Pre-Calculation Customer Verification Popup (v27.75) -->
 <div id="modalMjCalcConfirm" class="no-print fixed inset-0 z-[99970] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#5b0b1a] via-[#7f1d1d] to-[#5b0b1a] text-amber-100 flex items-center justify-between">
@@ -27151,7 +27177,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.74) -->
+<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.75) -->
 <footer id="mjCleanPageFooter" class="no-print mt-8 mb-20 mx-auto w-full max-w-5xl px-4">
   <div class="rounded-2xl bg-gradient-to-r from-[#2e050d] via-[#4a0b19] to-[#2e050d] text-amber-100 border-2 border-amber-500/60 p-4 shadow-lg text-center space-y-2.5">
     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -27316,14 +27342,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 <script id="mjV2757UpgradesScript">
 (function () {
   // =========================================================================
-  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.74) — Always Ready & Never Empty!
+  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.75) — Always Ready & Never Empty!
   // =========================================================================
   function _buildDetailedUserManualHtml() {
     return ''
       + '<div id="mjV2757DetailedManualCard" class="no-print mb-6 rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-xl overflow-hidden text-left">'
       + '  <div class="px-5 py-4 bg-gradient-to-r from-[#3b0711] via-[#6b0f22] to-[#3b0711] text-amber-50 flex flex-wrap items-center justify-between gap-2">'
       + '    <div>'
-      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.74)</div>'
+      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.75)</div>'
       + '      <h2 class="text-base sm:text-xl font-black text-white mt-0.5">ஆப்பை எளிமையாகப் பயன்படுத்துவது எப்படி? (படிப்படியான வழிகாட்டி)</h2>'
       + '    </div>'
       + '    <button type="button" onclick="if(typeof switchMainAppTab===\'function\') switchMainAppTab(\'book\'); window.scrollTo({top:0,behavior:\'smooth\'});" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">← ஜாதகப் பக்கத்திற்கு திரும்பு</button>'
@@ -27576,7 +27602,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const st = window.mjGetAppLockState();
       st.lockMode = chosenMode;
       st.timerSec = chosenSec;
-      st.idleMin = 0; // Handled cleanly by our v27.74 unified exit/timer controller below
+      st.idleMin = 0; // Handled cleanly by our v27.75 unified exit/timer controller below
       window.mjSaveAppLockState(st);
       _syncMenuLockCardUI();
     }
@@ -27639,7 +27665,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
 <script id="mjV2758ProPaymentUiScript">
 (function () {
-  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.74)
+  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.75)
   const _origGetUpiBox = window.mjGetUpiPaymentBoxHtml;
   window.mjGetUpiPaymentBoxHtml = function (serviceKey, labelTa) {
     try {
@@ -27782,7 +27808,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🌟 Friend App v27.74 Modals (Wallet Passbook) -->
+<!-- 🌟 Friend App v27.75 Modals (Wallet Passbook) -->
 <div id="modalMjWalletPassbook" class="no-print fixed inset-0 z-[100180] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto">
   <div class="w-full max-w-lg rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden my-auto">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
@@ -28403,7 +28429,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🔔 v27.74: Android Mobile Notification Permission Unblock & Test Modal -->
+<!-- 🔔 v27.75: Android Mobile Notification Permission Unblock & Test Modal -->
 <div id="modalMjNotifHelpGuide" class="no-print fixed inset-0 z-[100230] hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
@@ -28515,6 +28541,296 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       return _origToggleRet.apply(this, arguments);
     };
   }
+})();
+</script>
+
+
+<script id="mjV2775SuiteScript">
+(function () {
+  // =========================================================================
+  // 1. FULL-PAGE STANDALONE SERVICE ISOLATION (Jathagam vs Porutham vs Vasthu)
+  // =========================================================================
+  var FULLPAGE_TABS = {
+    porutham: { title: "💍 திருமணப் பொருத்தம் (10 பொருத்தம்)", key: "porutham" },
+    vasthu:   { title: "🏠 வாஸ்து சாஸ்திரம் (ஆயாதி)", key: "vasthu" },
+    calendar: { title: "📅 நல்ல நாள் காலண்டர்", key: "calendar" },
+    manual:   { title: "📖 பயனர் கையேடு (User Manual)", key: "manual" }
+  };
+
+  function ensureFullPageServiceBanner(tabKey) {
+    var existing = document.getElementById("mjFullPageServiceTopBar");
+    var info = FULLPAGE_TABS[tabKey];
+    if (!info) {
+      document.body.classList.remove("mj-fullpage-service-mode");
+      if (existing) existing.classList.add("hidden");
+      return;
+    }
+    document.body.classList.add("mj-fullpage-service-mode");
+    if (!existing) {
+      existing = document.createElement("div");
+      existing.id = "mjFullPageServiceTopBar";
+      existing.className = "no-print max-w-6xl mx-auto px-3 pt-3 pb-1";
+      var hdr = document.querySelector("body > header");
+      if (hdr && hdr.parentNode) {
+        var execBar = document.getElementById("mjMasterExecutiveBar");
+        var anchor = execBar || hdr;
+        anchor.parentNode.insertBefore(existing, anchor.nextSibling);
+      }
+    }
+    existing.classList.remove("hidden");
+    existing.innerHTML = ''
+      + '<div class="rounded-2xl bg-white border border-slate-200 shadow-sm px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">'
+      + '  <div class="flex items-center gap-2">'
+      + '    <button type="button" onclick="if(typeof switchMainAppTab===\'function\') switchMainAppTab(\'book\');" class="px-3 py-1.5 rounded-xl bg-[#5c0b1b] hover:bg-[#3b0711] text-amber-200 font-black text-xs cursor-pointer shadow-xs">← ஜாதகம்</button>'
+      + '    <div class="text-sm sm:text-base font-black text-slate-900">' + info.title + '</div>'
+      + '  </div>'
+      + (info.key === "porutham" || info.key === "vasthu"
+          ? '<div id="mjServiceCreditPill_' + info.key + '" class="flex items-center gap-1.5"></div>'
+          : '')
+      + '</div>';
+
+    if (info.key === "porutham" || info.key === "vasthu") {
+      window.mjRenderMultiServiceCreditBar(info.key);
+    }
+  }
+
+  // Wrap switchMainAppTab so every service switches cleanly to full-page mode
+  function hookTabIsolation() {
+    if (typeof window.switchMainAppTab !== "function" || window.switchMainAppTab._mjV2775Hooked) return;
+    var origSw = window.switchMainAppTab;
+    var wrapped = function (tabKey) {
+      var res = origSw.apply(this, arguments);
+      try {
+        ensureFullPageServiceBanner(tabKey);
+        if (FULLPAGE_TABS[tabKey]) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } catch (e) {}
+      return res;
+    };
+    wrapped._mjV2775Hooked = true;
+    window.switchMainAppTab = wrapped;
+  }
+
+  // =========================================================================
+  // 2. FIX PAY BUTTON (mjStartAutoRazorpayPayment) + LIVE PACK/CUSTOM QTY SYNC
+  // =========================================================================
+  window.mjStartAutoRazorpayPayment = function (serviceKey, labelTa) {
+    var fees = window._mjAppPaymentFees || {};
+    var amt = Number(fees[serviceKey] || 0) || 0;
+    if (typeof window.mjStartCashfreeAutoPay === "function") {
+      return window.mjStartCashfreeAutoPay(serviceKey, amt);
+    }
+    if (typeof showToast === "function") showToast("⚠️ கட்டண இணைப்பு தயாராகவில்லை — மீண்டும் முயற்சிக்கவும்.", "error");
+    return false;
+  };
+
+  var _origSelPack = window.mjSelectPayPackQty;
+  window.mjSelectPayPackQty = function (qtyVal, unitAmt, fromInput) {
+    var q = Math.max(1, Math.min(500, parseInt(qtyVal, 10) || 1));
+    window._mjSelectedPayQty = q;
+    if (typeof _origSelPack === "function") {
+      try { _origSelPack(q, unitAmt, fromInput); } catch (e) {}
+    }
+    var amt = Number(unitAmt || (window._mjAppPaymentFees && window._mjAppPaymentFees.jathagam) || 0) || 0;
+    var bi = (typeof window.mjCalcWalletBonus === "function") ? window.mjCalcWalletBonus(q) : { paid: q, bonus: 0, total: q };
+    var tot = amt * q;
+    var di = (typeof window.mjGetOpeningDiscountInfo === "function") ? window.mjGetOpeningDiscountInfo(amt) : { active: false, origUnit: amt };
+
+    var sumEl = document.getElementById("lblMjPackSummary");
+    if (sumEl) {
+      sumEl.textContent = bi.total + " ஜாதகங்கள்" + (bi.bonus > 0 ? (" (" + q + " + " + bi.bonus + " இலவசம்)") : "");
+    }
+    var payBtn = document.getElementById("btnMjAutoPay_jathagam");
+    if (payBtn) {
+      payBtn.textContent = "💳 ₹" + tot + " செலுத்தி " + bi.total + " வரவு பெறு →";
+    }
+    var cInp = document.getElementById("inpMjCustomPayQty");
+    if (cInp && !fromInput) cInp.value = String(q);
+
+    // Update total amount strip (including struck-through original price if discount active)
+    var payCard = payBtn ? payBtn.closest(".mj-pro-pay-card") : null;
+    if (payCard) {
+      var totDiv = payCard.querySelector(".text-lg.font-black.text-white");
+      if (totDiv) {
+        if (di.active) {
+          totDiv.innerHTML = '<span class="line-through text-xs text-slate-400 mr-1.5">₹' + (di.origUnit * q) + '</span>₹' + tot;
+        } else {
+          totDiv.textContent = "₹" + tot;
+        }
+      }
+      // Highlight active 1/5/10/20 pack button cleanly
+      payCard.querySelectorAll(".mj-pro-pack-btn").forEach(function (b) {
+        var oc = b.getAttribute("onclick") || "";
+        var isMatch = oc.indexOf("mjSelectPayPackQty(" + q + ",") !== -1;
+        b.classList.toggle("mj-pro-pack-btn-active", isMatch);
+        b.classList.toggle("mj-pro-pack-btn-idle", !isMatch);
+      });
+    }
+  };
+
+  // =========================================================================
+  // 3. CREDIT USE HANG FIX (15s Timeout Guard + Guaranteed Button Reset)
+  // =========================================================================
+  var _origUseCredit = window.mjUseWalletCreditForCurrentChart;
+  if (typeof _origUseCredit === "function" && !_origUseCredit._mjSafeWrapped) {
+    var safeUseCredit = async function () {
+      var btn = document.getElementById("btnMjUseWalletCredit");
+      var origTxt = btn ? btn.textContent : "";
+      var timedOut = false;
+      var guardTimer = setTimeout(function () {
+        timedOut = true;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origTxt || "✅ 1 வரவு பயன்படுத்தி ஜாதகம் திறக்க";
+        }
+        if (typeof showToast === "function") showToast("⚠️ இணையம் மெதுவாக உள்ளது — மீண்டும் 1 முறை அழுத்தவும்.", "error");
+      }, 15000);
+      try {
+        return await _origUseCredit.apply(this, arguments);
+      } finally {
+        clearTimeout(guardTimer);
+        if (btn && !timedOut) {
+          btn.disabled = false;
+        }
+      }
+    };
+    safeUseCredit._mjSafeWrapped = true;
+    window.mjUseWalletCreditForCurrentChart = safeUseCredit;
+  }
+
+  // =========================================================================
+  // 4. SEPARATE PORUTHAM & VASTHU CREDITS (FRIEND + MASTER)
+  // =========================================================================
+  window._mjServiceCredits = window._mjServiceCredits || { porutham: 0, vasthu: 0 };
+
+  window.mjRenderMultiServiceCreditBar = function (svcKey) {
+    var slot = document.getElementById("mjServiceCreditPill_" + svcKey);
+    if (!slot) return;
+    var cnt = Number((window._mjServiceCredits && window._mjServiceCredits[svcKey]) || 0) || 0;
+    var lbl = svcKey === "porutham" ? "பொருத்தம் வரவு" : "வாஸ்து வரவு";
+    slot.innerHTML = ''
+      + '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-400 text-xs font-black">🪙 ' + lbl + ': ' + cnt + '</span>'
+      + (cnt > 0
+          ? '<button type="button" onclick="window.mjUseMultiServiceCredit(\'' + svcKey + '\')" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer shadow-xs">✅ 1 வரவு பயன்படுத்து</button>'
+          : '');
+  };
+
+  window.mjUseMultiServiceCredit = async function (svcKey) {
+    var cnt = Number((window._mjServiceCredits && window._mjServiceCredits[svcKey]) || 0) || 0;
+    if (cnt <= 0) {
+      if (typeof showToast === "function") showToast("ℹ️ " + svcKey + " வரவு இல்லை — கீழே கட்டணம் செலுத்தி திறக்கலாம்.", "info");
+      return;
+    }
+    var prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : null;
+    if (!prof || !prof.phone) return;
+    var fieldName = svcKey === "porutham" ? "poruthamCredits" : "vasthuCredits";
+    window._mjServiceCredits[svcKey] = Math.max(0, cnt - 1);
+    window.mjRenderMultiServiceCreditBar(svcKey);
+    try {
+      if (typeof mjDb !== "undefined" && mjDb) {
+        var upd = {};
+        upd[fieldName] = window._mjServiceCredits[svcKey];
+        await mjDb.collection("panchangam_years").doc("friend_user_" + prof.phone).set(upd, { merge: true }).catch(function () {});
+      }
+      if (typeof window.mjGrantTempServiceAccess === "function") {
+        window.mjGrantTempServiceAccess(svcKey);
+      }
+      if (typeof showToast === "function") showToast("✅ 1 வரவு பயன்படுத்தப்பட்டது — " + (svcKey === "porutham" ? "திருமணப் பொருத்தம்" : "வாஸ்து") + " திறக்கப்பட்டது!", "success");
+    } catch (e) {}
+  };
+
+  // Sync poruthamCredits & vasthuCredits from current Friend doc
+  function syncFriendMultiCredits() {
+    var prof = (typeof window.mjGetUserProfileSummary === "function") ? window.mjGetUserProfileSummary() : null;
+    if (!prof || !prof.phone || typeof mjDb === "undefined" || !mjDb) return;
+    mjDb.collection("panchangam_years").doc("friend_user_" + prof.phone).onSnapshot(function (doc) {
+      if (!doc || !doc.exists) return;
+      var d = doc.data() || {};
+      window._mjServiceCredits = {
+        porutham: Number(d.poruthamCredits || 0) || 0,
+        vasthu: Number(d.vasthuCredits || 0) || 0
+      };
+      window.mjRenderMultiServiceCreditBar("porutham");
+      window.mjRenderMultiServiceCreditBar("vasthu");
+    }, function () {});
+  }
+
+  // Master App: Add Porutham & Vasthu Quick +1/+5/+10 credit controls inside #mjMasterUserDetailModal
+  window.mjMasterAddServiceCredits = async function (phone, svcKey, delta) {
+    if (!phone || typeof mjDb === "undefined" || !mjDb) return;
+    var cleanPhone = String(phone).replace(/\D/g, "").slice(-10);
+    var fieldName = svcKey === "porutham" ? "poruthamCredits" : "vasthuCredits";
+    var labelTa = svcKey === "porutham" ? "திருமணப் பொருத்தம்" : "வாஸ்து";
+    if (!confirm(cleanPhone + " பயனருக்கு +" + delta + " " + labelTa + " வரவு சேர்க்கவா?")) return;
+    try {
+      var ref = mjDb.collection("panchangam_years").doc("friend_user_" + cleanPhone);
+      var snap = await ref.get();
+      var cur = (snap.exists && snap.data()) ? (Number(snap.data()[fieldName] || 0) || 0) : 0;
+      var nextVal = cur + Number(delta);
+      var upd = {};
+      upd[fieldName] = nextVal;
+      await ref.set(upd, { merge: true });
+      var el = document.getElementById("lblMasterSvcCred_" + svcKey);
+      if (el) el.textContent = String(nextVal);
+      if (typeof window.mjLogMasterAudit === "function") {
+        window.mjLogMasterAudit("🪙 " + labelTa + " வரவு +" + delta, cleanPhone, cur + " → " + nextVal);
+      }
+      if (typeof showToast === "function") showToast("✅ " + labelTa + " வரவு சேர்க்கப்பட்டது (புதிய இருப்பு: " + nextVal + ")", "success");
+    } catch (e) {
+      if (typeof showToast === "function") showToast("⚠️ வரவு சேர்க்க முடியவில்லை: " + (e.message || ""), "error");
+    }
+  };
+
+  function watchMasterDetailModalForMultiCredits() {
+    setInterval(function () {
+      var modal = document.getElementById("mjMasterUserDetailModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+      if (modal.querySelector("#mjMasterMultiSvcCreditsBox")) return;
+      var txt = modal.textContent || "";
+      var pm = txt.match(/[6-9]\d{9}/);
+      if (!pm) return;
+      var phone = pm[0];
+      var users = window._mjLastMasterUsersList || window._mjMasterFriendUsersCache || [];
+      var u = users.find(function (x) { return String(x.phone || "").replace(/\D/g, "").slice(-10) === phone; }) || {};
+      var pCr = Number(u.poruthamCredits || 0) || 0;
+      var vCr = Number(u.vasthuCredits || 0) || 0;
+
+      var bodyBox = modal.querySelector(".overflow-y-auto") || modal.firstElementChild;
+      if (!bodyBox) return;
+      var box = document.createElement("div");
+      box.id = "mjMasterMultiSvcCreditsBox";
+      box.className = "p-3 rounded-2xl bg-amber-50 border-2 border-amber-400 space-y-2 text-xs mt-2";
+      box.innerHTML = ''
+        + '<div class="font-black text-amber-950">🪙 பொருத்தம் &amp; வாஸ்து தனி வரவுகள் (Multi-Service Credits)</div>'
+        + '<div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-amber-200">'
+        + '  <div class="font-extrabold text-slate-900">💍 பொருத்தம் இருப்பு: <b id="lblMasterSvcCred_porutham" class="text-emerald-800">' + pCr + '</b></div>'
+        + '  <div class="flex gap-1">'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'porutham\',1)" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-black text-[11px] cursor-pointer">+1</button>'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'porutham\',5)" class="px-2 py-1 rounded-lg bg-emerald-700 text-white font-black text-[11px] cursor-pointer">+5</button>'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'porutham\',10)" class="px-2 py-1 rounded-lg bg-emerald-800 text-white font-black text-[11px] cursor-pointer">+10</button>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-amber-200">'
+        + '  <div class="font-extrabold text-slate-900">🏠 வாஸ்து இருப்பு: <b id="lblMasterSvcCred_vasthu" class="text-indigo-800">' + vCr + '</b></div>'
+        + '  <div class="flex gap-1">'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'vasthu\',1)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white font-black text-[11px] cursor-pointer">+1</button>'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'vasthu\',5)" class="px-2 py-1 rounded-lg bg-indigo-700 text-white font-black text-[11px] cursor-pointer">+5</button>'
+        + '    <button type="button" onclick="window.mjMasterAddServiceCredits(\'' + phone + '\',\'vasthu\',10)" class="px-2 py-1 rounded-lg bg-indigo-800 text-white font-black text-[11px] cursor-pointer">+10</button>'
+        + '  </div>'
+        + '</div>';
+      bodyBox.appendChild(box);
+    }, 900);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    hookTabIsolation();
+    setTimeout(function () {
+      hookTabIsolation();
+      syncFriendMultiCredits();
+      watchMasterDetailModalForMultiCredits();
+    }, 900);
+  });
 })();
 </script>
 
