@@ -1,4 +1,4 @@
-const MJ_CACHE_NAME = "murugesan-kaikanakku-v27-83";
+const MJ_CACHE_NAME = "murugesan-kaikanakku-v27-84";
 const MJ_PRECACHE_URLS = [
   "./",
   "./index.html",
