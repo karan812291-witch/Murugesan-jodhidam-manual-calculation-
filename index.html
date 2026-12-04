@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.81: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.82: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -742,7 +742,7 @@
 <style>@media print { #mjUniversalAppLockFloatingBar, #mjFloatNotifWrap, #mjPendingKycAlertPill, #toastContainer, .no-print { display: none !important; } }</style>
 
 <style id="mjProUiPolishCss">
-  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.81) ===== */
+  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.82) ===== */
   html, body {
     overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
@@ -870,7 +870,7 @@
 
 <style id="mjEnterpriseDesignSystemCss">
   @media screen {
-    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.81) ===== */
+    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.82) ===== */
     :root {
       --mj-canvas: #f6f2eb;
       --mj-surface: #ffffff;
@@ -974,7 +974,7 @@
 
 <style id="mjFlagshipV2760Css">
   @media screen {
-    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.81) ===== */
+    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.82) ===== */
     /* 1. Kill amateur blinking/flashing hint boxes */
     .mj-blink-hint-box {
       display: none !important;
@@ -1107,7 +1107,7 @@
 
 <style id="mjNativeFeelV2764Css">
   @media screen {
-    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.81) ===== */
+    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.82) ===== */
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
@@ -1253,7 +1253,7 @@
 
 <style id="mjAdvancedFigmaV2766Css">
   @media screen {
-    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.81) ===== */
+    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.82) ===== */
     :root {
       --mj-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --mj-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1396,7 +1396,7 @@
 
 
 <style id="mjHideCalcStepsUserOnlyV2774Css">
-  /* IP Protection (v27.81): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
+  /* IP Protection (v27.82): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
   #btnTabCalcStepsView,
   #btnTabKaiKanakkuView,
   #calcStepsTabContainer,
@@ -1615,7 +1615,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் • கைக்கணக்கு</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.81</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.82</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             
             
@@ -8205,7 +8205,7 @@
             } catch (ce) {}
           }
         };
-        // PRIMARY ENGINE (v27.81): Chrome Native SVG foreignObject renderer (html-to-image)
+        // PRIMARY ENGINE (v27.82): Chrome Native SVG foreignObject renderer (html-to-image)
         // Uses the browser's REAL HarfBuzz + Skia engine -> 100% pixel-identical Tamil alignment for Note 1 & Note 2!
         if (window.htmlToImage && typeof window.htmlToImage.toCanvas === "function") {
           const h2iBase = {
@@ -13100,13 +13100,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.81) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.82) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.81)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.82)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -13754,7 +13754,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       </div>
 
       
-      <!-- 🔒 App Lock Control inside Menu (v27.81) -->
+      <!-- 🔒 App Lock Control inside Menu (v27.82) -->
       <div id="mjMenuAppLockCard" class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-amber-100 border-2 border-amber-400/70 space-y-2 shadow">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
@@ -16399,7 +16399,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            // Removed Achu Panchangam quick-dasa button per user request (v27.81)
+            // Removed Achu Panchangam quick-dasa button per user request (v27.82)
           }
         });
       }
@@ -20920,7 +20920,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       }
 
       window.mjSetAuthTabMode = function (nextMode) {
-        window._mjAuthTabMode = (nextMode === "login") ? "login" : "signup";
+        window._mjAuthTabMode = (nextMode === "login" || nextMode === "forgot") ? nextMode : "signup";
         renderHubContent();
       };
 
@@ -20931,7 +20931,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
         if (!user) {
           const isOnline = (typeof navigator === "undefined" || navigator.onLine !== false);
-          const mode = (window._mjAuthTabMode === "login") ? "login" : "signup";
+          const mode = (window._mjAuthTabMode === "login" || window._mjAuthTabMode === "forgot") ? window._mjAuthTabMode : "signup";
           const tabBarHtml = ''
             + '<div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/90 border border-slate-300 shadow-inner">'
             + '  <button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="py-2.5 rounded-xl text-xs font-black cursor-pointer transition ' + (mode === "login" ? 'bg-gradient-to-r from-[#5c0b1b] to-[#7f1d1d] text-amber-300 shadow' : 'text-slate-700 hover:bg-white/70') + '">🔑 உள்நுழை (Login)</button>'
@@ -20963,7 +20963,40 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
               + tcHtml
               + '  <div id="mjFriendLoginErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center whitespace-pre-line"></div>'
               + '  <button id="btnMjExistingLoginSubmit" type="button" onclick="window.mjSubmitExistingLogin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:opacity-95 text-white font-black text-sm shadow-lg cursor-pointer transition">🔑 பாதுகாப்பாக உள்நுழை (Secure Login)</button>'
-              + '  <div class="text-center text-[11px] font-bold text-slate-600">புதிய பயனரா? <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="text-[#7f1d1d] underline font-black cursor-pointer">30 வினாடிகளில் Sign Up செய்</button></div>'
+              + '  <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 px-1">'
+              + '    <button type="button" onclick="window.mjSetAuthTabMode(\'forgot\')" class="text-amber-800 underline font-black cursor-pointer">🔑 PIN மறந்துவிட்டதா?</button>'
+              + '    <button type="button" onclick="window.mjSetAuthTabMode(\'signup\')" class="text-[#7f1d1d] underline font-black cursor-pointer">✨ புதிய கணக்கு (Sign Up)</button>'
+              + '  </div>'
+              + '</div>';
+            return;
+          }
+
+          if (mode === "forgot") {
+            body.innerHTML = ''
+              + '<div class="space-y-3.5 text-left">'
+              + tabBarHtml
+              + (!isOnline ? '<div class="p-2.5 rounded-xl bg-rose-100 border border-rose-400 text-xs font-black text-rose-900 text-center">📶 இணைய இணைப்பு (Internet) இல்லை!</div>' : '')
+              + '  <div class="p-3.5 rounded-2xl bg-amber-50/90 border-2 border-amber-400 space-y-3">'
+              + '    <div class="text-xs font-black text-[#5c0b1b]">🔐 ரகசிய PIN மீட்டெடுப்பு (Forgot PIN — SMS OTP)</div>'
+              + '    <div>'
+              + '      <label class="block text-xs font-black text-slate-800 mb-1">📱 பதிவு செய்யப்பட்ட மொபைல் எண் (10 இலக்கம்)</label>'
+              + '      <input id="inpMjForgotPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="உங்கள் 10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white text-slate-900" />'
+              + '    </div>'
+              + '    <div id="mjForgotOtpBox" class="hidden space-y-2.5 p-3 rounded-xl bg-emerald-50 border-2 border-emerald-400">'
+              + '      <div class="text-xs font-black text-emerald-950 text-center">📩 உங்கள் மொபைலுக்கு 6-இலக்க SMS OTP அனுப்பப்பட்டுள்ளது!</div>'
+              + '      <div>'
+              + '        <label class="block text-xs font-black text-slate-800 mb-1">🔢 6-இலக்க SMS OTP</label>'
+              + '        <input id="inpMjForgotOtp" type="tel" maxlength="6" inputmode="numeric" placeholder="6-இலக்க OTP" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-500 bg-white text-center text-base font-black tracking-[0.3em] text-slate-900" />'
+              + '      </div>'
+              + '      <div>'
+              + '        <label class="block text-xs font-black text-slate-800 mb-1">🔐 புதிய 4-இலக்க ரகசிய PIN அமை</label>'
+              + '        <input id="inpMjForgotNewPin" type="password" maxlength="4" inputmode="numeric" placeholder="•••• (புதிய 4-இலக்க PIN)" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-500 bg-white text-center text-base font-black tracking-widest text-slate-900" />'
+              + '      </div>'
+              + '    </div>'
+              + '  </div>'
+              + '  <div id="mjForgotErr" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-extrabold text-rose-700 text-center whitespace-pre-line"></div>'
+              + '  <button id="btnMjForgotSubmit" type="button" onclick="window.mjSubmitForgotPin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] to-[#881337] text-amber-300 font-black text-sm shadow-lg cursor-pointer transition">📲 SMS OTP அனுப்பு</button>'
+              + '  <div class="text-center text-[11px] font-bold text-slate-600"><button type="button" onclick="window.mjSetAuthTabMode(\'login\')" class="text-emerald-700 underline font-black cursor-pointer">← உள்நுழைவு (Login) திரும்பு</button></div>'
               + '</div>';
             return;
           }
@@ -21413,6 +21446,151 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           const eCode = (e && e.code) ? String(e.code) : "";
           showErr("⚠️ கணக்கு உருவாக்க முடியவில்லை (" + (eCode || (e && e.message) || "error") + "). மீண்டும் முயற்சிக்கவும்.");
           if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 OTP அனுப்பி கணக்கு தொடங்கு (Sign Up)"; }
+        }
+      };
+
+      let _mjForgotOtpPendingPhone = "";
+      window.mjSubmitForgotPin = async function () {
+        const phoneEl = document.getElementById("inpMjForgotPhone");
+        const otpBoxEl = document.getElementById("mjForgotOtpBox");
+        const otpEl = document.getElementById("inpMjForgotOtp");
+        const newPinEl = document.getElementById("inpMjForgotNewPin");
+        const errEl = document.getElementById("mjForgotErr");
+        const btnEl = document.getElementById("btnMjForgotSubmit");
+        const showErr = function (msg) {
+          if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+        };
+        if (errEl) errEl.classList.add("hidden");
+
+        const phone = (phoneEl ? phoneEl.value : "").replace(/\D/g, "").slice(-10);
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+          showErr("⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.");
+          return;
+        }
+        const _workerUrl = (window._mjLiveAutoCfg && window._mjLiveAutoCfg.workerUrl) ? String(window._mjLiveAutoCfg.workerUrl).trim().replace(/\/+$/, "") : "";
+        if (!_workerUrl) {
+          showErr("📶 OTP சேவை இணைப்பு இல்லை! நிர்வாகியைத் தொடர்பு கொள்ளவும்: 7418609681");
+          return;
+        }
+
+        const isStep2 = !!(_mjForgotOtpPendingPhone && _mjForgotOtpPendingPhone === phone && otpBoxEl && !otpBoxEl.classList.contains("hidden"));
+
+        if (!isStep2) {
+          if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ கணக்கு சரிபார்க்கப்படுகிறது..."; }
+          try {
+            const db = await waitForMjDb(6000);
+            if (!db) throw new Error("Cloud இணைப்பு இல்லை");
+            const snap = await db.collection("panchangam_years").doc("friend_user_" + phone).get();
+            if (!snap || !snap.exists || !snap.data()) {
+              showErr("❌ இந்த எண்ணில் (" + phone + ") கணக்கு இல்லை! புதிய கணக்கு (Sign Up) தொடங்கவும்.");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 SMS OTP அனுப்பு"; }
+              return;
+            }
+            if (snap.data().blocked === true) {
+              showErr("🚫 இந்த மொபைல் எண் தடை செய்யப்பட்டுள்ளது. தொடர்புக்கு: 7418609681");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 SMS OTP அனுப்பு"; }
+              return;
+            }
+            if (btnEl) btnEl.textContent = "⏳ SMS OTP அனுப்பப்படுகிறது...";
+            const r = await fetch(_workerUrl + "/otp/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ phone: phone })
+            });
+            const j = await r.json().catch(function () { return {}; });
+            if (r.ok && j.ok) {
+              _mjForgotOtpPendingPhone = phone;
+              if (phoneEl) { phoneEl.readOnly = true; phoneEl.classList.add("opacity-70"); }
+              if (otpBoxEl) otpBoxEl.classList.remove("hidden");
+              if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ புதிய PIN அமை & உள்நுழை"; }
+              if (otpEl) setTimeout(function () { otpEl.focus(); }, 150);
+              return;
+            }
+            showErr("⚠️ " + (j.error || "SMS OTP அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்."));
+          } catch (e) {
+            showErr("⚠️ பிழை: " + (e.message || "மீண்டும் முயற்சிக்கவும்"));
+          }
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "📲 SMS OTP அனுப்பு"; }
+          return;
+        }
+
+        // STEP 2: Verify OTP & Set New PIN
+        const otpCode = (otpEl ? otpEl.value : "").replace(/\D/g, "").trim();
+        const newPin = (newPinEl ? newPinEl.value : "").replace(/\D/g, "").trim();
+        if (!/^[0-9]{6}$/.test(otpCode)) {
+          showErr("🔢 உங்கள் மொபைலுக்கு வந்த 6-இலக்க SMS OTP உள்ளிடவும்.");
+          return;
+        }
+        if (!/^[0-9]{4}$/.test(newPin)) {
+          showErr("🔐 புதிய 4-இலக்க ரகசிய PIN உள்ளிடவும்.");
+          return;
+        }
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ சரிபார்த்து PIN மாற்றப்படுகிறது..."; }
+        try {
+          const db = await waitForMjDb(6000);
+          const docRef = db.collection("panchangam_years").doc("friend_user_" + phone);
+          const snap = await docRef.get();
+          const d = (snap && snap.exists && snap.data()) ? snap.data() : {};
+          const newPinHash = await _hashUserPin(phone, newPin);
+          const _myDevTok = (typeof window.mjGetOrCreateDeviceToken === "function") ? window.mjGetOrCreateDeviceToken() : "";
+          const _myDevLbl = (typeof window.mjGetShortDeviceLabel === "function") ? window.mjGetShortDeviceLabel() : "";
+
+          const vr = await fetch(_workerUrl + "/otp/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              phone: phone,
+              code: otpCode,
+              name: d.name || "",
+              pinHash: newPinHash,
+              verifyCode: d.verifyCode || String(Math.floor(1000 + Math.random() * 9000)),
+              appCode: APP_CODE,
+              deviceToken: _myDevTok,
+              deviceLabel: _myDevLbl
+            })
+          });
+          const vj = await vr.json().catch(function () { return {}; });
+          if (!vr.ok || !vj.ok) {
+            showErr("❌ " + (vj.error || "தவறான அல்லது காலாவதியான OTP! மீண்டும் முயற்சிக்கவும்."));
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ புதிய PIN அமை & உள்நுழை"; }
+            return;
+          }
+
+          await docRef.set({
+            pinHash: newPinHash,
+            lastLoginAt: new Date().toISOString(),
+            activeDeviceToken: _myDevTok,
+            activeDeviceLabel: _myDevLbl
+          }, { merge: true });
+
+          _mjForgotOtpPendingPhone = "";
+          window._mjAuthTabMode = "login";
+          window._mjUserDocSnapshot = Object.assign({}, d, { pinHash: newPinHash });
+          window._mjUserPaidCharts = d.paidCharts || {};
+          window._mjUserDirectPerms = {
+            jathagam: !!(d.permissions && d.permissions.jathagam),
+            porutham: !!(d.permissions && d.permissions.porutham),
+            vasthu: !!(d.permissions && d.permissions.vasthu)
+          };
+          const user = {
+            name: d.name || "",
+            displayName: d.displayName || d.name || "",
+            dob: d.dob || "",
+            city: d.city || "",
+            phone: phone,
+            profilePhoto: d.profilePhoto || "",
+            verifyCode: d.verifyCode || "",
+            loggedInAt: new Date().toISOString()
+          };
+          saveLocalUser(user);
+          justLoggedIn = true;
+          attachUserSnapshotListener(phone);
+          renderHubContent();
+          if (typeof window.mjRefreshUserCornerAvatar === "function") window.mjRefreshUserCornerAvatar();
+          if (typeof showToast === "function") showToast("✅ புதிய 4-இலக்க PIN வெற்றிகரமாக மாற்றப்பட்டு உள்நுழைந்தீர்கள்!", "success");
+        } catch (e) {
+          showErr("⚠️ பிழை: " + (e.message || "மீண்டும் முயற்சிக்கவும்"));
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✅ புதிய PIN அமை & உள்நுழை"; }
         }
       };
 
@@ -25240,7 +25418,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   };
 
   window.mjGetFriendAutoPayBtnHtml = function () {
-    // v27.81: Clean Hub — users tap into the service first, then pay cleanly inside!
+    // v27.82: Clean Hub — users tap into the service first, then pay cleanly inside!
     return "";
   };
 
@@ -26095,7 +26273,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.81",
+      version: "v27.82",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26496,7 +26674,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.81) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.82) -->
 <div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
     <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
@@ -26937,7 +27115,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- ✅ Pre-Calculation Customer Verification Popup (v27.81) -->
+<!-- ✅ Pre-Calculation Customer Verification Popup (v27.82) -->
 <div id="modalMjCalcConfirm" class="no-print fixed inset-0 z-[99970] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#5b0b1a] via-[#7f1d1d] to-[#5b0b1a] text-amber-100 flex items-center justify-between">
@@ -27227,7 +27405,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.81) -->
+<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.82) -->
 <footer id="mjCleanPageFooter" class="no-print mt-8 mb-20 mx-auto w-full max-w-5xl px-4">
   <div class="rounded-2xl bg-gradient-to-r from-[#2e050d] via-[#4a0b19] to-[#2e050d] text-amber-100 border-2 border-amber-500/60 p-4 shadow-lg text-center space-y-2.5">
     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -27392,14 +27570,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 <script id="mjV2757UpgradesScript">
 (function () {
   // =========================================================================
-  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.81) — Always Ready & Never Empty!
+  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.82) — Always Ready & Never Empty!
   // =========================================================================
   function _buildDetailedUserManualHtml() {
     return ''
       + '<div id="mjV2757DetailedManualCard" class="no-print mb-6 rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-xl overflow-hidden text-left">'
       + '  <div class="px-5 py-4 bg-gradient-to-r from-[#3b0711] via-[#6b0f22] to-[#3b0711] text-amber-50 flex flex-wrap items-center justify-between gap-2">'
       + '    <div>'
-      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.81)</div>'
+      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.82)</div>'
       + '      <h2 class="text-base sm:text-xl font-black text-white mt-0.5">ஆப்பை எளிமையாகப் பயன்படுத்துவது எப்படி? (படிப்படியான வழிகாட்டி)</h2>'
       + '    </div>'
       + '    <button type="button" onclick="if(typeof switchMainAppTab===\'function\') switchMainAppTab(\'book\'); window.scrollTo({top:0,behavior:\'smooth\'});" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">← ஜாதகப் பக்கத்திற்கு திரும்பு</button>'
@@ -27652,7 +27830,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const st = window.mjGetAppLockState();
       st.lockMode = chosenMode;
       st.timerSec = chosenSec;
-      st.idleMin = 0; // Handled cleanly by our v27.81 unified exit/timer controller below
+      st.idleMin = 0; // Handled cleanly by our v27.82 unified exit/timer controller below
       window.mjSaveAppLockState(st);
       _syncMenuLockCardUI();
     }
@@ -27715,7 +27893,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
 <script id="mjV2758ProPaymentUiScript">
 (function () {
-  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.81)
+  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.82)
   const _origGetUpiBox = window.mjGetUpiPaymentBoxHtml;
   window.mjGetUpiPaymentBoxHtml = function (serviceKey, labelTa) {
     try {
@@ -27858,7 +28036,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🌟 Friend App v27.81 Modals (Wallet Passbook) -->
+<!-- 🌟 Friend App v27.82 Modals (Wallet Passbook) -->
 <div id="modalMjWalletPassbook" class="no-print fixed inset-0 z-[100180] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto">
   <div class="w-full max-w-lg rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden my-auto">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
@@ -28479,7 +28657,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🔔 v27.81: Android Mobile Notification Permission Unblock & Test Modal -->
+<!-- 🔔 v27.82: Android Mobile Notification Permission Unblock & Test Modal -->
 <div id="modalMjNotifHelpGuide" class="no-print fixed inset-0 z-[100230] hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
