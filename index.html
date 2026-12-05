@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
   <!-- MJ_RELEASE_NOTES:
-  - v27.91: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
+  - v27.92: Added Dual Auto-KYC (1-Tap Google Sign-In OR Firebase Phone SMS OTP) in Kai-Kanakku Friend App, with existing Masked ID + Selfie KYC retained as alternative.
   - v27.09: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on ALL 38 YEARS (1989-2027, 13,879 days) + 38-year (1989-2026) Paambu Padasaram. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.74: Recalibrated 28-Number Pambu Panchangam Auto-Fallback Engine on 31 years (1989-2020, 11,323 days) + verified against 38-year (1989-2026) Paambu Padasaram: Nakshatra End MAE improved to 0.055 naz (1.3 min), Tithi End MAE improved 44% to 0.063 naz (1.5 min), Agazh MAE improved to 0.97 vin. Uploaded Cloud/Local JSON ALWAYS retains 1st preference.
   - v26.73: Added 22-Year (8,035-day) Calibrated 28-Number Pambu Panchangam Auto-Fallback Engine for dates outside uploaded JSON years (e.g., pre-1989 & 2027+). Uploaded Cloud/Local JSON ALWAYS retains 1st preference whenever present.
@@ -743,7 +743,7 @@
 <style>@media print { #mjUniversalAppLockFloatingBar, #mjFloatNotifWrap, #mjPendingKycAlertPill, #toastContainer, .no-print { display: none !important; } }</style>
 
 <style id="mjProUiPolishCss">
-  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.91) ===== */
+  /* ===== TOP-TIER UI POLISH & ZERO-CLIPPING SIDEBAR (v27.92) ===== */
   html, body {
     overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
@@ -871,7 +871,7 @@
 
 <style id="mjEnterpriseDesignSystemCss">
   @media screen {
-    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.91) ===== */
+    /* ===== USER APP: WARM HERITAGE IVORY & ROYAL MAROON DESIGN SYSTEM (v27.92) ===== */
     :root {
       --mj-canvas: #f6f2eb;
       --mj-surface: #ffffff;
@@ -975,7 +975,7 @@
 
 <style id="mjFlagshipV2760Css">
   @media screen {
-    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.91) ===== */
+    /* ===== FLAGSHIP TIER-1 PRODUCT POLISH (v27.92) ===== */
     /* 1. Kill amateur blinking/flashing hint boxes */
     .mj-blink-hint-box {
       display: none !important;
@@ -1108,7 +1108,7 @@
 
 <style id="mjNativeFeelV2764Css">
   @media screen {
-    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.91) ===== */
+    /* ===== NATIVE APP FEEL: MOTION, BOTTOM SHEETS & VECTOR ICONS (v27.92) ===== */
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
@@ -1254,7 +1254,7 @@
 
 <style id="mjAdvancedFigmaV2766Css">
   @media screen {
-    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.91) ===== */
+    /* ===== FIGMA-GRADE DESIGN TOKENS & GPU MOTION ENGINE (v27.92) ===== */
     :root {
       --mj-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --mj-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1397,7 +1397,7 @@
 
 
 <style id="mjHideCalcStepsUserOnlyV2774Css">
-  /* IP Protection (v27.91): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
+  /* IP Protection (v27.92): Keep 6-step/12-step internal calculation blueprint strictly in Master App */
   #btnTabCalcStepsView,
   #btnTabKaiKanakkuView,
   #calcStepsTabContainer,
@@ -1587,7 +1587,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">முருகேசன் ஜோதிடம் • கைக்கணக்கு</h1>
-            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.91</span>
+            <span id="mjTopVersionBadge" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-cyan-300 text-slate-950 border border-white/80 shadow">⚡ பதிப்பு: v27.92</span>
             <button id="mjTanglishToggleBtn" type="button" class="text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 border border-white/80 shadow cursor-pointer">அ தமிழ்: ON</button>
             
             
@@ -8177,7 +8177,7 @@
             } catch (ce) {}
           }
         };
-        // PRIMARY ENGINE (v27.91): Chrome Native SVG foreignObject renderer (html-to-image)
+        // PRIMARY ENGINE (v27.92): Chrome Native SVG foreignObject renderer (html-to-image)
         // Uses the browser's REAL HarfBuzz + Skia engine -> 100% pixel-identical Tamil alignment for Note 1 & Note 2!
         if (window.htmlToImage && typeof window.htmlToImage.toCanvas === "function") {
           const h2iBase = {
@@ -13072,13 +13072,13 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
     function mjBuildCompleteUserManualIntroPages() {
       return `
-        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.91) -->
+        <!-- கையேடு பக்கம் A: ஆப் முழு பயன்பாட்டு வழிகாட்டி (User Instructions v27.92) -->
         <div class="puthagam-page manual-a4-page">
           <div class="puthagam-frame-red">
             <div class="space-y-2.5">
               <div class="text-center border-b-2 border-[#8b1c1c] pb-2">
                 <div class="inline-block px-3.5 py-0.5 rounded-full bg-[#8b1c1c] text-amber-100 text-[11px] font-extrabold tracking-wide mb-1">
-                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.91)
+                  📘 அதிகாரப்பூர்வ பயனர் கையேடு &amp; கணித விளக்கப் புத்தகம் (v27.92)
                 </div>
                 <h2 class="text-xl font-extrabold text-[#7f1d1d] serif-ta">முருகேசன் ஜோதிடம் — ஆப் பயன்பாட்டு வழிகாட்டி</h2>
                 <p class="text-[11px] font-bold text-slate-700 mt-0.5">
@@ -13726,7 +13726,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       </div>
 
       
-      <!-- 🔒 App Lock Control inside Menu (v27.91) -->
+      <!-- 🔒 App Lock Control inside Menu (v27.92) -->
       <div id="mjMenuAppLockCard" class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-amber-100 border-2 border-amber-400/70 space-y-2 shadow">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
@@ -16371,7 +16371,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
           if (txt.includes("உடுமகாதிசை விபரம்") || txt.includes("உடுமகாதிசை இருப்பு")) {
             const btnWrap = document.createElement("div");
             btnWrap.className = "mj-dasa-cal-btn-wrap no-print mb-2 flex justify-end";
-            // Removed Achu Panchangam quick-dasa button per user request (v27.91)
+            // Removed Achu Panchangam quick-dasa button per user request (v27.92)
           }
         });
       }
@@ -25401,7 +25401,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
   };
 
   window.mjGetFriendAutoPayBtnHtml = function () {
-    // v27.91: Clean Hub — users tap into the service first, then pay cleanly inside!
+    // v27.92: Clean Hub — users tap into the service first, then pay cleanly inside!
     return "";
   };
 
@@ -26256,7 +26256,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
     const emailNote = (document.getElementById("inpMjGDriveEmailHint")?.value || "").trim();
     const payload = {
       app: FILE_PREFIX,
-      version: "v27.91",
+      version: "v27.92",
       googleDriveAccountNote: emailNote,
       exportedAt: new Date().toISOString(),
       count: list.length,
@@ -26657,7 +26657,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.91) -->
+<!-- 🔔 Floating Bottom-Right Round Master Notification Widget (v27.92) -->
 <div id="mjFloatNotifWrap" class="no-print fixed bottom-20 right-3 z-[99950] hidden flex flex-col items-end gap-1.5 pointer-events-none">
   <div id="mjFloatNotifPill" class="pointer-events-auto max-w-[220px] pl-3 pr-2 py-1.5 rounded-2xl bg-gradient-to-r from-[#5c0b1b] via-[#881337] to-[#5c0b1b] text-amber-100 border-2 border-amber-400 shadow-2xl flex items-start gap-1.5">
     <div onclick="window.mjHandleFloatNotifClick()" class="min-w-0 flex-1 cursor-pointer">
@@ -27104,7 +27104,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- ✅ Pre-Calculation Customer Verification Popup (v27.91) -->
+<!-- ✅ Pre-Calculation Customer Verification Popup (v27.92) -->
 <div id="modalMjCalcConfirm" class="no-print fixed inset-0 z-[99970] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#5b0b1a] via-[#7f1d1d] to-[#5b0b1a] text-amber-100 flex items-center justify-between">
@@ -27405,7 +27405,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 })();
 </script>
 
-<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.91) -->
+<!-- 🏛️ Clean Bottom Page Footer (User Manual + Owner Info + Address) (v27.92) -->
 <footer id="mjCleanPageFooter" class="no-print mt-8 mb-20 mx-auto w-full max-w-5xl px-4">
   <div class="rounded-2xl bg-gradient-to-r from-[#2e050d] via-[#4a0b19] to-[#2e050d] text-amber-100 border-2 border-amber-500/60 p-4 shadow-lg text-center space-y-2.5">
     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -27570,14 +27570,14 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 <script id="mjV2757UpgradesScript">
 (function () {
   // =========================================================================
-  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.91) — Always Ready & Never Empty!
+  // 1. COMPLETE, UP-TO-DATE TAMIL USER MANUAL (v27.92) — Always Ready & Never Empty!
   // =========================================================================
   function _buildDetailedUserManualHtml() {
     return ''
       + '<div id="mjV2757DetailedManualCard" class="no-print mb-6 rounded-3xl bg-[#fffdf9] border-2 border-amber-500 shadow-xl overflow-hidden text-left">'
       + '  <div class="px-5 py-4 bg-gradient-to-r from-[#3b0711] via-[#6b0f22] to-[#3b0711] text-amber-50 flex flex-wrap items-center justify-between gap-2">'
       + '    <div>'
-      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.91)</div>'
+      + '      <div class="text-[11px] font-black text-amber-300 uppercase tracking-wider">📖 முருகேசன் ஜோதிடம் — முழுமையான பயனர் கையேடு (v27.92)</div>'
       + '      <h2 class="text-base sm:text-xl font-black text-white mt-0.5">ஆப்பை எளிமையாகப் பயன்படுத்துவது எப்படி? (படிப்படியான வழிகாட்டி)</h2>'
       + '    </div>'
       + '    <button type="button" onclick="if(typeof switchMainAppTab===\'function\') switchMainAppTab(\'book\'); window.scrollTo({top:0,behavior:\'smooth\'});" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow cursor-pointer">← ஜாதகப் பக்கத்திற்கு திரும்பு</button>'
@@ -27830,7 +27830,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       const st = window.mjGetAppLockState();
       st.lockMode = chosenMode;
       st.timerSec = chosenSec;
-      st.idleMin = 0; // Handled cleanly by our v27.91 unified exit/timer controller below
+      st.idleMin = 0; // Handled cleanly by our v27.92 unified exit/timer controller below
       window.mjSaveAppLockState(st);
       _syncMenuLockCardUI();
     }
@@ -27893,7 +27893,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 
 <script id="mjV2758ProPaymentUiScript">
 (function () {
-  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.91)
+  // Clean, top-tier fintech-grade Payment, Wallet & Offers Card (v27.92)
   const _origGetUpiBox = window.mjGetUpiPaymentBoxHtml;
   window.mjGetUpiPaymentBoxHtml = function (serviceKey, labelTa) {
     try {
@@ -28036,7 +28036,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🌟 Friend App v27.91 Modals (Wallet Passbook) -->
+<!-- 🌟 Friend App v27.92 Modals (Wallet Passbook) -->
 <div id="modalMjWalletPassbook" class="no-print fixed inset-0 z-[100180] hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto">
   <div class="w-full max-w-lg rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden my-auto">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
@@ -28657,7 +28657,7 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
 </script>
 
 
-<!-- 🔔 v27.91: Android Mobile Notification Permission Unblock & Test Modal -->
+<!-- 🔔 v27.92: Android Mobile Notification Permission Unblock & Test Modal -->
 <div id="modalMjNotifHelpGuide" class="no-print fixed inset-0 z-[100230] hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md rounded-3xl bg-white border-2 border-amber-500 shadow-2xl overflow-hidden">
     <div class="px-4 py-3 bg-gradient-to-r from-[#2d050d] via-[#5c0b1b] to-[#2d050d] text-amber-50 flex items-center justify-between">
@@ -29907,5 +29907,305 @@ const PAAMBU_PDF_EXACT_YEAR_META = {"2011":{"tamilYearName":"கர","gregorianS
       setInterval(syncFifoWallet, 2000);
     })();
   </script>
+
+  <script id="mjFreeBrowseAndTempleScript_v2792">
+  (function () {
+    if (window.__mjV2792Init) return;
+    window.__mjV2792Init = true;
+
+    // =========================================================================
+    // 1. FREE ACCESS TO ALL 3 SERVICES + CONFIRM-BEFORE-CALCULATE CREDIT GATE
+    // =========================================================================
+    function getServiceCredits(svcKey) {
+      if (svcKey === "jathagam") {
+        return Number((window._mjWallet && window._mjWallet.credits) || 0);
+      }
+      if (window._mjServiceCredits && typeof window._mjServiceCredits[svcKey] === "number") {
+        return window._mjServiceCredits[svcKey];
+      }
+      const snap = window._mjUserDocSnapshot || {};
+      if (svcKey === "porutham") return Number(snap.poruthamCredits || 0);
+      if (svcKey === "vasthu") return Number(snap.vasthuCredits || 0);
+      return 0;
+    }
+
+    function hasFreeOrDirectAccess(svcKey) {
+      if (window._mjOpenToAll && window._mjOpenToAll[svcKey]) return true;
+      if (window._mjUserDirectPerms && window._mjUserDirectPerms[svcKey]) return true;
+      return false;
+    }
+
+    // Wrap mjSelectGateService so entering ANY of the 3 tabs NEVER blocks the user with a lock popup
+    function installFreeEntryWrappers() {
+      if (typeof window.mjSelectGateService === "function" && !window.mjSelectGateService.__v2792) {
+        const origSelect = window.mjSelectGateService;
+        window.mjSelectGateService = function (serviceKey) {
+          origSelect.apply(this, arguments);
+          setTimeout(function () {
+            const lockModal = document.getElementById("friendOtpLockModal");
+            if (lockModal) {
+              lockModal.classList.add("hidden");
+              lockModal.style.display = "none";
+            }
+          }, 80);
+        };
+        window.mjSelectGateService.__v2792 = true;
+      }
+
+      // Wrap Porutham Calculate button: confirm & use credit if available, else redirect to Recharge
+      if (typeof window.mjCalculatePoruthamNow === "function" && !window.mjCalculatePoruthamNow.__v2792) {
+        const origPor = window.mjCalculatePoruthamNow;
+        window.mjCalculatePoruthamNow = async function () {
+          if (hasFreeOrDirectAccess("porutham") || window._mjPoruthamSessionUnlocked) {
+            return origPor.apply(this, arguments);
+          }
+          const cnt = getServiceCredits("porutham");
+          if (cnt > 0) {
+            const ok = confirm("💍 1 பொருத்த வரவு பயன்படுத்தி திருமணப் பொருத்தம் கணிக்கவா?\n\nதற்போதைய இருப்பு: " + cnt + " → மீதம்: " + (cnt - 1));
+            if (!ok) return;
+            if (typeof window.mjSpendMultiServiceCredit === "function") {
+              await window.mjSpendMultiServiceCredit("porutham");
+            }
+            window._mjPoruthamSessionUnlocked = true;
+            return origPor.apply(this, arguments);
+          } else {
+            if (typeof showToast === "function") showToast("⚠️ திருமணப் பொருத்த வரவு இல்லை — வரவு வாங்கும் திரை திறக்கிறது...", "error");
+            if (typeof window.mjOpenServiceRechargePicker === "function") {
+              window.mjOpenServiceRechargePicker("porutham");
+            }
+          }
+        };
+        window.mjCalculatePoruthamNow.__v2792 = true;
+      }
+
+      // Wrap Vasthu Calculate button: confirm & use credit if available, else redirect to Recharge
+      if (typeof window.mjCalculateVasthuNow === "function" && !window.mjCalculateVasthuNow.__v2792) {
+        const origVas = window.mjCalculateVasthuNow;
+        window.mjCalculateVasthuNow = async function () {
+          if (hasFreeOrDirectAccess("vasthu") || window._mjVasthuSessionUnlocked) {
+            return origVas.apply(this, arguments);
+          }
+          const cnt = getServiceCredits("vasthu");
+          if (cnt > 0) {
+            const ok = confirm("🏠 1 வாஸ்து வரவு பயன்படுத்தி வாஸ்து கணக்கீடு பார்க்கவா?\n\nதற்போதைய இருப்பு: " + cnt + " → மீதம்: " + (cnt - 1));
+            if (!ok) return;
+            if (typeof window.mjSpendMultiServiceCredit === "function") {
+              await window.mjSpendMultiServiceCredit("vasthu");
+            }
+            window._mjVasthuSessionUnlocked = true;
+            return origVas.apply(this, arguments);
+          } else {
+            if (typeof showToast === "function") showToast("⚠️ வாஸ்து வரவு இல்லை — வரவு வாங்கும் திரை திறக்கிறது...", "error");
+            if (typeof window.mjOpenServiceRechargePicker === "function") {
+              window.mjOpenServiceRechargePicker("vasthu");
+            }
+          }
+        };
+        window.mjCalculateVasthuNow.__v2792 = true;
+      }
+
+      // Wrap Jathagam "1 வரவு பயன்படுத்தி ஜாதகம் கணி" with explicit confirmation or Recharge redirect
+      if (typeof window.mjUseWalletCreditForCurrentChart === "function" && !window.mjUseWalletCreditForCurrentChart.__v2792) {
+        const origJath = window.mjUseWalletCreditForCurrentChart;
+        window.mjUseWalletCreditForCurrentChart = async function () {
+          const cnt = getServiceCredits("jathagam");
+          if (cnt <= 0) {
+            if (typeof showToast === "function") showToast("⚠️ ஜாதக வரவு இல்லை — வரவு வாங்கும் திரை திறக்கிறது...", "error");
+            if (typeof window.mjOpenServiceRechargePicker === "function") {
+              window.mjOpenServiceRechargePicker("jathagam");
+            }
+            return;
+          }
+          const ok = confirm("🪐 1 ஜாதக வரவு பயன்படுத்தி ஜாதகம் கணிக்கவா?\n\nதற்போதைய இருப்பு: " + cnt + " → மீதம்: " + (cnt - 1));
+          if (!ok) return;
+          return origJath.apply(this, arguments);
+        };
+        window.mjUseWalletCreditForCurrentChart.__v2792 = true;
+      }
+    }
+
+    setTimeout(installFreeEntryWrappers, 500);
+    setTimeout(installFreeEntryWrappers, 1600);
+
+    // =========================================================================
+    // 2. REALTIME TEMPLE VISHESHAM & DIRECT CALENDAR (இன்றைய கோவில் விசேஷம்)
+    // =========================================================================
+    const TEMPLE_EVENTS = [
+      // 2025 Major Events
+      { date: "2025-12-04", temple: "திருவண்ணாமலை அருணாசலேஸ்வரர் கோவில்", title: "🔥 கார்த்திகை மகா தீபம்", time: "அதிகாலை 4:00 பரணி தீபம் • மாலை 6:00 அண்ணாமலை மகா தீபம்", city: "திருவண்ணாமலை", note: "அண்ணாமலை உச்சியில் மகா தீபம் ஏற்றப்படும் மகா புண்ணிய நாள் & பௌர்ணமி கிரிவலம்." },
+      { date: "2025-12-30", temple: "ஸ்ரீரங்கம் அருள்மிகு ரங்கநாதசுவாமி கோவில்", title: "🙏 வைகுண்ட ஏகாதசி (சொர்க்கவாசல் திறப்பு)", time: "அதிகாலை 4:45 பரமபத வாசல் திறப்பு", city: "ஸ்ரீரங்கம், திருச்சி", note: "நம்பெருமாள் ரத்தின அங்கி சேவையுடன் பரமபத வாசல் வழியாக எழுந்தருளல்." },
+      // 2026 Major Events
+      { date: "2026-01-03", temple: "சிதம்பரம் நடராஜர் கோவில்", title: "🔱 ஆருத்ரா தரிசனம் (திருவாதிரை)", time: "அதிகாலை 4:00 மகா அபிஷேகம் • மதியம் 2:00 தரிசனம்", city: "சிதம்பரம்", note: "ஆடல்வல்லான் சிவகாமி அம்மனுடன் ராஜசபையில் அருள்பாலிக்கும் புண்ணிய நாள்." },
+      { date: "2026-01-14", temple: "சபரிமலை ஐயப்பன் கோவில்", title: "✨ மகர விளக்கு & மகர ஜோதி தரிசனம்", time: "மாலை 6:30 பொன்னம்பலமேட்டில் மகர ஜோதி", city: "சபரிமலை", note: "திருவாபரண அலங்காரத்துடன் சுவாமி ஐயப்பன் தரிசனம் & மகர ஜோதி." },
+      { date: "2026-01-15", temple: "தமிழகம் முழுவதும் — அனைத்து ஆலயங்கள்", title: "🌾 தைப் பொங்கல் & சூரிய வழிபாடு", time: "காலை 7:30 – 9:00 பொங்கல் பானை வைப்பு", city: "தமிழ்நாடு", note: "உத்தராயண புண்ணிய காலத் தொடக்கம் & சூரியனார் கோவில் சிறப்பு அபிஷேகம்." },
+      { date: "2026-02-01", temple: "பழனி தண்டாயுதபாணி சுவாமி கோவில்", title: "🦚 தைப்பூசத் திருவிழா", time: "காலை 6:00 காவடி & பால் குடம் • மாலை 4:30 தேரோட்டம்", city: "பழனி & வடலூர்", note: "முருகப் பெருமான் அறுபடை வீடுகளில் தைப்பூசம் & வடலூர் ஜோதி தரிசனம்." },
+      { date: "2026-02-15", temple: "தஞ்சை பெரிய கோவில் & ராமேஸ்வரம்", title: "🔱 மகா சிவராத்திரி (4 கால பூஜை)", time: "இரவு 6:00 முதல் அதிகாலை 6:00 வரை", city: "தஞ்சாவூர், ராமேஸ்வரம் & அனைத்து சிவன் கோவில்கள்", note: "நான்கு கால லிங்கோத்பவ மகா அபிஷேகம் & திருவண்ணாமலை கிரிவலம்." },
+      { date: "2026-03-31", temple: "பழனி & மயிலாப்பூர் கபாலீஸ்வரர் கோவில்", title: "🌸 பங்குனி உத்திரம் & திருக்கல்யாணம்", time: "காலை 9:00 – 11:30 தெய்வத் திருக்கல்யாணம்", city: "பழனி, மதுரை, ஸ்ரீரங்கம்", note: "முருகன் – தெய்வானை & சிவன் – பார்வதி திருக்கல்யாண உற்சவம்." },
+      { date: "2026-04-14", temple: "தமிழகம் முழுவதும் — அனைத்து ஆலயங்கள்", title: "🌅 தமிழ் புத்தாண்டு (பராபவ வருடம்)", time: "காலை 6:00 பஞ்சாங்கம் வாசிப்பு & சிறப்பு அர்ச்சனை", city: "தமிழ்நாடு", note: "புத்தாண்டு விசு தரிசனம் & சித்திரை பிறப்பு சிறப்புப் பூஜைகள்." },
+      { date: "2026-04-29", temple: "மதுரை மீனாட்சி அம்மன் கோவில்", title: "👑 மீனாட்சி சுந்தரேஸ்வரர் திருக்கல்யாணம்", time: "காலை 8:30 – 9:00 திருக்கல்யாண வைபவம்", city: "மதுரை", note: "உலகப் புகழ்பெற்ற மதுரை சித்திரைத் திருவிழாவின் சிகர நிகழ்ச்சி." },
+      { date: "2026-05-01", temple: "மதுரை வைகை ஆறு (அழகர் கோவில்)", title: "🌊 கள்ளழகர் வைகை ஆற்றில் இறங்குதல்", time: "அதிகாலை 5:45 – 6:15 தங்கக் குதிரை வாகனம்", city: "மதுரை", note: "பச்சைப் பட்டு உடுத்தி கள்ளழகர் வைகை ஆற்றில் இறங்கி பக்தர்களுக்கு அருள்பாலிப்பார்." },
+      { date: "2026-05-30", temple: "திருச்செந்தூர் & பழனி முருகன் கோவில்", title: "🦚 வைகாசி விசாகம்", time: "காலை 7:00 பால்குடம் & சிறப்பு அபிஷேகம்", city: "திருச்செந்தூர், பழனி, சுவாமிமலை", note: "முருகப் பெருமான் அவதாரத் திருநாள் — அறுபடை வீடுகளில் சிறப்பு வழிபாடு." },
+      { date: "2026-08-12", temple: "ராமேஸ்வரம் ராமநாதசுவாமி கோவில்", title: "🌊 ஆடி அமாவாசை & தீர்த்தவாரி", time: "அதிகாலை 5:00 அக்னி தீர்த்தம் புனித நீராடல்", city: "ராமேஸ்வரம், திருவையாறு", note: "முன்னோர் தர்ப்பணம் & பித்ரு தோஷ நிவர்த்திக்கு மிகச் சிறந்த புண்ணிய நாள்." },
+      { date: "2026-09-14", temple: "பிள்ளையார்பட்டி கற்பக விநாயகர் கோவில்", title: "🐘 விநாயகர் சதுர்த்தி", time: "காலை 6:30 தங்கக் கவச அலங்காரம் & மோதக நைவேத்தியம்", city: "பிள்ளையார்பட்டி, திருச்சி உச்சிப்பிள்ளையார்", note: "ஆனைமுகப் பெருமானுக்கு முக்குறுணி கொழுக்கட்டை & சிறப்பு அபிஷேகம்." },
+      { date: "2026-10-20", temple: "குலசேகரப்பட்டினம் & மதுரை மீனாட்சி", title: "⚔️ விஜயதசமி & தசரா சூரசம்ஹாரம்", time: "காலை 9:00 வித்யாரம்பம் • மாலை 6:00 அம்பு எய்தல்", city: "குலசேகரப்பட்டினம், மைசூர், மதுரை", note: "புதிய கல்வி & தொழில் தொடங்க மிகச் சிறந்த சுப நாள்." },
+      { date: "2026-11-08", temple: "தமிழகம் முழுவதும் — அனைத்து ஆலயங்கள்", title: "🪔 தீபாவளி திருநாள்", time: "அதிகாலை 4:30 கங்கா ஸ்நானம் • காலை 6:00 சிறப்பு தரிசனம்", city: "தமிழ்நாடு", note: "மகாலட்சுமி குபேர பூஜை & கோவில்களில் சிறப்பு அலங்கார தீபாராதனை." },
+      { date: "2026-11-15", temple: "திருச்செந்தூர் சுப்பிரமணிய சுவாமி கோவில்", title: "🔱 கந்த சஷ்டி சூரசம்ஹாரம்", time: "மாலை 4:30 திருச்செந்தூர் கடற்கரையில் சூரசம்ஹாரம்", city: "திருச்செந்தூர்", note: "ஆறு நாள் சஷ்டி விரத நிறைவு & முருகப் பெருமான் சூரபத்மனை வதம் செய்யும் திருவிழா." },
+      { date: "2026-11-24", temple: "திருவண்ணாமலை அருணாசலேஸ்வரர் கோவில்", title: "🔥 கார்த்திகை மகா தீபம் (திருக்கார்த்திகை)", time: "அதிகாலை 4:00 பரணி தீபம் • மாலை 6:00 அண்ணாமலை உச்சியில் மகா தீபம்", city: "திருவண்ணாமலை", note: "2,668 அடி அண்ணாமலை உச்சியில் 3,500 கிலோ நெய்யுடன் மகா தீபம் ஏற்றப்படும் — லட்சக்கணக்கான பக்தர்கள் கிரிவலம்!" },
+      { date: "2026-12-05", temple: "திருநள்ளாறு தர்பாரண்யேஸ்வரர் & நாமக்கல் ஆஞ்சநேயர்", title: "🪔 கார்த்திகை சனி — சிறப்பு எள் தீப & ஆஞ்சநேயர் வழிபாடு", time: "காலை 6:00 நள தீர்த்தம் • மாலை 6:00 சனீஸ்வரர் சிறப்பு அபிஷேகம்", city: "திருநள்ளாறு, நாமக்கல், திருவண்ணாமலை", note: "கார்த்திகை மாத சனிக்கிழமை — சனி தோஷ நிவர்த்தி, திருவண்ணாமலை தீப தரிசன நிறைவு & ஆஞ்சநேயர் வடைமாலை சேவை." },
+      { date: "2026-12-06", temple: "சூரியனார் கோவில் & காலபைரவர் ஆலயங்கள்", title: "☀️ கார்த்திகை ஞாயிறு — சூரிய வழிபாடு & தேய்பிறை பைரவர் பூஜை", time: "காலை 6:30 சூரிய அபிஷேகம் • மாலை 4:30 ராகு கால பைரவர் அர்ச்சனை", city: "சூரியனார் கோவில், இலுப்பைக்குடி", note: "ஆரோக்கியம், அரசு வேலை & கடன் நிவர்த்திக்குச் சிறந்த ஞாயிறு வழிபாடு." },
+      { date: "2026-12-20", temple: "ஸ்ரீரங்கம் அருள்மிகு ரங்கநாதசுவாமி கோவில்", title: "🙏 வைகுண்ட ஏகாதசி (சொர்க்கவாசல் திறப்பு)", time: "அதிகாலை 4:30 பரமபத வாசல் திறப்பு", city: "ஸ்ரீரங்கம், திருப்பதி, காஞ்சிபுரம்", note: "வைகுண்ட ஏகாதசி விரதம் & அனைத்துப் பெருமாள் கோவில்களிலும் சொர்க்கவாசல் தரிசனம்." },
+      { date: "2026-12-24", temple: "சிதம்பரம் நடராஜர் கோவில்", title: "🔱 ஆருத்ரா தரிசனம் (மார்கழி திருவாதிரை)", time: "அதிகாலை 4:00 மகா அபிஷேகம் • மதியம் 2:00 ஆருத்ரா தரிசனம்", city: "சிதம்பரம், உத்திரகோசமங்கை", note: "மார்கழி திருவாதிரை களி நைவேத்தியம் & நடராஜர் தேரோட்டம்." },
+      { date: "2026-12-27", temple: "சபரிமலை ஐயப்பன் கோவில்", title: "🪔 மண்டல பூஜை நிறைவு", time: "காலை 11:30 – 12:30 தங்க அங்கி மண்டல பூஜை", city: "சபரிமலை", note: "41 நாள் மண்டல விரத நிறைவு & தங்க அங்கி அலங்கார தரிசனம்." },
+      // 2027 Early Major Events
+      { date: "2027-01-14", temple: "சபரிமலை ஐயப்பன் கோவில்", title: "✨ மகர விளக்கு & மகர ஜோதி தரிசனம்", time: "மாலை 6:30 பொன்னம்பலமேட்டில் மகர ஜோதி", city: "சபரிமலை", note: "சுவாமி ஐயப்பன் திருவாபரண தரிசனம் & மகர ஜோதி." },
+      { date: "2027-01-22", temple: "பழனி தண்டாயுதபாணி சுவாமி கோவில்", title: "🦚 தைப்பூசத் திருவிழா", time: "காலை 6:00 காவடி & மாலை 4:30 தேரோட்டம்", city: "பழனி & அறுபடை வீடுகள்", note: "முருகன் அறுபடை வீடுகளில் தைப்பூச மகா உற்சவம்." }
+    ];
+
+    const WEEKDAY_TEMPLES = [
+      { dayTa: "ஞாயிறு", temple: "சூரியனார் கோவில் & சீர்காழி காலபைரவர்", deity: "சூரிய பகவான் • காலபைரவர்", timing: "காலை 6:00 – 7:00 சூரிய ஹோரை • மாலை 4:30 – 6:00 ராகு கால பைரவர் பூஜை", tip: "கண்/ஆரோக்கிய நலன், அரசுப் பணி & தந்தை வழி ஆசிக்குச் சிறப்பு." },
+      { dayTa: "திங்கள்", temple: "திருவண்ணாமலை & சிதம்பரம் சிவன் ஆலயங்கள்", deity: "சிவபெருமான் • சந்திர பகவான்", timing: "காலை 6:00 – 7:30 வில்வ அர்ச்சனை • மாலை 6:00 பிரதோஷ/சோமவார பூஜை", tip: "மன அமைதி, குடும்ப ஒற்றுமை & சந்திர பலத்திற்கு வில்வ இலை வழிபாடு." },
+      { dayTa: "செவ்வாய்", temple: "பழனி, திருச்செந்தூர் & சமயபுரம் மாரியம்மன்", deity: "முருகப் பெருமான் • துர்க்கை / அம்மன்", timing: "காலை 6:00 – 7:30 செவ்வாய் ஹோரை • மாலை 3:00 – 4:30 ராகு கால எலுமிச்சை தீபம்", tip: "செவ்வாய் தோஷம், நிலம்/வீடு சிக்கல் & கடன் தீர முருகன் வழிபாடு." },
+      { dayTa: "புதன்", temple: "ஸ்ரீரங்கம் ரங்கநாதர் & மதுரை கூடலழகர்", deity: "மகாவிஷ்ணு • புதன் பகவான்", timing: "காலை 7:00 – 8:30 துளசி அர்ச்சனை • மாலை 6:00 விஷ்ணு சகஸ்ரநாமம்", tip: "கல்வி, வியாபார வளர்ச்சி & பேச்சுத் திறன் உயர பெருமாள் தரிசனம்." },
+      { dayTa: "வியாழன்", temple: "ஆலங்குடி குரு பகவான் & தட்சிணாமூர்த்தி ஆலயங்கள்", deity: "தட்சிணாமூர்த்தி • சாய் பாபா", timing: "காலை 6:00 – 7:30 கொண்டைக்கடலை மாலை • மாலை 6:00 மஞ்சள் வஸ்திர பூஜை", tip: "திருமணத் தடை நீங்க, குழந்தை பாக்கியம் & செல்வ வளத்திற்கு குரு வழிபாடு." },
+      { dayTa: "வெள்ளி", temple: "காஞ்சி காமாட்சி, மதுரை மீனாட்சி & திருவேற்காடு", deity: "மகாலட்சுமி • அம்மன்", timing: "காலை 10:30 – 12:00 ராகு கால துர்க்கை தீபம் • மாலை 6:00 சுக்கிர ஹோரை நெய் தீபம்", tip: "தன வரவு, சுமங்கலி பாக்கியம் & இல்ல சுபீட்சத்திற்கு அம்மன் வழிபாடு." },
+      { dayTa: "சனி", temple: "திருநள்ளாறு சனீஸ்வரர், திருப்பதி & நாமக்கல் ஆஞ்சநேயர்", deity: "வெங்கடாசலபதி • ஆஞ்சநேயர் • சனீஸ்வரர்", timing: "காலை 6:00 – 7:30 எள் தீபம் • மாலை 6:00 ஆஞ்சநேயர் வெற்றிலை/வடைமாலை", tip: "ஏழரைச் சனி / அஷ்டமச் சனி தோஷம் நீங்கி தொழில் நிலைபெறச் சிறப்பு." }
+    ];
+
+    function fmtIso(d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function escH(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderTempleModalBody(isoStr) {
+      const body = document.getElementById("mjTempleVisheshamBody");
+      if (!body) return;
+      const parts = String(isoStr || "").split("-").map(Number);
+      const dt = (parts.length === 3 && parts[0] > 2000) ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+      const iso = fmtIso(dt);
+      const wd = WEEKDAY_TEMPLES[dt.getDay()];
+      const displayDate = dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const liveTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+
+      const exactMatches = TEMPLE_EVENTS.filter(ev => ev.date === iso);
+      const upcoming = TEMPLE_EVENTS.filter(ev => ev.date > iso).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+
+      const exactHtml = exactMatches.length ? exactMatches.map(ev => `
+        <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#5C0B1B,#7F1D1D);color:#FFFFFF;box-shadow:0 6px 18px rgba(92,11,27,0.25);margin-bottom:10px;">
+          <div style="font-size:11px;font-weight:800;color:#FDE68A;">🔥 இன்றைய முக்கிய கோவில் திருவிழா / விசேஷம்</div>
+          <div style="font-size:15px;font-weight:900;margin-top:3px;">${escH(ev.title)}</div>
+          <div style="font-size:12.5px;font-weight:700;color:#FEF3C7;margin-top:3px;">🛕 ${escH(ev.temple)} (${escH(ev.city)})</div>
+          <div style="font-size:11.5px;color:#FFFFFF;margin-top:5px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,0.14);">⏰ ${escH(ev.time)}</div>
+          <div style="font-size:11.5px;color:#FDE68A;margin-top:6px;line-height:1.5;">✨ ${escH(ev.note)}</div>
+        </div>`).join("") : `
+        <div style="padding:11px 13px;border-radius:12px;background:#FFFBEB;border:1.5px solid #FDE68A;color:#92400E;font-size:12px;font-weight:700;margin-bottom:10px;">
+          📅 <strong>${escH(displayDate)} (${escH(wd.dayTa)})</strong> — தனி வருடாந்திர பெருந்திருவிழா இல்லை; கீழே உள்ள <strong>${escH(wd.dayTa)} சிறப்பு கோவில் வழிபாடு</strong> & அடுத்து வரும் திருவிழாக்களைப் பார்க்கவும்.
+        </div>`;
+
+      const dailyHtml = `
+        <div style="padding:13px;border-radius:14px;background:#FFFFFF;border:1.5px solid #E2E8F0;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:900;color:#065F46;margin-bottom:6px;">🛕 ${escH(wd.dayTa)}க்கிழமை சிறப்பு ஆலய தரிசனம்</div>
+          <div style="font-size:13.5px;font-weight:800;color:#0F172A;">${escH(wd.temple)}</div>
+          <div style="font-size:12px;font-weight:700;color:#7A1026;margin-top:2px;">🙏 தெய்வம்: ${escH(wd.deity)}</div>
+          <div style="font-size:11.5px;color:#334155;margin-top:5px;padding:6px 9px;border-radius:9px;background:#F8FAFC;border:1px solid #E2E8F0;">⏰ ${escH(wd.timing)}</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:6px;line-height:1.5;">💡 <strong>பலன்:</strong> ${escH(wd.tip)}</div>
+        </div>`;
+
+      const upcomingHtml = upcoming.map(ev => {
+        const dObj = new Date(ev.date + "T00:00:00");
+        const dTxt = dObj.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        return `
+          <button type="button" onclick="window.mjSetTempleDate('${ev.date}')" style="width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid #E2E8F0;background:#FAF8F4;cursor:pointer;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <div style="font-size:12.5px;font-weight:800;color:#7A1026;">${escH(ev.title)}</div>
+              <div style="font-size:11px;font-weight:700;color:#475569;">🛕 ${escH(ev.temple)}</div>
+            </div>
+            <span style="flex-shrink:0;padding:4px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:800;">${escH(dTxt)}</span>
+          </button>`;
+      }).join("");
+
+      const shareText = "🛕 முருகேசன் ஜோதிடம் — கோவில் விசேஷம் (" + displayDate + " • " + wd.dayTa + ")\n\n"
+        + (exactMatches.length ? exactMatches.map(e => e.title + "\n🛕 " + e.temple + "\n⏰ " + e.time + "\n✨ " + e.note).join("\n\n") + "\n\n" : "")
+        + "🙏 " + wd.dayTa + " சிறப்பு தரிசனம்: " + wd.temple + "\n⏰ " + wd.timing + "\n💡 " + wd.tip;
+
+      window._mjLastTempleShareText = shareText;
+
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;border-radius:12px;background:#F1F5F9;">
+          <button type="button" onclick="window.mjShiftTempleDate(-1)" style="padding:6px 10px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:11.5px;font-weight:800;cursor:pointer;">◀ நேற்று</button>
+          <input type="date" id="mjTempleDateInput" value="${iso}" onchange="window.mjSetTempleDate(this.value)" style="flex:1;padding:6px 8px;border-radius:9px;border:1.5px solid #7A1026;font-size:12.5px;font-weight:800;text-align:center;background:#FFFFFF;color:#0F172A;" />
+          <button type="button" onclick="window.mjShiftTempleDate(1)" style="padding:6px 10px;border-radius:9px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:11.5px;font-weight:800;cursor:pointer;">நாளை ▶</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:#64748B;margin-bottom:10px;">
+          <span>📆 தேர்வு: <strong style="color:#0F172A;">${escH(displayDate)} (${escH(wd.dayTa)})</strong></span>
+          <span>🕒 இப்போது: ${escH(liveTime)}</span>
+        </div>
+        ${exactHtml}
+        ${dailyHtml}
+        <div style="font-size:12.5px;font-weight:900;color:#7A1026;margin:10px 0 6px;">📅 அடுத்து வரும் முக்கிய கோவில் திருவிழாக்கள் (தட்டிப் பார்க்கவும்):</div>
+        ${upcomingHtml}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button type="button" onclick="window.mjSetTempleDate(new Date().toISOString().slice(0,10))" style="padding:10px;border-radius:11px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">📍 இன்று காட்டு</button>
+          <button type="button" onclick="window.open('https://wa.me/?text='+encodeURIComponent(window._mjLastTempleShareText||''),'_blank')" style="padding:10px;border-radius:11px;border:none;background:#047857;color:#FFFFFF;font-size:12px;font-weight:800;cursor:pointer;">💬 WhatsApp பகிர்</button>
+        </div>
+      `;
+    }
+
+    window.mjSetTempleDate = function (iso) {
+      window._mjCurrentTempleIso = iso || fmtIso(new Date());
+      renderTempleModalBody(window._mjCurrentTempleIso);
+    };
+
+    window.mjShiftTempleDate = function (deltaDays) {
+      const cur = window._mjCurrentTempleIso || fmtIso(new Date());
+      const parts = cur.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+      window.mjSetTempleDate(fmtIso(dt));
+    };
+
+    window.mjOpenTempleVisheshamModal = function () {
+      let ov = document.getElementById("mjTempleVisheshamModal");
+      if (!ov) {
+        ov = document.createElement("div");
+        ov.id = "mjTempleVisheshamModal";
+        ov.style.cssText = "position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;";
+        ov.innerHTML = `
+          <div style="background:#FFFDF9;width:100%;max-width:520px;max-height:90vh;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.35);border:2px solid #F59E0B;">
+            <div style="background:linear-gradient(135deg,#5C0B1B,#7F1D1D);color:#FFFFFF;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:15.5px;font-weight:900;color:#FDE68A;">🛕 இன்றைய கோவில் விசேஷம் & காலண்டர்</div>
+                <div style="font-size:11px;color:#FEF3C7;">தமிழ்நாடு முக்கிய ஆலயத் திருவிழாக்கள் & நேரடி தேதி தேர்வு</div>
+              </div>
+              <button type="button" onclick="document.getElementById('mjTempleVisheshamModal').style.display='none'" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;">×</button>
+            </div>
+            <div id="mjTempleVisheshamBody" style="padding:14px;overflow-y:auto;flex:1;"></div>
+          </div>`;
+        document.body.appendChild(ov);
+      }
+      ov.style.display = "flex";
+      window.mjSetTempleDate(fmtIso(new Date()));
+    };
+
+    // Inject "🛕 கோவில் விசேஷம்" button into இன்றைய பஞ்சாங்கம் bar dynamically whenever rendered
+    function injectTempleBtn() {
+      if (document.getElementById("btnMjTempleVishesham")) return;
+      const waBtn = document.querySelector('button[onclick*="mjShareWhatsAppJathagamSummary"]');
+      if (waBtn && waBtn.parentElement) {
+        const b = document.createElement("button");
+        b.id = "btnMjTempleVishesham";
+        b.type = "button";
+        b.className = "px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-[11px] shadow cursor-pointer";
+        b.textContent = "🛕 கோவில் விசேஷம்";
+        b.onclick = function () { window.mjOpenTempleVisheshamModal(); };
+        waBtn.parentElement.appendChild(b);
+      }
+    }
+    setInterval(injectTempleBtn, 1200);
+    setTimeout(injectTempleBtn, 400);
+  })();
+  </script>
+
 </body>
 </html>
